@@ -100,74 +100,212 @@
         <sound tempo="135"/>
       </direction>
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Prelude</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="2">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="3">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="4">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="5">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="6">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="7">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="8">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="9">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="10">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="11">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="12">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="13">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="14">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="15">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="16">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="17">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Intro</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="18">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="19">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="20">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="21">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="22">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="23">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="24">
       <note>
@@ -1009,7 +1147,13 @@
       </note>
     </measure>
     <measure number="39">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="40">
       <note>
@@ -1080,28 +1224,76 @@
         <repeat direction="forward"/>
       </barline>
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Chorus 1+2</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="42">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="43">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="44">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="45">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="46">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="47">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="48">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="49">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Verse 2+3</rehearsal></direction-type></direction>
@@ -2031,176 +2223,512 @@
     <measure number="67">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Chorus 3</rehearsal></direction-type></direction>
       <direction placement="above"><direction-type><segno/></direction-type><sound segno="segno"/></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="68">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="69">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="70">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="71">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="72">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="73">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="74">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="75">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Bridge</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="76">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="77">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="78">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="79">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="80">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="81">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="82">
       <direction placement="above"><direction-type><words font-weight="bold">To Coda</words></direction-type><sound tocoda="coda"/></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="83">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Duetto</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="84">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="85">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="86">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="87">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="88">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="89">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="90">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="91">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Interlude</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="92">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="93">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="94">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="95">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="96">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="97">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="98">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="99">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="100">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="101">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="102">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="103">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="104">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="105">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="106">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="107">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="108">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="109">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="110">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="111">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="112">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="113">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="114">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="115">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="116">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="117">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="118">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="119">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="120">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="121">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="122">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
       <direction placement="above"><direction-type><words font-weight="bold">D.S. al Coda</words></direction-type><sound dalsegno="segno"/></direction>
       <barline location="right">
         <bar-style>light-light</bar-style>
@@ -2208,70 +2736,178 @@
     </measure>
     <measure number="123">
       <direction placement="above"><direction-type><coda/></direction-type><sound coda="coda"/></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
       <barline location="right">
         <bar-style>light-light</bar-style>
       </barline>
     </measure>
     <measure number="124">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Postlude</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="125">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="126">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="127">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="128">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="129">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="130">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="131">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
       <barline location="right">
         <bar-style>light-light</bar-style>
       </barline>
     </measure>
     <measure number="132">
       <direction placement="above"><direction-type><rehearsal enclosure="rectangle">Outro</rehearsal></direction-type></direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="133">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="134">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="135">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="136">
       <direction placement="above">
         <direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>rall.</per-minute></metronome></direction-type>
         <sound tempo="rall."/>
       </direction>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="137">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="138">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="139">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
     </measure>
     <measure number="140">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note print-object="no" color="#010203">
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <notations><technical><string>1</string><fret>0</fret></technical></notations>
+      </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
       </barline>
@@ -2311,52 +2947,132 @@
           </staff-tuning>
         </staff-details>
       </attributes>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="2">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="3">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="4">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="5">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="6">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="7">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="8">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="9">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="10">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="11">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="12">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="13">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="14">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="15">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="16">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="17">
       <direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
@@ -2626,52 +3342,132 @@
       </barline>
     </measure>
     <measure number="25">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="26">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="27">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="28">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="29">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="30">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="31">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="32">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="33">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="34">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="35">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="36">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="37">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="38">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="39">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="40">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="41">
       <barline location="left">
@@ -2942,25 +3738,60 @@
       </note>
     </measure>
     <measure number="49">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="50">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="51">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="52">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="53">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="54">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="55">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="56">
       <note>
@@ -3425,7 +4256,12 @@
       <barline location="left">
         <ending number="1" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
         <repeat direction="backward"/>
@@ -3435,7 +4271,12 @@
       <barline location="left">
         <ending number="2" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-light</bar-style>
       </barline>
@@ -4425,13 +5266,28 @@
       </note>
     </measure>
     <measure number="91">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="92">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="93">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="94">
       <note>
@@ -4534,7 +5390,12 @@
       </note>
     </measure>
     <measure number="98">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="99">
       <note>
@@ -4788,7 +5649,12 @@
       </note>
     </measure>
     <measure number="106">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="107">
       <note>
@@ -4923,7 +5789,12 @@
       </note>
     </measure>
     <measure number="110">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="111">
       <note>
@@ -5656,7 +6527,12 @@
       </barline>
     </measure>
     <measure number="124">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="125">
       <note>
@@ -7982,28 +8858,68 @@
       </barline>
     </measure>
     <measure number="25">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="26">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="27">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="28">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="29">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="30">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="31">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="32">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="33">
       <harmony>
@@ -9684,28 +10600,68 @@
       </note>
     </measure>
     <measure number="49">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="50">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="51">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="52">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="53">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="54">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="55">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="56">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="57">
       <harmony>
@@ -10681,7 +11637,12 @@
       <barline location="left">
         <ending number="1" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
         <repeat direction="backward"/>
@@ -10691,7 +11652,12 @@
       <barline location="left">
         <ending number="2" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-light</bar-style>
       </barline>
@@ -16476,25 +17442,60 @@
       </note>
     </measure>
     <measure number="134">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="135">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="136">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="137">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="138">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="139">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="140">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
       </barline>
@@ -20450,7 +21451,12 @@
       </note>
     </measure>
     <measure number="40">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="41">
       <barline location="left">
@@ -22805,7 +23811,12 @@
       <barline location="left">
         <ending number="1" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
         <repeat direction="backward"/>
@@ -22815,7 +23826,12 @@
       <barline location="left">
         <ending number="2" type="start"/>
       </barline>
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
       <barline location="right">
         <bar-style>light-light</bar-style>
       </barline>
@@ -25234,13 +26250,28 @@
       </note>
     </measure>
     <measure number="92">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="93">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="94">
-      <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
+      <note>
+        <rest/>
+        <duration>96</duration>
+        <voice>1</voice>
+        <type>whole</type>
+      </note>
     </measure>
     <measure number="95">
       <harmony>

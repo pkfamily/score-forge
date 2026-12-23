@@ -1278,7 +1278,28 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
       } else {
         const mapped = tabByPart[part.key].get(m.number);
         if (!mapped || (!mapped.v1 && !mapped.v2)) {
-          out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice></note>`);
+          const { ticks: restTicks, type: restType, dots: restDots } = durationToTypeAndDots(measureBeats);
+          if (pIdx === 0) {
+            // OSMD 1.8.9 skips rest tickables on TAB staves; if P1 (top staff) has 0 tickables in a measure,
+            // VexFlow's Formatter leaves subsequent beats on all TAB staves unformatted.
+            // A non-printing placeholder TabNote anchors P1's TickContext without drawing a fret number.
+            out.push(`      <note print-object="no" color="#010203">`);
+            out.push(`        <pitch><step>E</step><octave>4</octave></pitch>`);
+            out.push(`        <duration>${restTicks}</duration>`);
+            out.push(`        <voice>1</voice>`);
+            out.push(`        <type>${restType}</type>`);
+            for (let d = 0; d < restDots; d++) out.push(`        <dot/>`);
+            out.push(`        <notations><technical><string>1</string><fret>0</fret></technical></notations>`);
+            out.push(`      </note>`);
+          } else {
+            out.push(`      <note>`);
+            out.push(`        <rest/>`);
+            out.push(`        <duration>${restTicks}</duration>`);
+            out.push(`        <voice>1</voice>`);
+            out.push(`        <type>${restType}</type>`);
+            for (let d = 0; d < restDots; d++) out.push(`        <dot/>`);
+            out.push(`      </note>`);
+          }
         } else {
           if (mapped.v1) {
             out.push(...renderTabVoiceEvents(mapped.v1, part, 1, m.chords, true));

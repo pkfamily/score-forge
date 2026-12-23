@@ -164,7 +164,29 @@ function applyThemeToOSMD() {
   }
 }
 
+function hideTabAnchorNotes() {
+  if (state.scoreMode !== 'tab') return;
+  const svgs = els.osmdContainer.querySelectorAll('svg');
+  for (const svg of svgs) {
+    const tabNotes = svg.querySelectorAll('.vf-tabnote');
+    for (const tn of tabNotes) {
+      const texts = tn.querySelectorAll('text');
+      if (texts.length !== 1) continue;
+      const t = texts[0];
+      const fill = (t.getAttribute('fill') || '').toLowerCase();
+      const val = (t.textContent || '').trim();
+      const isAnchorColor = fill === '#010203' || fill === 'rgb(1, 2, 3)' || fill === 'rgb(1,2,3)';
+      const staffline = tn.closest('g.staffline');
+      const isVoiceZero = val === '0' && staffline && (staffline.id || '').includes('Voice');
+      if (isAnchorColor || isVoiceZero) {
+        tn.style.display = 'none';
+      }
+    }
+  }
+}
+
 function styleRenderedSvgForTheme() {
+  hideTabAnchorNotes();
   if (state.theme !== 'dark') return;
   const svgs = els.osmdContainer.querySelectorAll('svg');
   for (const svg of svgs) {
@@ -183,6 +205,11 @@ function styleRenderedSvgForTheme() {
     // Style rehearsal mark boxes (rectangles framing rehearsal text) and TAB fret masks
     const rects = svg.querySelectorAll('rect');
     for (const r of rects) {
+      if (r.closest('.vf-tabnote')) {
+        r.style.fill = '#151827';
+        r.style.stroke = 'none';
+        continue;
+      }
       const fill = (r.getAttribute('fill') || '').toLowerCase();
       const stroke = (r.getAttribute('stroke') || '').toLowerCase();
       if ((fill === 'none' || fill === 'transparent') && (stroke === '#000000' || stroke === 'black' || stroke === '#e6e9f4')) {
@@ -553,6 +580,14 @@ function stopPlayback() {
   updateAudioBadge('Audio: stopped');
 }
 
+function togglePlayback() {
+  if (state.isPlaying) {
+    pausePlayback();
+  } else {
+    startPlayback();
+  }
+}
+
 function playTestClip() {
   seekToSeconds(0, true);
   startPlayback();
@@ -725,6 +760,31 @@ async function init() {
   els.btnPause.addEventListener('click', pausePlayback);
   els.btnStop.addEventListener('click', stopPlayback);
   if (els.btnTestAudio) els.btnTestAudio.addEventListener('click', playTestClip);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' && e.key !== ' ') return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const target = e.target;
+    if (target instanceof HTMLElement) {
+      const tag = target.tagName;
+      if (
+        target.isContentEditable ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        (tag === 'INPUT' &&
+          target.type !== 'range' &&
+          target.type !== 'button' &&
+          target.type !== 'checkbox' &&
+          target.type !== 'radio')
+      ) {
+        return;
+      }
+    }
+
+    e.preventDefault();
+    togglePlayback();
+  });
 
   if (els.btnModeFull) {
     els.btnModeFull.addEventListener('click', () => switchScoreMode('full'));
