@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>River of Darkness — Score Forge</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.9/build/opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>River of Darkness</h1>
+      <span class="subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
+    </div>
+    <div class="downloads">
+      <a class="btn btn-secondary" href="/output/river-of-darkness.musicxml" download>MusicXML</a>
+      <a class="btn btn-secondary" href="/output/river-of-darkness-tab.musicxml" download>Tab XML</a>
+      <a class="btn btn-secondary" href="/output/river-of-darkness-tab.txt" download>Tab TXT</a>
+      <a class="btn btn-secondary" href="/output/river-of-darkness.mid" download>MIDI</a>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="transport">
+      <button id="btn-play" class="btn btn-primary">▶ Play</button>
+      <button id="btn-pause" class="btn btn-secondary" disabled>⏸ Pause</button>
+      <button id="btn-stop" class="btn btn-secondary" disabled>⏹ Stop</button>
+      <button id="btn-test-audio" class="btn btn-secondary" title="Play a short test chord">🔊 Test</button>
+      <div class="time-readout">
+        <span id="time-current">0:00</span> / <span id="time-total">0:00</span>
+        <span class="measure-badge" id="measure-badge">m. 1</span>
+        <span class="measure-badge" id="audio-state">Audio: ready</span>
+      </div>
+    </div>
+
+    <div class="view-controls">
+      <div class="tempo-control">
+        <label for="tempo-slider">Tempo: <strong id="tempo-val">135</strong> BPM</label>
+        <input id="tempo-slider" type="range" min="70" max="180" value="135" />
+      </div>
+
+      <div class="zoom-control">
+        <label for="zoom-slider">Zoom: <strong id="zoom-val">85%</strong></label>
+        <input id="zoom-slider" type="range" min="50" max="140" value="85" />
+      </div>
+
+      <div class="toggle-group">
+        <div class="mode-switch" role="group" aria-label="Score View">
+          <button id="btn-mode-full" class="btn btn-toggle active" title="Show full 5-part band score">Full Score</button>
+          <button id="btn-mode-tab" class="btn btn-toggle" title="Show 6-string Guitar TAB for all voicings (Voice, Flute, Guitar, Bass) + Drums">Guitar Tab</button>
+        </div>
+        <button id="btn-follow" class="btn btn-toggle active" title="Auto-scroll score to follow playback">Auto-Follow</button>
+        <button id="btn-time-markers" class="btn btn-toggle active" title="Show or hide song timestamps on the score">Time Markers</button>
+        <button id="btn-theme" class="btn btn-toggle" title="Switch sheet music between Midnight Dark and Classic Paper">Theme: Midnight</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scrubber-row">
+    <input id="progress-slider" type="range" min="0" max="1000" value="0" />
+    <div id="section-pills" class="section-pills"></div>
+  </section>
+
+  <main class="workspace">
+    <aside class="mixer-panel">
+      <h2>Band Mixer</h2>
+      <div id="mixer-channels" class="mixer-channels"></div>
+      <div class="score-info">
+        <h3>Score Info</h3>
+        <ul>
+          <li><strong>Key:</strong> E♭ minor / G♭ major (6♭)</li>
+          <li><strong>Time:</strong> 4/4</li>
+          <li><strong>Tempo:</strong> 135 BPM</li>
+          <li><strong>Measures:</strong> <span id="info-measures">—</span></li>
+          <li><strong>Parts:</strong> <span id="info-parts">Voice, Flute, Guitar, Bass, Drums</span></li>
+          <li><strong>Tab Tuning:</strong> E A D G B E (Standard)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="score-viewport" id="score-viewport">
+      <div id="score-status" class="score-status">Loading MusicXML score...</div>
+      <div id="score-stage" class="score-stage theme-dark">
+        <div id="osmd-container"></div>
+        <div id="time-markers-overlay" class="time-markers-overlay"></div>
+        <div id="playhead-overlay" class="playhead-overlay" aria-hidden="true">
+          <div id="measure-highlight" class="measure-highlight">
+            <span id="playhead-tag" class="playhead-tag">m. 1</span>
+          </div>
+          <div id="playhead-line" class="playhead-line"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

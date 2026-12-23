@@ -1,0 +1,918 @@
+{
+  "page": 3,
+  "measures": [
+    {
+      "number": 63,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": [
+          { "p": "G4", "d": 4, "tie": "stop", "lyric": "-ou" }
+        ],
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 1.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": ["D4", "A4", "D5"], "d": 0.5, "slur": "start" },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": ["F4", "A4", "D5", "F5"], "d": 1 },
+          { "p": ["D4", "A4", "D5", "F5"], "d": 0.5 },
+          { "p": "D5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["kick", "sidestick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 64,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": [
+          { "p": "G4", "d": 1, "lyric": "there" },
+          { "p": null, "d": 1 },
+          { "p": null, "d": 2 }
+        ],
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "G4", "d": 0.5 },
+          { "p": "A4", "d": 1 }
+        ],
+        "guitar": [
+          { "p": ["D4", "A4", "D5"], "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 1 },
+          { "p": ["D4", "F4", "A4", "D5"], "d": 1 },
+          { "p": "D4", "d": 1, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": null, "d": 0.5 },
+          { "hits": ["kick", "sidestick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["kick", "sidestick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["sidestick"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 65,
+      "ending": { "number": "1", "type": "start" },
+      "barline": { "right": "repeat" },
+      "parts": {
+        "voice": [
+          { "p": "G4", "d": 0.5, "lyric": "If" },
+          { "p": "G4", "d": 1.5, "lyric": "I" },
+          { "p": "G4", "d": 1, "lyric": "slipped" },
+          { "p": "F4", "d": 0.5, "lyric": "a-" },
+          { "p": "F4", "d": 0.5, "lyric": "way" }
+        ],
+        "flute": "rest",
+        "guitar": "rest",
+        "bass": "rest",
+        "drums": [
+          { "hits": ["snare"], "d": 3 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.25 },
+          { "hits": ["kick"], "d": 0.25 }
+        ]
+      }
+    },
+    {
+      "number": 66,
+      "ending": { "number": "2", "type": "start" },
+      "barline": { "right": "double" },
+      "parts": {
+        "voice": [
+          { "p": "G4", "d": 0.5, "lyric": "If" },
+          { "p": "G4", "d": 1.5, "lyric": "I" },
+          { "p": "G4", "d": 1, "lyric": "slipped" },
+          { "p": "F4", "d": 0.5, "lyric": "a-" },
+          { "p": "F4", "d": 0.5, "lyric": "way" }
+        ],
+        "flute": "rest",
+        "guitar": "rest",
+        "bass": "rest",
+        "drums": [
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": ["tom-low"], "d": 1.5 },
+          { "hits": ["tom-low"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["tom-low"], "d": 1 }
+        ]
+      }
+    },
+    {
+      "number": 67,
+      "rehearsal": "Chorus 3",
+      "navigation": ["segno"],
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "F5", "d": 1.5, "dyn": "ff", "oct": "8va-start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5, "dyn": "pp" },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["crash", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 68,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "E5", "d": 1, "tech": "staccato" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 69,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "F5", "d": 1.5 },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 70,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "G4", "d": 2 },
+          { "p": "F4", "d": 2 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "E5", "d": 1, "tech": "staccato" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat-open", "snare"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 71,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "F5", "d": 1.5 },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["crash", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 72,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "E5", "d": 1, "tech": "staccato" }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 73,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "F5", "d": 1.5 },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 0.5 }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 74,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" },
+        { "beat": 2, "symbol": "C" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "G5", "d": 1.5 },
+          { "p": "A5", "d": 0.25 },
+          { "p": "G5", "d": 0.25 },
+          { "p": "F5", "d": 1, "oct": "8va-stop" },
+          { "p": null, "d": 0.5 },
+          { "p": "E4", "d": 0.5, "dyn": "p", "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "D5", "d": 0.5 },
+          { "p": "C5", "d": 1 },
+          { "p": "E5", "d": 0.5 },
+          { "p": "E5", "d": 1 },
+          { "p": "G5", "d": 1, "tech": "staccato" }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat-open", "snare"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["tom-low"], "d": 0.25 },
+          { "hits": ["tom-low"], "d": 0.25 },
+          { "hits": ["tom-low"], "d": 0.25 },
+          { "hits": ["tom-low"], "d": 0.25 }
+        ]
+      }
+    },
+    {
+      "number": 75,
+      "rehearsal": "Bridge",
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 1.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "F5", "d": 1.5, "dyn": "mf", "oct": "8va-start", "slur": "start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["crash", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 76,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "G4", "d": 1 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 77,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 1.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "F5", "d": 1.5, "slur": "start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 78,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "G4", "d": 0.5 },
+          { "p": "A4", "d": 0.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "G4", "d": 2 },
+          { "p": "F4", "d": 2, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat-open", "snare"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 79,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 1.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "F5", "d": 1.5, "slur": "start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5, "tech": "T" },
+          { "p": "Bb3", "d": 0.5, "tech": "P" },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["crash", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 80,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "G4", "d": 1 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5, "tech": "T" },
+          { "p": "Bb3", "d": 0.5, "tech": "P" },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 81,
+      "chords": [
+        { "beat": 1, "symbol": "Bb" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 1.5 },
+          { "p": "E4", "d": 0.5, "tie": "start" }
+        ],
+        "guitar": [
+          { "p": "F5", "d": 1.5, "slur": "start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5, "tech": "T" },
+          { "p": "Bb3", "d": 0.5, "tech": "P" },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat-open", "snare"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 82,
+      "navigation": ["to-coda"],
+      "chords": [
+        { "beat": 1, "symbol": "Bb" },
+        { "beat": 3, "symbol": "C" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "E4", "d": 1, "tie": "stop" },
+          { "p": "F4", "d": 1 },
+          { "p": "C5", "d": 0.5 },
+          { "p": "G4", "d": 0.5 },
+          { "p": "D5", "d": 0.5 },
+          { "p": "F5", "d": 0.5 }
+        ],
+        "guitar": [
+          { "p": "G5", "d": 1.5 },
+          { "p": "A5", "d": 0.25 },
+          { "p": "G5", "d": 0.25 },
+          { "p": "F5", "d": 2, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5 },
+          { "p": "Bb2", "d": 0.5, "tech": "T" },
+          { "p": "Bb2", "d": 0.5, "tech": "P" },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 },
+          { "p": "C3", "d": 0.5 }
+        ],
+        "drums": [
+          { "hits": ["sidestick"], "d": 0.5 },
+          { "hits": ["tom-low"], "d": 1.5 },
+          { "hits": ["tom-low"], "d": 0.5 },
+          { "hits": ["kick"], "d": 0.5 },
+          { "hits": ["tom-low"], "d": 1 }
+        ]
+      }
+    },
+    {
+      "number": 83,
+      "rehearsal": "Duetto",
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "F5", "d": 1.5, "dyn": "ff", "oct": "8va-start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "guitar": [
+          { "p": "F5", "d": 1.5, "slur": "start" },
+          { "p": "E5", "d": 1.5 },
+          { "p": "C5", "d": 1 }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" }
+        ],
+        "drums": [
+          { "hits": ["crash", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    },
+    {
+      "number": 84,
+      "chords": [
+        { "beat": 1, "symbol": "Dm" }
+      ],
+      "parts": {
+        "voice": "rest",
+        "flute": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2 }
+        ],
+        "guitar": [
+          { "p": "G4", "d": 2 },
+          { "p": "A4", "d": 2, "slur": "stop" }
+        ],
+        "bass": [
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "D3", "d": 0.5 },
+          { "p": "D3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" },
+          { "p": "C4", "d": 0.5 },
+          { "p": "Bb3", "d": 0.5, "tech": "T" },
+          { "p": "D4", "d": 0.5, "tech": "P" }
+        ],
+        "drums": [
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.25 },
+          { "hits": ["snare"], "d": 0.25 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "kick"], "d": 0.5 },
+          { "hits": ["hihat", "snare"], "d": 0.5 },
+          { "hits": ["hihat"], "d": 0.5 }
+        ]
+      }
+    }
+  ]
+}

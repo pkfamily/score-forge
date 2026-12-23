@@ -1,0 +1,841 @@
+const INSTRUMENTS = [
+  { key: 'voice', label: 'Voice', vol: 0.9 },
+  { key: 'flute', label: 'Flute (Sax Synth)', vol: 0.9 },
+  { key: 'guitar', label: 'Guitar (Clean)', vol: 0.9 },
+  { key: 'bass', label: 'Bass (Pick/Slap)', vol: 0.95 },
+  { key: 'drums', label: 'Drums', vol: 0.9 },
+];
+
+const BASE_BPM = 135;
+
+const SCORE_URLS = {
+  full: '/output/river-of-darkness.musicxml',
+  tab: '/output/river-of-darkness-tab.musicxml',
+};
+
+const THEME_OSMD_COLORS = {
+  dark: {
+    defaultColorMusic: '#e6e9f4',
+    defaultColorTitle: '#ffffff',
+    defaultColorLabel: '#98a1be',
+    defaultColorRest: '#b4bedb',
+    defaultColorStem: '#cfd7f2',
+    defaultColorNotehead: '#edf0fa',
+    pageBackgroundColor: 'transparent',
+  },
+  light: {
+    defaultColorMusic: '#000000',
+    defaultColorTitle: '#000000',
+    defaultColorLabel: '#000000',
+    defaultColorRest: '#000000',
+    defaultColorStem: '#000000',
+    defaultColorNotehead: '#000000',
+    pageBackgroundColor: '#ffffff',
+  },
+};
+
+const state = {
+  timeline: null,
+  osmd: null,
+  stems: {},
+  muted: {},
+  soloed: {},
+  volumes: Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol])),
+  bpm: BASE_BPM,
+  isPlaying: false,
+  rafId: null,
+  theme: 'dark',
+  scoreMode: 'full',
+  xmlCache: {},
+  followScore: true,
+  showTimeMarkers: true,
+  measureBoxes: new Map(),
+  timeMarkerEntries: [],
+  lastHighlightedMeasure: null,
+  lastScrolledSystemY: null,
+  sectionPillEntries: [],
+};
+
+const els = {
+  btnPlay: document.getElementById('btn-play'),
+  btnPause: document.getElementById('btn-pause'),
+  btnStop: document.getElementById('btn-stop'),
+  btnTestAudio: document.getElementById('btn-test-audio'),
+  btnModeFull: document.getElementById('btn-mode-full'),
+  btnModeTab: document.getElementById('btn-mode-tab'),
+  btnFollow: document.getElementById('btn-follow'),
+  btnTimeMarkers: document.getElementById('btn-time-markers'),
+  btnTheme: document.getElementById('btn-theme'),
+  timeCurrent: document.getElementById('time-current'),
+  timeTotal: document.getElementById('time-total'),
+  measureBadge: document.getElementById('measure-badge'),
+  audioState: document.getElementById('audio-state'),
+  tempoSlider: document.getElementById('tempo-slider'),
+  tempoVal: document.getElementById('tempo-val'),
+  zoomSlider: document.getElementById('zoom-slider'),
+  zoomVal: document.getElementById('zoom-val'),
+  progressSlider: document.getElementById('progress-slider'),
+  sectionPills: document.getElementById('section-pills'),
+  mixerChannels: document.getElementById('mixer-channels'),
+  infoMeasures: document.getElementById('info-measures'),
+  infoParts: document.getElementById('info-parts'),
+  scoreStatus: document.getElementById('score-status'),
+  scoreViewport: document.getElementById('score-viewport'),
+  scoreStage: document.getElementById('score-stage'),
+  osmdContainer: document.getElementById('osmd-container'),
+  timeMarkersOverlay: document.getElementById('time-markers-overlay'),
+  measureHighlight: document.getElementById('measure-highlight'),
+  playheadLine: document.getElementById('playhead-line'),
+  playheadTag: document.getElementById('playhead-tag'),
+};
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+function initStems() {
+  for (const inst of INSTRUMENTS) {
+    const audio = new Audio(`/output/stems/${inst.key}.wav`);
+    audio.preload = 'auto';
+    audio.volume = state.volumes[inst.key];
+    audio.playbackRate = state.bpm / BASE_BPM;
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    state.stems[inst.key] = audio;
+  }
+  state.stems.guitar.addEventListener('ended', stopPlayback);
+  updateAudioBadge('HTML5 Audio ready');
+}
+
+function updateAudioBadge(text) {
+  if (els.audioState) els.audioState.textContent = text;
+}
+
+function applyMixer() {
+  const anySolo = Object.values(state.soloed).some(Boolean);
+  for (const inst of INSTRUMENTS) {
+    const audio = state.stems[inst.key];
+    if (!audio) continue;
+    const active = anySolo ? Boolean(state.soloed[inst.key]) : !state.muted[inst.key];
+    audio.muted = !active;
+    audio.volume = state.volumes[inst.key];
+  }
+}
+
+function applyTempo() {
+  const rate = state.bpm / BASE_BPM;
+  for (const inst of INSTRUMENTS) {
+    const audio = state.stems[inst.key];
+    if (audio) audio.playbackRate = rate;
+  }
+}
+
+function seekToSeconds(sec, forceScroll = true) {
+  const clamped = Math.max(0, sec);
+  for (const inst of INSTRUMENTS) {
+    const audio = state.stems[inst.key];
+    if (audio) audio.currentTime = clamped;
+  }
+  if (forceScroll) {
+    state.lastScrolledSystemY = null;
+  }
+  updateUI({ forceScroll });
+}
+
+function getCurrentSeconds() {
+  const master = state.stems.guitar;
+  return master ? master.currentTime : 0;
+}
+
+function applyThemeToOSMD() {
+  if (!state.osmd) return;
+  const palette = THEME_OSMD_COLORS[state.theme];
+  state.osmd.setOptions(palette);
+  if (state.osmd.EngravingRules) {
+    state.osmd.EngravingRules.DefaultColorMusic = palette.defaultColorMusic;
+    state.osmd.EngravingRules.DefaultColorTitle = palette.defaultColorTitle;
+    state.osmd.EngravingRules.DefaultColorLabel = palette.defaultColorLabel;
+    state.osmd.EngravingRules.DefaultColorRest = palette.defaultColorRest;
+    state.osmd.EngravingRules.DefaultColorStem = palette.defaultColorStem;
+    state.osmd.EngravingRules.DefaultColorNotehead = palette.defaultColorNotehead;
+    state.osmd.EngravingRules.PageBackgroundColor = palette.pageBackgroundColor;
+  }
+}
+
+function styleRenderedSvgForTheme() {
+  if (state.theme !== 'dark') return;
+  const svgs = els.osmdContainer.querySelectorAll('svg');
+  for (const svg of svgs) {
+    // Style title & subtitle with crisp bright accents
+    const texts = svg.querySelectorAll('text');
+    for (const t of texts) {
+      const textContent = (t.textContent || '').trim();
+      const fontSize = parseFloat(t.getAttribute('font-size') || '0');
+      if (fontSize >= 26) {
+        t.style.fill = '#ffffff';
+      } else if (/^(Ebm|Eb|Db|B|Cb|Gb|Abm|Ab|Bbm|Bb|Dm|C|F|Gm|Am|A7|G|Em|E♭m|E♭|D♭|C♭|G♭|A♭m|A♭|B♭m|B♭)(\/.*)?$/.test(textContent)) {
+        t.style.fill = '#5eead4';
+        t.style.fontWeight = '600';
+      }
+    }
+    // Style rehearsal mark boxes (rectangles framing rehearsal text) and TAB fret masks
+    const rects = svg.querySelectorAll('rect');
+    for (const r of rects) {
+      const fill = (r.getAttribute('fill') || '').toLowerCase();
+      const stroke = (r.getAttribute('stroke') || '').toLowerCase();
+      if ((fill === 'none' || fill === 'transparent') && (stroke === '#000000' || stroke === 'black' || stroke === '#e6e9f4')) {
+        r.style.stroke = '#ff4d8d';
+        r.style.fill = 'rgba(255, 77, 141, 0.12)';
+      } else if (fill === '#ffffff' || fill === '#fff' || fill === 'white' || fill === 'rgb(255,255,255)') {
+        r.style.fill = '#151827';
+      }
+    }
+  }
+}
+
+function computeMeasureBoxes() {
+  state.measureBoxes.clear();
+  if (!state.osmd || !state.osmd.graphic || !state.osmd.graphic.measureList) return;
+
+  const stageRect = els.scoreStage.getBoundingClientRect();
+  const svgs = Array.from(els.osmdContainer.querySelectorAll('svg'));
+  if (!svgs.length) return;
+
+  const unitPx = 10 * state.osmd.zoom;
+  const measureList = state.osmd.graphic.measureList;
+  const systemMap = new Map();
+  let nextSystemId = 0;
+
+  for (let mIdx = 0; mIdx < measureList.length; mIdx++) {
+    const staffMeasures = measureList[mIdx];
+    if (!staffMeasures || !staffMeasures.length) continue;
+
+    const valid = staffMeasures.filter(Boolean);
+    if (!valid.length) continue;
+
+    const topMeasure = valid[0];
+    const bottomMeasure = valid[valid.length - 1];
+    const measureNumber = topMeasure.measureNumber || mIdx + 1;
+
+    // Determine which page SVG this measure belongs to
+    let pageIdx = 0;
+    const parentSystem = topMeasure.parentStaffLine?.ParentMusicSystem;
+    const parentPage = parentSystem?.Parent;
+    if (parentPage && typeof parentPage.PageNumber === 'number') {
+      pageIdx = Math.max(0, Math.min(svgs.length - 1, parentPage.PageNumber - 1));
+    }
+    const svg = svgs[pageIdx] || svgs[0];
+    const svgRect = svg.getBoundingClientRect();
+    const offsetX = svgRect.left - stageRect.left;
+    const offsetY = svgRect.top - stageRect.top;
+
+    const topBox = topMeasure.PositionAndShape;
+    const bottomBox = bottomMeasure.PositionAndShape;
+    if (!topBox || !bottomBox) continue;
+
+    const x = offsetX + (topBox.AbsolutePosition.x + topBox.BorderLeft) * unitPx;
+    const width = Math.max(12, (topBox.BorderRight - topBox.BorderLeft) * unitPx);
+
+    // Span vertically from top staff line to bottom staff line across all 5 parts
+    const topY = offsetY + (topBox.AbsolutePosition.y + Math.min(topBox.BorderTop, 0)) * unitPx;
+    const bottomY = offsetY + (bottomBox.AbsolutePosition.y + Math.max(bottomBox.BorderBottom, 4)) * unitPx;
+    const height = Math.max(40, bottomY - topY);
+
+    let systemId;
+    if (parentSystem) {
+      if (!systemMap.has(parentSystem)) systemMap.set(parentSystem, nextSystemId++);
+      systemId = systemMap.get(parentSystem);
+    } else {
+      systemId = `y-${Math.round(topY / 20)}`;
+    }
+
+    // Use VexFlow stave noteStartX / noteEndX ratios so the playhead skips clefs/key/time signatures
+    let noteStartRatio = 0.04;
+    let noteEndRatio = 0.96;
+    const stave = topMeasure.stave;
+    if (stave && typeof stave.getX === 'function' && typeof stave.getWidth === 'function') {
+      const sx = stave.getX();
+      const sw = stave.getWidth();
+      if (sw > 0) {
+        const startR = (stave.getNoteStartX() - sx) / sw;
+        const endR = (stave.getNoteEndX() - sx) / sw;
+        if (Number.isFinite(startR) && startR >= 0 && startR < 0.85) noteStartRatio = startR;
+        if (Number.isFinite(endR) && endR > noteStartRatio && endR <= 1.05) noteEndRatio = Math.min(1, endR);
+      }
+    }
+
+    const noteStartX = x + width * noteStartRatio;
+    const noteEndX = x + width * noteEndRatio;
+
+    state.measureBoxes.set(measureNumber, {
+      measureNumber,
+      systemId,
+      isFirstInSystem: false,
+      x,
+      y: topY,
+      width,
+      height,
+      noteStartX,
+      noteEndX,
+    });
+  }
+
+  // Identify the leftmost measure in each system
+  const firstBySystem = new Map();
+  for (const box of state.measureBoxes.values()) {
+    const existing = firstBySystem.get(box.systemId);
+    if (!existing || box.x < existing.x) {
+      firstBySystem.set(box.systemId, box);
+    }
+  }
+  for (const box of firstBySystem.values()) {
+    box.isFirstInSystem = true;
+  }
+}
+
+function buildTimeMarkers() {
+  if (!els.timeMarkersOverlay) return;
+  els.timeMarkersOverlay.innerHTML = '';
+  state.timeMarkerEntries = [];
+  if (!state.timeline || !state.measureBoxes.size) return;
+
+  const baseSecPerBeat = 60 / BASE_BPM;
+  const occurrencesByMeasure = new Map();
+  for (const mt of state.timeline.measureTimeline) {
+    if (!occurrencesByMeasure.has(mt.measureNumber)) {
+      occurrencesByMeasure.set(mt.measureNumber, []);
+    }
+    occurrencesByMeasure.get(mt.measureNumber).push(mt);
+  }
+
+  const fragment = document.createDocumentFragment();
+  for (const box of state.measureBoxes.values()) {
+    const occs = occurrencesByMeasure.get(box.measureNumber);
+    if (!occs || !occs.length) continue;
+
+    const hasRehearsal = occs.some((o) => Boolean(o.rehearsal));
+    if (!box.isFirstInSystem && !hasRehearsal) continue;
+
+    const marker = document.createElement('div');
+    marker.className = 'time-marker';
+    if (hasRehearsal) marker.classList.add('rehearsal');
+
+    const top = Math.max(4, box.y - 24);
+    marker.style.left = `${Math.max(4, box.x)}px`;
+    marker.style.top = `${top}px`;
+
+    const buttons = [];
+    occs.forEach((occ, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'time-marker-sep';
+        sep.textContent = '/';
+        marker.appendChild(sep);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'time-marker-btn';
+      const passLabel = occs.length > 1 ? ` (pass ${idx + 1})` : '';
+      const secLabel = occ.rehearsal ? ` · ${occ.rehearsal}` : '';
+      btn.title = `Jump to m. ${box.measureNumber}${secLabel}${passLabel}`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        seekToSeconds(occ.startBeat * baseSecPerBeat, true);
+      });
+      marker.appendChild(btn);
+      buttons.push({ step: occ.step, startBeat: occ.startBeat, btn });
+    });
+
+    fragment.appendChild(marker);
+    state.timeMarkerEntries.push({
+      measureNumber: box.measureNumber,
+      systemId: box.systemId,
+      el: marker,
+      buttons,
+    });
+  }
+
+  els.timeMarkersOverlay.appendChild(fragment);
+  els.timeMarkersOverlay.classList.toggle('hidden', !state.showTimeMarkers);
+  updateTimeMarkerLabels();
+}
+
+function updateTimeMarkerLabels() {
+  const secPerBeat = 60 / state.bpm;
+  for (const entry of state.timeMarkerEntries) {
+    for (const item of entry.buttons) {
+      item.btn.textContent = formatTime(item.startBeat * secPerBeat);
+    }
+  }
+}
+
+function updateActiveTimeMarker(currentM) {
+  if (!state.timeMarkerEntries.length || !currentM) return;
+  const currentBox = state.measureBoxes.get(currentM.measureNumber);
+  const currentSystemId = currentBox ? currentBox.systemId : null;
+
+  // Find the latest marker entry in the current system at or before the current step
+  let activeEntry = null;
+  let activeBtn = null;
+  for (const entry of state.timeMarkerEntries) {
+    if (entry.systemId !== currentSystemId) continue;
+    for (const item of entry.buttons) {
+      if (item.step <= currentM.step) {
+        if (!activeBtn || item.step > activeBtn.step) {
+          activeEntry = entry;
+          activeBtn = item;
+        }
+      }
+    }
+  }
+
+  for (const entry of state.timeMarkerEntries) {
+    const isEntryActive = entry === activeEntry;
+    entry.el.classList.toggle('active', isEntryActive);
+    for (const item of entry.buttons) {
+      item.btn.classList.toggle('active', isEntryActive && item === activeBtn);
+    }
+  }
+}
+
+function scrollScoreToBox(box, force = false) {
+  if (!box || (!state.followScore && !force)) return;
+  const viewport = els.scoreViewport;
+  if (!viewport) return;
+
+  // Avoid re-scrolling continuously on the same system row
+  const systemKey = Math.round(box.y / 20);
+  if (!force && state.lastScrolledSystemY === systemKey) return;
+
+  const vpRect = viewport.getBoundingClientRect();
+  const stageRect = els.scoreStage.getBoundingClientRect();
+  const boxTopInViewport = (stageRect.top - vpRect.top) + viewport.scrollTop + box.y;
+  const boxBottomInViewport = boxTopInViewport + box.height;
+  const viewTop = viewport.scrollTop;
+  const viewHeight = viewport.clientHeight;
+  const viewBottom = viewTop + viewHeight;
+
+  const marginTop = Math.max(40, viewHeight * 0.12);
+  const marginBottom = Math.max(30, viewHeight * 0.12);
+  const outOfView =
+    boxTopInViewport < viewTop + marginTop ||
+    boxBottomInViewport > viewBottom - marginBottom;
+
+  if (force || outOfView) {
+    state.lastScrolledSystemY = systemKey;
+    const targetScroll = Math.max(0, boxTopInViewport - Math.max(48, viewHeight * 0.14));
+    viewport.scrollTo({ top: targetScroll, behavior: 'smooth' });
+  }
+}
+
+function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentTimeText = '' } = {}) {
+  if (!currentM || !state.measureBoxes.size) return;
+  const box = state.measureBoxes.get(currentM.measureNumber);
+  if (!box) return;
+
+  const frac = Math.max(0, Math.min(1, beatInMeasure / (currentM.beats || 4)));
+  const playheadX = box.noteStartX + (box.noteEndX - box.noteStartX) * frac;
+
+  const padY = 6;
+  const top = Math.max(24, box.y - padY);
+  const height = box.height + padY * 2;
+
+  els.measureHighlight.style.left = `${box.x}px`;
+  els.measureHighlight.style.top = `${top}px`;
+  els.measureHighlight.style.width = `${box.width}px`;
+  els.measureHighlight.style.height = `${height}px`;
+  els.measureHighlight.classList.add('visible');
+
+  const timePrefix = currentTimeText ? `${currentTimeText} · ` : '';
+  const sectionLabel = currentM.rehearsal ? `${currentM.rehearsal} · ` : '';
+  els.playheadTag.textContent = `${timePrefix}${sectionLabel}m. ${currentM.measureNumber}`;
+
+  els.playheadLine.style.left = `${playheadX}px`;
+  els.playheadLine.style.top = `${top}px`;
+  els.playheadLine.style.height = `${height}px`;
+  els.playheadLine.classList.add('visible');
+
+  updateActiveTimeMarker(currentM);
+
+  if (state.lastHighlightedMeasure !== currentM.measureNumber || forceScroll) {
+    state.lastHighlightedMeasure = currentM.measureNumber;
+    scrollScoreToBox(box, forceScroll);
+  }
+}
+
+function updateActiveSectionPill(currentBeat) {
+  if (!state.sectionPillEntries.length) return;
+  let activeIdx = 0;
+  for (let i = 0; i < state.sectionPillEntries.length; i++) {
+    if (state.sectionPillEntries[i].startBeat <= currentBeat + 0.01) {
+      activeIdx = i;
+    } else {
+      break;
+    }
+  }
+  for (let i = 0; i < state.sectionPillEntries.length; i++) {
+    state.sectionPillEntries[i].el.classList.toggle('active', i === activeIdx);
+  }
+}
+
+function updateUI(options = {}) {
+  if (!state.timeline) return;
+  const baseSecPerBeat = 60 / BASE_BPM;
+  const totalBaseSec = state.timeline.totalBeats * baseSecPerBeat;
+  const curBaseSec = getCurrentSeconds();
+  const currentBeat = curBaseSec / baseSecPerBeat;
+
+  const rate = state.bpm / BASE_BPM;
+  const currentTimeText = formatTime(curBaseSec / rate);
+  els.timeCurrent.textContent = currentTimeText;
+  els.timeTotal.textContent = formatTime(totalBaseSec / rate);
+  els.progressSlider.value = Math.min(1000, Math.round((curBaseSec / totalBaseSec) * 1000));
+
+  const mt = state.timeline.measureTimeline;
+  let currentM = mt[0];
+  for (let i = 0; i < mt.length; i++) {
+    if (mt[i].startBeat <= currentBeat + 0.005) currentM = mt[i];
+    else break;
+  }
+  if (currentM) {
+    els.measureBadge.textContent = `m. ${currentM.measureNumber}`;
+    const beatInMeasure = Math.max(0, currentBeat - currentM.startBeat);
+    updatePlayhead(currentM, beatInMeasure, { ...options, currentTimeText });
+  }
+  updateActiveSectionPill(currentBeat);
+}
+
+function uiLoop() {
+  if (!state.isPlaying) return;
+  updateUI();
+  state.rafId = requestAnimationFrame(uiLoop);
+}
+
+async function startPlayback() {
+  applyMixer();
+  applyTempo();
+  const t = getCurrentSeconds();
+  for (const inst of INSTRUMENTS) {
+    const a = state.stems[inst.key];
+    if (a && Math.abs(a.currentTime - t) > 0.04) a.currentTime = t;
+  }
+  try {
+    await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
+    state.isPlaying = true;
+    els.btnPlay.disabled = true;
+    els.btnPause.disabled = false;
+    els.btnStop.disabled = false;
+    updateAudioBadge('Audio: playing');
+    state.rafId = requestAnimationFrame(uiLoop);
+  } catch (err) {
+    updateAudioBadge(`Audio error: ${err.message}`);
+    console.error(err);
+  }
+}
+
+function pausePlayback() {
+  state.isPlaying = false;
+  if (state.rafId) cancelAnimationFrame(state.rafId);
+  for (const inst of INSTRUMENTS) {
+    if (state.stems[inst.key]) state.stems[inst.key].pause();
+  }
+  els.btnPlay.disabled = false;
+  els.btnPause.disabled = true;
+  updateAudioBadge('Audio: paused');
+}
+
+function stopPlayback() {
+  pausePlayback();
+  seekToSeconds(0, true);
+  els.btnStop.disabled = true;
+  updateAudioBadge('Audio: stopped');
+}
+
+function playTestClip() {
+  seekToSeconds(0, true);
+  startPlayback();
+  setTimeout(() => {
+    if (state.isPlaying && getCurrentSeconds() < 2.2) pausePlayback();
+  }, 1800);
+}
+
+function buildMixerUI() {
+  els.mixerChannels.innerHTML = '';
+  for (const inst of INSTRUMENTS) {
+    const div = document.createElement('div');
+    div.className = 'mixer-channel';
+    div.innerHTML = `
+      <div class="mixer-header">
+        <span>${inst.label}</span>
+        <div class="mixer-btns">
+          <button class="mini-btn" data-action="mute" data-key="${inst.key}">M</button>
+          <button class="mini-btn" data-action="solo" data-key="${inst.key}">S</button>
+        </div>
+      </div>
+      <input type="range" min="0" max="100" value="${Math.round(inst.vol * 100)}" data-vol="${inst.key}" />
+    `;
+    els.mixerChannels.appendChild(div);
+  }
+
+  els.mixerChannels.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const { action, key } = btn.dataset;
+    if (action === 'mute') {
+      state.muted[key] = !state.muted[key];
+      btn.classList.toggle('muted', state.muted[key]);
+    } else if (action === 'solo') {
+      state.soloed[key] = !state.soloed[key];
+      btn.classList.toggle('soloed', state.soloed[key]);
+    }
+    applyMixer();
+  });
+
+  els.mixerChannels.addEventListener('input', (e) => {
+    const key = e.target.dataset.vol;
+    if (!key) return;
+    state.volumes[key] = Number(e.target.value) / 100;
+    applyMixer();
+  });
+}
+
+function buildSectionPills() {
+  els.sectionPills.innerHTML = '';
+  state.sectionPillEntries = [];
+  const seen = new Set();
+  const baseSecPerBeat = 60 / BASE_BPM;
+  for (const mt of state.timeline.measureTimeline) {
+    if (!mt.rehearsal) continue;
+    const id = `${mt.rehearsal}-${mt.startBeat}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const pill = document.createElement('button');
+    pill.className = 'pill';
+    pill.textContent = `${mt.rehearsal} (m.${mt.measureNumber})`;
+    pill.addEventListener('click', () => {
+      seekToSeconds(mt.startBeat * baseSecPerBeat, true);
+    });
+    els.sectionPills.appendChild(pill);
+    state.sectionPillEntries.push({ el: pill, startBeat: mt.startBeat });
+  }
+}
+
+function renderScore() {
+  if (!state.osmd) return;
+  applyThemeToOSMD();
+  state.osmd.render();
+  styleRenderedSvgForTheme();
+  requestAnimationFrame(() => {
+    computeMeasureBoxes();
+    buildTimeMarkers();
+    updateUI();
+  });
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  els.scoreStage.classList.toggle('theme-dark', theme === 'dark');
+  els.scoreStage.classList.toggle('theme-light', theme === 'light');
+  if (els.btnTheme) {
+    els.btnTheme.textContent = theme === 'dark' ? 'Theme: Midnight' : 'Theme: Paper';
+  }
+  renderScore();
+}
+
+async function switchScoreMode(mode) {
+  if (mode !== 'full' && mode !== 'tab') return;
+  if (state.scoreMode === mode && state.osmd && state.osmd.Sheet) return;
+  state.scoreMode = mode;
+  if (els.btnModeFull) els.btnModeFull.classList.toggle('active', mode === 'full');
+  if (els.btnModeTab) els.btnModeTab.classList.toggle('active', mode === 'tab');
+  if (els.infoParts) {
+    els.infoParts.textContent =
+      mode === 'tab'
+        ? 'Voice, Flute, Guitar, Bass (6-String TAB) + Drums'
+        : 'Voice, Flute, Guitar, Bass, Drums';
+  }
+  if (!state.osmd) return;
+
+  try {
+    els.scoreStatus.textContent = mode === 'tab' ? 'Loading Guitar Tab score...' : 'Loading Full Score...';
+    els.scoreStatus.style.display = 'block';
+    if (!state.xmlCache[mode]) {
+      const res = await fetch(SCORE_URLS[mode]);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.xmlCache[mode] = await res.text();
+    }
+    state.lastScrolledSystemY = null;
+    state.lastHighlightedMeasure = null;
+    await state.osmd.load(state.xmlCache[mode]);
+    renderScore();
+    els.scoreStatus.style.display = 'none';
+  } catch (err) {
+    els.scoreStatus.textContent = `Error loading ${mode === 'tab' ? 'Guitar Tab' : 'Full Score'}: ${err.message}`;
+    console.error(err);
+  }
+}
+
+function handleScoreClick(e) {
+  if (!state.timeline || !state.measureBoxes.size) return;
+  const stageRect = els.scoreStage.getBoundingClientRect();
+  const clickX = e.clientX - stageRect.left;
+  const clickY = e.clientY - stageRect.top;
+
+  let hitBox = null;
+  for (const box of state.measureBoxes.values()) {
+    if (
+      clickX >= box.x &&
+      clickX <= box.x + box.width &&
+      clickY >= box.y - 10 &&
+      clickY <= box.y + box.height + 10
+    ) {
+      hitBox = box;
+      break;
+    }
+  }
+  if (!hitBox) return;
+
+  const baseSecPerBeat = 60 / BASE_BPM;
+  const currentBeat = getCurrentSeconds() / baseSecPerBeat;
+  const matches = state.timeline.measureTimeline.filter(
+    (m) => m.measureNumber === hitBox.measureNumber
+  );
+  if (!matches.length) return;
+
+  // Prefer the occurrence closest to the current playback position
+  let chosen = matches[0];
+  let bestDist = Math.abs(chosen.startBeat - currentBeat);
+  for (let i = 1; i < matches.length; i++) {
+    const dist = Math.abs(matches[i].startBeat - currentBeat);
+    if (dist < bestDist) {
+      bestDist = dist;
+      chosen = matches[i];
+    }
+  }
+  seekToSeconds(chosen.startBeat * baseSecPerBeat, false);
+}
+
+async function init() {
+  buildMixerUI();
+  initStems();
+
+  els.btnPlay.addEventListener('click', startPlayback);
+  els.btnPause.addEventListener('click', pausePlayback);
+  els.btnStop.addEventListener('click', stopPlayback);
+  if (els.btnTestAudio) els.btnTestAudio.addEventListener('click', playTestClip);
+
+  if (els.btnModeFull) {
+    els.btnModeFull.addEventListener('click', () => switchScoreMode('full'));
+  }
+  if (els.btnModeTab) {
+    els.btnModeTab.addEventListener('click', () => switchScoreMode('tab'));
+  }
+
+  if (els.btnFollow) {
+    els.btnFollow.addEventListener('click', () => {
+      state.followScore = !state.followScore;
+      els.btnFollow.classList.toggle('active', state.followScore);
+      if (state.followScore) {
+        state.lastScrolledSystemY = null;
+        updateUI({ forceScroll: true });
+      }
+    });
+  }
+
+  if (els.btnTimeMarkers) {
+    els.btnTimeMarkers.addEventListener('click', () => {
+      state.showTimeMarkers = !state.showTimeMarkers;
+      els.btnTimeMarkers.classList.toggle('active', state.showTimeMarkers);
+      if (els.timeMarkersOverlay) {
+        els.timeMarkersOverlay.classList.toggle('hidden', !state.showTimeMarkers);
+      }
+    });
+  }
+
+  if (els.btnTheme) {
+    els.btnTheme.addEventListener('click', () => {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  els.osmdContainer.addEventListener('click', handleScoreClick);
+
+  els.tempoSlider.addEventListener('input', (e) => {
+    state.bpm = Number(e.target.value);
+    els.tempoVal.textContent = state.bpm;
+    applyTempo();
+    updateTimeMarkerLabels();
+    updateUI();
+  });
+
+  els.progressSlider.addEventListener('input', (e) => {
+    if (!state.timeline) return;
+    const totalBaseSec = state.timeline.totalBeats * (60 / BASE_BPM);
+    seekToSeconds((Number(e.target.value) / 1000) * totalBaseSec, true);
+  });
+
+  let zoomTimer = null;
+  els.zoomSlider.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    els.zoomVal.textContent = `${pct}%`;
+    if (state.osmd) {
+      clearTimeout(zoomTimer);
+      zoomTimer = setTimeout(() => {
+        state.osmd.zoom = pct / 100;
+        renderScore();
+      }, 60);
+    }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (state.osmd) {
+        styleRenderedSvgForTheme();
+        computeMeasureBoxes();
+        buildTimeMarkers();
+        updateUI();
+      }
+    }, 250);
+  });
+
+  try {
+    const [tlRes, xmlRes] = await Promise.all([
+      fetch('/output/timeline.json'),
+      fetch('/output/river-of-darkness.musicxml'),
+    ]);
+    state.timeline = await tlRes.json();
+    els.infoMeasures.textContent = `${state.timeline.totalMeasures} (${state.timeline.measureTimeline.length} w/ repeats)`;
+    buildSectionPills();
+    updateUI();
+
+    const xmlText = await xmlRes.text();
+    state.xmlCache.full = xmlText;
+    if (window.opensheetmusicdisplay) {
+      state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
+        autoResize: true,
+        drawTitle: true,
+        drawSubtitle: true,
+        drawComposer: true,
+        drawCredits: true,
+        drawPartNames: true,
+        drawMeasureNumbers: true,
+        ...THEME_OSMD_COLORS[state.theme],
+      });
+      state.osmd.zoom = 0.85;
+      await state.osmd.load(xmlText);
+      renderScore();
+      els.scoreStatus.style.display = 'none';
+    } else {
+      els.scoreStatus.textContent = 'OpenSheetMusicDisplay CDN unavailable (offline?). Audio playback and MusicXML/MIDI downloads still work!';
+    }
+  } catch (err) {
+    els.scoreStatus.textContent = `Error loading score: ${err.message}`;
+    console.error(err);
+  }
+}
+
+init();
