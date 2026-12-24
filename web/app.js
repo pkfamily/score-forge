@@ -948,6 +948,32 @@ function buildSectionPills() {
   }
 }
 
+function createOSMDInstance() {
+  const currentZoom = state.osmd?.zoom || (Number(els.zoomSlider?.value) || 85) / 100;
+  els.osmdContainer.innerHTML = '';
+  state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
+    autoResize: true,
+    autoGenerateMultipleRestMeasuresFromRestMeasures: false,
+    drawTitle: true,
+    drawSubtitle: true,
+    drawComposer: true,
+    drawCredits: true,
+    drawPartNames: true,
+    drawMeasureNumbers: true,
+    ...THEME_OSMD_COLORS[state.theme],
+  });
+  state.osmd.zoom = currentZoom;
+  state.osmdLoadedMode = null;
+  return state.osmd;
+}
+
+function isOsmdAttachedToContainer() {
+  const backends = state.osmd?.drawer?.Backends;
+  if (!backends || !backends.length) return false;
+  const inner = typeof backends[0].getInnerElement === 'function' ? backends[0].getInnerElement() : backends[0].inner;
+  return Boolean(inner && els.osmdContainer.contains(inner));
+}
+
 async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
   if (!state.osmd) return;
 
@@ -959,7 +985,13 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
 
   state.activeCacheKey = null;
 
-  if (state.osmdLoadedMode !== state.scoreMode && state.xmlCache[state.scoreMode]) {
+  const needsReload =
+    state.osmdLoadedMode !== state.scoreMode ||
+    !state.osmd.Sheet ||
+    !isOsmdAttachedToContainer();
+
+  if (needsReload && state.xmlCache[state.scoreMode]) {
+    createOSMDInstance();
     await state.osmd.load(state.xmlCache[state.scoreMode]);
     state.osmdLoadedMode = state.scoreMode;
   }
@@ -988,9 +1020,12 @@ function setTheme(theme) {
   renderScore();
 }
 
+let modeSwitchSeq = 0;
+
 async function switchScoreMode(mode) {
   if (mode !== 'full' && mode !== 'tab') return;
-  if (state.scoreMode === mode && state.osmd && state.osmd.Sheet) return;
+  if (state.scoreMode === mode && state.osmd && state.osmd.Sheet && state.osmdLoadedMode === mode) return;
+  const seq = ++modeSwitchSeq;
   state.scoreMode = mode;
   if (els.btnModeFull) els.btnModeFull.classList.toggle('active', mode === 'full');
   if (els.btnModeTab) els.btnModeTab.classList.toggle('active', mode === 'tab');
@@ -1014,10 +1049,13 @@ async function switchScoreMode(mode) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.xmlCache[mode] = await res.text();
     }
+    if (seq !== modeSwitchSeq) return;
     state.lastScrolledSystemY = null;
     state.lastHighlightedMeasure = null;
     state.activeCacheKey = null;
+    createOSMDInstance();
     await state.osmd.load(state.xmlCache[mode]);
+    if (seq !== modeSwitchSeq) return;
     state.osmdLoadedMode = mode;
     await renderScore({ skipCache: true });
     els.scoreStatus.style.display = 'none';
