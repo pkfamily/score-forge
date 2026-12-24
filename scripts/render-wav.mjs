@@ -19,6 +19,7 @@ function rand() {
 
 const SAX_HARMONICS = [1.0, 0.78, 0.62, 0.42, 0.30, 0.18, 0.11, 0.06, 0.03];
 const PIANO_HARMONICS = [1.0, 0.56, 0.32, 0.19, 0.11, 0.06, 0.035];
+const CLEAN_GUITAR_HARMONICS = [1.0, 0.64, 0.40, 0.24, 0.14, 0.075, 0.035];
 
 function addSax(buf, fullMix, totalSamples, secPerBeat, note) {
   const startIdx = Math.floor(note.startBeat * secPerBeat * SR);
@@ -113,6 +114,59 @@ function addPiano(buf, fullMix, totalSamples, secPerBeat, note) {
     // Subtle soft-felt hammer transient on note onset
     const hammer = t < 0.015 ? rand() * 0.055 * Math.exp(-t * 240) : 0;
     const s = (norm > 0 ? sum / (norm * 0.78) : 0) + hammer;
+    const val = s * gain * att * rel;
+    buf[idx] += val;
+    fullMix[idx] += val;
+  }
+}
+
+function addCleanGuitar(buf, fullMix, totalSamples, secPerBeat, note) {
+  const startIdx = Math.floor(note.startBeat * secPerBeat * SR);
+  const durSec = Math.max(0.06, note.durationBeats * secPerBeat);
+  const tailSec = Math.min(0.40, Math.max(0.18, 0.36 - (note.midi - 45) * 0.004));
+  const len = Math.floor((durSec + tailSec) * SR);
+  const freq = midiToFreq(note.midi);
+  const vel = Math.max(0.18, (note.velocity || 86) / 127);
+  const nyquistLimit = SR * 0.45;
+  const regGain = note.midi > 74 ? 0.19 : 0.23;
+  const gain = regGain * vel;
+  const baseDecay = 0.85 + Math.max(0, (note.midi - 48) * 0.035);
+  const w0 = (2 * Math.PI * freq) / SR;
+  const wShimmer = w0 * 1.0016; // subtle chorus shimmer
+
+  let prevNoise = 0;
+
+  for (let i = 0; i < len; i++) {
+    const idx = startIdx + i;
+    if (idx < 0 || idx >= totalSamples) continue;
+    const t = i / SR;
+
+    const att = Math.min(1, t / 0.0045);
+    const rel = t > durSec ? Math.exp(-(t - durSec) / (tailSec * 0.35)) : 1;
+
+    let sum = 0;
+    let norm = 0;
+    for (let h = 1; h <= CLEAN_GUITAR_HARMONICS.length; h++) {
+      if (freq * h >= nyquistLimit) break;
+      const hDecay = Math.exp(-t * baseDecay * (0.62 + h * 0.42));
+      const amp = CLEAN_GUITAR_HARMONICS[h - 1] * hDecay;
+      sum += Math.sin(w0 * h * i) * amp;
+      norm += CLEAN_GUITAR_HARMONICS[h - 1];
+    }
+
+    // Subtle detuned shimmer on fundamental for ambient clean-guitar depth
+    const shimmer = Math.sin(wShimmer * i) * 0.14 * Math.exp(-t * baseDecay * 1.05);
+
+    // Crisp pick transient on onset
+    let pick = 0;
+    if (t < 0.014) {
+      const n = rand();
+      pick = (n - prevNoise) * 0.065 * Math.exp(-t * 280);
+      prevNoise = n;
+    }
+
+    let s = (norm > 0 ? sum / (norm * 0.72) : 0) + shimmer + pick;
+    s = Math.tanh(s * 1.15) / Math.tanh(1.15);
     const val = s * gain * att * rel;
     buf[idx] += val;
     fullMix[idx] += val;
@@ -351,6 +405,8 @@ function renderTrack(slug) {
       for (const n of notes) addSax(buf, fullMix, totalSamples, secPerBeat, n);
     } else if (part.synth === 'piano') {
       for (const n of notes) addPiano(buf, fullMix, totalSamples, secPerBeat, n);
+    } else if (part.synth === 'guitar-clean') {
+      for (const n of notes) addCleanGuitar(buf, fullMix, totalSamples, secPerBeat, n);
     } else if (part.synth === 'guitar-dist') {
       for (const n of notes) addDistGuitar(buf, fullMix, totalSamples, secPerBeat, n);
     } else if (part.synth === 'bass-low') {

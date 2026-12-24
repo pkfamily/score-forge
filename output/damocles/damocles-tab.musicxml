@@ -25862,1507 +25862,1507 @@
     </measure>
     <measure number="50">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="51">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="52">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="53">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="54">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="55">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="56">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="57">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="58">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="59">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="60">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="61">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="62">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="63">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="64">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="65">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="66">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="67">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="68">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="69">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="70">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
     </measure>
     <measure number="71">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>4</string><fret>9</fret></technical></notations>
+        <notations><technical><string>3</string><fret>7</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><octave>5</octave></pitch>
+        <pitch><step>F</step><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>8</fret></technical></notations>
+        <notations><technical><string>2</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>4</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>5</string><fret>7</fret></technical></notations>
+        <notations><technical><string>4</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="72">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <tie type="start"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><tied type="start"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><tied type="start"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="73">
       <note>
-        <pitch><step>G</step><alter>1</alter><octave>3</octave></pitch>
+        <pitch><step>B</step><octave>3</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>5</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>5</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>G</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>B</step><octave>4</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>4</string><fret>7</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>3</string><fret>5</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>A</step><alter>1</alter><octave>4</octave></pitch>
+        <pitch><step>C</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>2</string><fret>0</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>2</string><fret>3</fret></technical></notations>
       </note>
       <note>
         <chord/>
-        <pitch><step>D</step><alter>1</alter><octave>5</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>5</octave></pitch>
         <duration>96</duration>
         <tie type="stop"/>
         <voice>1</voice>
         <type>whole</type>
-        <notations><tied type="stop"/><technical><string>3</string><fret>9</fret></technical></notations>
+        <notations><tied type="stop"/><technical><string>1</string><fret>3</fret></technical></notations>
       </note>
     </measure>
     <measure number="74">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
     </measure>
     <measure number="75">
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="76">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
     </measure>
     <measure number="77">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="78">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
     </measure>
     <measure number="79">
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="80">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
     </measure>
     <measure number="81">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="82">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><octave>6</octave></pitch>
+        <pitch><step>F</step><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>14</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
     </measure>
     <measure number="83">
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><octave>6</octave></pitch>
+        <pitch><step>F</step><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>14</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="84">
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
     </measure>
     <measure number="85">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><alter>1</alter><octave>6</octave></pitch>
+        <pitch><step>F</step><alter>1</alter><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>12</fret></technical></notations>
+        <notations><technical><string>1</string><fret>15</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
     </measure>
     <measure number="86">
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>5</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><octave>6</octave></pitch>
+        <pitch><step>F</step><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>14</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
     </measure>
     <measure number="87">
       <note>
-        <pitch><step>G</step><octave>5</octave></pitch>
+        <pitch><step>A</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>2</string><fret>9</fret></technical></notations>
+        <notations><technical><string>1</string><fret>7</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>D</step><octave>6</octave></pitch>
+        <pitch><step>F</step><octave>6</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>1</string><fret>11</fret></technical></notations>
+        <notations><technical><string>1</string><fret>14</fret></technical></notations>
       </note>
       <note>
-        <pitch><step>F</step><octave>5</octave></pitch>
+        <pitch><step>G</step><alter>1</alter><octave>5</octave></pitch>
         <duration>24</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <notations><technical><string>3</string><fret>11</fret></technical></notations>
+        <notations><technical><string>2</string><fret>10</fret></technical></notations>
       </note>
       <note>
         <rest/>

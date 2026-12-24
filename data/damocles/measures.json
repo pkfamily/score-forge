@@ -3631,51 +3631,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -3721,69 +3693,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -3808,31 +3740,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -3857,31 +3771,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -3905,51 +3801,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -3973,69 +3841,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -4060,31 +3888,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -4122,31 +3932,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -4196,51 +3988,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -4332,69 +4096,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -4471,31 +4195,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -4583,31 +4289,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -4708,51 +4396,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -4845,69 +4505,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -4976,31 +4596,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -5080,31 +4682,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -5199,51 +4783,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -5340,69 +4896,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -5480,31 +4996,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -5592,31 +5090,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -5710,51 +5190,23 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -5845,69 +5297,29 @@
         ],
         "guitarClean": [
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "A#4",
-              "D5"
+              "C#5",
+              "F5"
             ],
-            "d": 1,
-            "tab": [
-              {
-                "string": 4,
-                "fret": 9
-              },
-              {
-                "string": 3,
-                "fret": 8
-              }
-            ]
+            "d": 1
           },
           {
-            "p": "D#4",
-            "d": 1,
-            "tab": [
-              {
-                "string": 5,
-                "fret": 7
-              }
-            ]
+            "p": "F#4",
+            "d": 1
           },
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 1,
-            "tie": "start",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "start"
           }
         ],
         "guitarDist": "rest",
@@ -5960,31 +5372,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "continue",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "continue"
           }
         ],
         "guitarDist": "rest",
@@ -6074,31 +5468,13 @@
         "guitarClean": [
           {
             "p": [
-              "G#3",
-              "G#4",
-              "A#4",
-              "D#5"
+              "B3",
+              "B4",
+              "C#5",
+              "F#5"
             ],
             "d": 4,
-            "tie": "stop",
-            "tab": [
-              {
-                "string": 5,
-                "fret": 0
-              },
-              {
-                "string": 4,
-                "fret": 7
-              },
-              {
-                "string": 2,
-                "fret": 0
-              },
-              {
-                "string": 3,
-                "fret": 9
-              }
-            ]
+            "tie": "stop"
           }
         ],
         "guitarDist": "rest",
@@ -6181,44 +5557,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -6342,44 +5694,20 @@
         ],
         "guitarClean": [
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -6478,44 +5806,20 @@
         ],
         "guitarClean": [
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -6612,44 +5916,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -6735,44 +6015,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -6877,44 +6133,20 @@
         ],
         "guitarClean": [
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7028,44 +6260,20 @@
         ],
         "guitarClean": [
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7169,44 +6377,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7330,44 +6514,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 11
-              }
-            ]
+            "p": "F6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7476,44 +6636,20 @@
         ],
         "guitarClean": [
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 11
-              }
-            ]
+            "p": "F6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7615,44 +6751,20 @@
         ],
         "guitarClean": [
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7756,44 +6868,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D#6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 12
-              }
-            ]
+            "p": "F#6",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -7878,44 +6966,20 @@
         ],
         "guitarClean": [
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 11
-              }
-            ]
+            "p": "F6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           }
         ],
         "guitarDist": "rest",
@@ -8013,34 +7077,16 @@
         ],
         "guitarClean": [
           {
-            "p": "G5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 2,
-                "fret": 9
-              }
-            ]
+            "p": "A#5",
+            "d": 1
           },
           {
-            "p": "D6",
-            "d": 1,
-            "tab": [
-              {
-                "string": 1,
-                "fret": 11
-              }
-            ]
+            "p": "F6",
+            "d": 1
           },
           {
-            "p": "F5",
-            "d": 1,
-            "tab": [
-              {
-                "string": 3,
-                "fret": 11
-              }
-            ]
+            "p": "G#5",
+            "d": 1
           },
           {
             "p": null,

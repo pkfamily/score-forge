@@ -237,7 +237,7 @@ function roundBeats(val) {
   return Math.round(val * 10000) / 10000;
 }
 
-function extractVoiceEvents(gp, barId, track, { isPercussion, preferFlats, keepTab, octaveShiftWritten = 0 }) {
+function extractVoiceEvents(gp, barId, track, { isPercussion, preferFlats, keepTab, octaveShiftWritten = 0, transposeSemitones = 0 }) {
   if (barId == null || barId < 0) return null;
   const bar = gp.bars.get(barId);
   if (!bar || bar.voiceIds.length === 0) return null;
@@ -280,7 +280,7 @@ function extractVoiceEvents(gp, barId, track, { isPercussion, preferFlats, keepT
       for (const nId of beat.noteIds) {
         const n = gp.notes.get(nId);
         if (!n || n.midi == null) continue;
-        const writtenMidi = n.midi + octaveShiftWritten * 12;
+        const writtenMidi = n.midi + transposeSemitones + octaveShiftWritten * 12;
         const pStr = midiToPitchStr(writtenMidi, preferFlats);
         const tabEntry =
           keepTab && n.gpString != null && n.fret != null && track.tuning.length > 0
@@ -418,12 +418,16 @@ function main() {
       keepTab: false,
     }) || 'rest';
 
-    // Guitar written pitch is +1 octave above sounding pitch (treble-8vb)
+    // Guitar written pitch is +1 octave above sounding pitch (treble-8vb).
+    // Source GP8 Track 3 (Clean Guitar) was tabbed 3 semitones flat (Eb major instead of F# major,
+    // missing Capo 3 / +3 shift), so transpose +3 semitones and let build-score.mjs solve playable
+    // 7-string Drop G# tab fingerings.
     const guitarClean = extractVoiceEvents(gp, mb.barIds[3], gp.tracks.get(3), {
       isPercussion: false,
       preferFlats,
-      keepTab: true,
+      keepTab: false,
       octaveShiftWritten: 1,
+      transposeSemitones: 3,
     }) || 'rest';
 
     const guitarDist = extractVoiceEvents(gp, mb.barIds[2], gp.tracks.get(2), {
