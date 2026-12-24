@@ -166,6 +166,7 @@ function applyThemeToOSMD() {
     state.osmd.EngravingRules.DefaultColorStem = palette.defaultColorStem;
     state.osmd.EngravingRules.DefaultColorNotehead = palette.defaultColorNotehead;
     state.osmd.EngravingRules.PageBackgroundColor = palette.pageBackgroundColor;
+    state.osmd.EngravingRules.RenderMultipleRestMeasures = false;
   }
 }
 
@@ -1043,6 +1044,7 @@ async function init() {
     if (window.opensheetmusicdisplay) {
       state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
         autoResize: true,
+        autoGenerateMultipleRestMeasuresFromRestMeasures: false,
         drawTitle: true,
         drawSubtitle: true,
         drawComposer: true,

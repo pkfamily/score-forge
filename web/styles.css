@@ -277,6 +277,14 @@ body {
 }
 .score-info strong { color: var(--text); }
 
+.score-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
 .score-viewport {
   flex: 1;
   overflow: auto;
@@ -296,21 +304,14 @@ body {
 }
 
 .instrument-filter-bar {
-  position: sticky;
-  top: 0;
-  z-index: 12;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  max-width: 1180px;
-  margin: 0 auto 14px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: rgba(23, 26, 38, 0.92);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  padding: 8px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .filter-label {
