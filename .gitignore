@@ -1,6 +1,8 @@
 # Generated audio (regenerate locally with: node scripts/render-wav.mjs)
 output/*.wav
+output/**/*.wav
 output/stems/
+output/**/stems/
 
 # Reference sheet-music images (not required by web app)
 reference/

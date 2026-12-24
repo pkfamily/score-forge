@@ -83,7 +83,41 @@ body {
   color: var(--muted);
 }
 
-.downloads { display: flex; gap: 8px; align-items: center; }
+.downloads { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.track-switcher-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: rgba(18, 22, 36, 0.9);
+}
+
+.track-switcher-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
+}
+
+.track-select {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  padding-right: 4px;
+}
+
+.track-select option {
+  background: #171a26;
+  color: #e6e9f4;
+}
 
 .btn-home {
   border-color: rgba(94, 234, 212, 0.35);

@@ -1,19 +1,12 @@
-const INSTRUMENTS = [
-  { key: 'voice', label: 'Voice', shortLabel: 'Voice', partId: 'P1', vol: 0.9 },
-  { key: 'flute', label: 'Flute (Sax Synth)', shortLabel: 'Flute', partId: 'P2', vol: 0.9 },
-  { key: 'guitar', label: 'Guitar (Clean)', shortLabel: 'Guitar', partId: 'P3', vol: 0.9 },
-  { key: 'bass', label: 'Bass (Pick/Slap)', shortLabel: 'Bass', partId: 'P4', vol: 0.95 },
-  { key: 'drums', label: 'Drums', shortLabel: 'Drums', partId: 'P5', vol: 0.9 },
-];
-
-const PART_ID_TO_KEY = Object.fromEntries(INSTRUMENTS.map((i) => [i.partId, i.key]));
-
-const BASE_BPM = 135;
-
-const SCORE_URLS = {
-  full: '/output/river-of-darkness.musicxml',
-  tab: '/output/river-of-darkness-tab.musicxml',
+let INSTRUMENTS = [];
+let PART_ID_TO_KEY = {};
+let BASE_BPM = 135;
+let SCORE_URLS = {
+  full: '/output/river-of-darkness/river-of-darkness.musicxml',
+  tab: '/output/river-of-darkness/river-of-darkness-tab.musicxml',
 };
+let STEMS_DIR = '/output/river-of-darkness/stems';
+let CURRENT_TRACK = null;
 
 const THEME_OSMD_COLORS = {
   dark: {
@@ -42,8 +35,8 @@ const state = {
   stems: {},
   muted: {},
   soloed: {},
-  visibleParts: Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true])),
-  volumes: Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol])),
+  visibleParts: {},
+  volumes: {},
   bpm: BASE_BPM,
   isPlaying: false,
   rafId: null,
@@ -64,6 +57,25 @@ const state = {
 };
 
 const els = {
+  trackSelect: document.getElementById('track-select'),
+  topbarHomeLink: document.getElementById('topbar-home-link'),
+  btnHomeLink: document.getElementById('btn-home-link'),
+  sidebarCoverLink: document.getElementById('sidebar-cover-link'),
+  studioCoverImg: document.getElementById('studio-cover-img'),
+  studioTitle: document.getElementById('studio-title'),
+  studioTitleCn: document.getElementById('studio-title-cn'),
+  studioSubtitle: document.getElementById('studio-subtitle'),
+  sidebarCoverImg: document.getElementById('sidebar-cover-img'),
+  sidebarTitleCn: document.getElementById('sidebar-title-cn'),
+  sidebarTitle: document.getElementById('sidebar-title'),
+  dlMusicxml: document.getElementById('dl-musicxml'),
+  dlTabxml: document.getElementById('dl-tabxml'),
+  dlTabtxt: document.getElementById('dl-tabtxt'),
+  dlMidi: document.getElementById('dl-midi'),
+  infoKey: document.getElementById('info-key'),
+  infoTime: document.getElementById('info-time'),
+  infoTempo: document.getElementById('info-tempo'),
+  infoTuning: document.getElementById('info-tuning'),
   btnPlay: document.getElementById('btn-play'),
   btnPause: document.getElementById('btn-pause'),
   btnStop: document.getElementById('btn-stop'),
@@ -106,16 +118,21 @@ function formatTime(sec) {
   return `${m}:${String(r).padStart(2, '0')}`;
 }
 
+function getMasterStem() {
+  return INSTRUMENTS.length ? state.stems[INSTRUMENTS[0].key] : null;
+}
+
 function initStems() {
   for (const inst of INSTRUMENTS) {
-    const audio = new Audio(`/output/stems/${inst.key}.wav`);
+    const audio = new Audio(`${STEMS_DIR}/${inst.key}.wav`);
     audio.preload = 'auto';
     audio.volume = state.volumes[inst.key];
     audio.playbackRate = state.bpm / BASE_BPM;
     if ('preservesPitch' in audio) audio.preservesPitch = true;
     state.stems[inst.key] = audio;
   }
-  state.stems.guitar.addEventListener('ended', stopPlayback);
+  const master = getMasterStem();
+  if (master) master.addEventListener('ended', stopPlayback);
   updateAudioBadge('HTML5 Audio ready');
 }
 
@@ -155,7 +172,7 @@ function seekToSeconds(sec, forceScroll = true) {
 }
 
 function getCurrentSeconds() {
-  const master = state.stems.guitar;
+  const master = getMasterStem();
   return master ? master.currentTime : 0;
 }
 
@@ -629,7 +646,9 @@ function updateInfoParts() {
     const tabParts = visible.filter((i) => i.key !== 'drums').map((i) => i.shortLabel);
     const hasDrums = visible.some((i) => i.key === 'drums');
     const segments = [];
-    if (tabParts.length) segments.push(`${tabParts.join(', ')} (6-String TAB)`);
+    const strMatch = (CURRENT_TRACK?.tabTuningLabel || '').match(/(\d)-String/i);
+    const tabLabel = strMatch ? `${strMatch[1]}-String TAB` : '6-String TAB';
+    if (tabParts.length) segments.push(`${tabParts.join(', ')} (${tabLabel})`);
     if (hasDrums) segments.push('Drums');
     els.infoParts.textContent = segments.join(' + ') || 'None';
   } else {
@@ -1048,7 +1067,102 @@ function handleScoreClick(e) {
   seekToSeconds(chosen.startBeat * baseSecPerBeat, false);
 }
 
+function applyTrackMetadataToDOM(track, catalogTracks) {
+  CURRENT_TRACK = track;
+  INSTRUMENTS = track.parts.map((p) => ({
+    key: p.key,
+    label: p.label,
+    shortLabel: p.shortLabel,
+    partId: p.id,
+    vol: p.defaultVol ?? 0.9,
+  }));
+  PART_ID_TO_KEY = Object.fromEntries(INSTRUMENTS.map((i) => [i.partId, i.key]));
+  BASE_BPM = track.defaultBpm || 135;
+  SCORE_URLS = {
+    full: track.files.musicxml,
+    tab: track.files.tabXml,
+  };
+  STEMS_DIR = track.files.stemsDir;
+
+  state.visibleParts = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true]));
+  state.volumes = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol]));
+  state.bpm = BASE_BPM;
+
+  document.title = `${track.title} — Score Forge Studio`;
+  if (els.studioTitle) els.studioTitle.textContent = track.title;
+  if (els.studioTitleCn) els.studioTitleCn.textContent = track.titleCn || '';
+  if (els.studioSubtitle) els.studioSubtitle.textContent = track.creditLine || `${track.subtitle} · ${track.artist}`;
+  if (els.studioCoverImg) {
+    els.studioCoverImg.src = track.cover;
+    els.studioCoverImg.alt = `${track.title} cover`;
+  }
+  if (els.sidebarCoverImg) {
+    els.sidebarCoverImg.src = track.cover;
+    els.sidebarCoverImg.alt = `${track.title} artwork`;
+  }
+  if (els.sidebarTitleCn) els.sidebarTitleCn.textContent = track.titleCn || track.title;
+  if (els.sidebarTitle) els.sidebarTitle.textContent = track.title;
+
+  const homeHref = `/?track=${encodeURIComponent(track.slug)}`;
+  if (els.topbarHomeLink) els.topbarHomeLink.href = homeHref;
+  if (els.btnHomeLink) els.btnHomeLink.href = homeHref;
+  if (els.sidebarCoverLink) els.sidebarCoverLink.href = homeHref;
+
+  if (els.dlMusicxml) els.dlMusicxml.href = track.files.musicxml;
+  if (els.dlTabxml) els.dlTabxml.href = track.files.tabXml;
+  if (els.dlTabtxt) els.dlTabtxt.href = track.files.tabTxt;
+  if (els.dlMidi) els.dlMidi.href = track.files.midi;
+
+  if (els.infoKey) els.infoKey.textContent = track.keyLabel;
+  if (els.infoTime) els.infoTime.textContent = track.timeSig || '4/4';
+  if (els.infoTempo) els.infoTempo.textContent = `${BASE_BPM} BPM`;
+  if (els.infoTuning) els.infoTuning.textContent = track.tabTuningLabel;
+
+  const [minBpm, maxBpm] = track.bpmRange || [70, 180];
+  if (els.tempoSlider) {
+    els.tempoSlider.min = String(minBpm);
+    els.tempoSlider.max = String(maxBpm);
+    els.tempoSlider.value = String(BASE_BPM);
+  }
+  if (els.tempoVal) els.tempoVal.textContent = String(BASE_BPM);
+
+  if (els.trackSelect && catalogTracks?.length) {
+    els.trackSelect.innerHTML = '';
+    for (const t of catalogTracks) {
+      const opt = document.createElement('option');
+      opt.value = t.slug;
+      opt.textContent = t.titleCn ? `${t.title} (${t.titleCn})` : t.title;
+      if (t.slug === track.slug) opt.selected = true;
+      els.trackSelect.appendChild(opt);
+    }
+    els.trackSelect.onchange = () => {
+      const nextSlug = els.trackSelect.value;
+      if (nextSlug && nextSlug !== track.slug) {
+        window.location.href = `/studio?track=${encodeURIComponent(nextSlug)}`;
+      }
+    };
+  }
+}
+
 async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedSlug = params.get('track');
+
+  let catalog;
+  try {
+    const catRes = await fetch('/output/catalog.json');
+    if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
+    catalog = await catRes.json();
+  } catch (err) {
+    els.scoreStatus.textContent = `Error loading track catalog: ${err.message}`;
+    console.error(err);
+    return;
+  }
+
+  const track =
+    catalog.tracks.find((t) => t.slug === requestedSlug) || catalog.tracks[0];
+  applyTrackMetadataToDOM(track, catalog.tracks);
+
   buildMixerUI();
   buildInstrumentFilterUI();
   initStems();
@@ -1162,7 +1276,6 @@ async function init() {
     }, 250);
   });
 
-  const params = new URLSearchParams(window.location.search);
   const initialMode = params.get('mode') === 'tab' ? 'tab' : 'full';
   const isolateKey = params.get('isolate');
   const initialBeatParam = params.get('beat');
@@ -1184,11 +1297,15 @@ async function init() {
 
   try {
     const [tlRes, xmlRes] = await Promise.all([
-      fetch('/output/timeline.json'),
+      fetch(track.files.timeline),
       fetch(SCORE_URLS[initialMode]),
     ]);
     state.timeline = await tlRes.json();
-    els.infoMeasures.textContent = `${state.timeline.totalMeasures} (${state.timeline.measureTimeline.length} w/ repeats)`;
+    const repeatSuffix =
+      state.timeline.measureTimeline.length !== state.timeline.totalMeasures
+        ? ` (${state.timeline.measureTimeline.length} w/ repeats)`
+        : '';
+    els.infoMeasures.textContent = `${state.timeline.totalMeasures}${repeatSuffix}`;
     buildSectionPills();
     updateUI();
 

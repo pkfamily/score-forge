@@ -47,17 +47,17 @@ fs.copyFileSync(path.join(ROOT, 'web', 'index.html'), path.join(DIST, 'studio.ht
 copyDir(path.join(ROOT, 'output'), path.join(DIST, 'output'));
 
 // Cloudflare Pages _headers for explicit MusicXML/MIDI/WAV MIME types
-const headers = `/output/*.musicxml
+const headers = `/output/*/*.musicxml
   Content-Type: application/vnd.recordare.musicxml+xml; charset=utf-8
 
-/output/*.mid
+/output/*/*.mid
   Content-Type: audio/midi
 
-/output/*.wav
+/output/*/*.wav
   Content-Type: audio/wav
   Cache-Control: public, max-age=86400
 
-/output/stems/*.wav
+/output/*/stems/*.wav
   Content-Type: audio/wav
   Cache-Control: public, max-age=86400
 `;

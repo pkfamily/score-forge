@@ -9,169 +9,73 @@ const OUT_DIR = path.join(ROOT_DIR, 'output');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const DIVISIONS = 24; // 24 ticks per quarter note (cleanly handles 16ths=6, 8ths=12, triplets=8)
+const DIVISIONS = 24; // 24 ticks per quarter note (16ths=6, 8ths=12, 8th-triplets=8, 16th-triplets/sextuplets=4, 32nds=3)
 const PPQ = 480; // MIDI ticks per quarter note
-// Source data/page*.json is transcribed in D minor (1 flat); transpose +1 semitone to Eb minor (6 flats)
-// to match The Midnight's original studio recording and Standard Guitar Tuning (E A D G B E).
-const KEY_TRANSPOSE_SEMITONES = 1;
-const KEY_FIFTHS = -6; // Eb minor / Gb major (6 flats)
-
-const PARTS = [
-  {
-    id: 'P1',
-    key: 'voice',
-    name: 'Voice',
-    abbr: 'V.',
-    clef: { sign: 'G', line: 2 },
-    fifths: KEY_FIFTHS,
-    octaveShiftSound: 0,
-    midiChannel: 1,
-    midiProgram: 54, // 1-based GM: Voice Oohs / Synth Voice
-  },
-  {
-    id: 'P2',
-    key: 'flute',
-    name: 'Flute',
-    abbr: 'Fl.',
-    clef: { sign: 'G', line: 2 },
-    fifths: KEY_FIFTHS,
-    octaveShiftSound: 0,
-    midiChannel: 2,
-    midiProgram: 66, // 1-based GM: Alto Sax
-  },
-  {
-    id: 'P3',
-    key: 'guitar',
-    name: 'Electric Guitar',
-    abbr: 'G.',
-    clef: { sign: 'G', line: 2, octaveChange: -1 },
-    fifths: KEY_FIFTHS,
-    octaveShiftSound: -1,
-    midiChannel: 3,
-    midiProgram: 28, // 1-based GM: Electric Guitar (clean)
-  },
-  {
-    id: 'P4',
-    key: 'bass',
-    name: 'Electric Bass',
-    abbr: 'B.',
-    clef: { sign: 'F', line: 4, octaveChange: -1 },
-    fifths: KEY_FIFTHS,
-    octaveShiftSound: -1,
-    midiChannel: 4,
-    midiProgram: 35, // 1-based GM: Electric Bass (pick)
-  },
-  {
-    id: 'P5',
-    key: 'drums',
-    name: 'Drumset',
-    abbr: 'Dr.',
-    clef: { sign: 'percussion', line: 2 },
-    fifths: 0,
-    octaveShiftSound: 0,
-    midiChannel: 10,
-    midiProgram: 1,
-    isPercussion: true,
-  },
-];
-
-const DRUM_MAP = {
-  kick: { id: 'P5-I36', name: 'Bass Drum 1', midi: 36, step: 'F', octave: 4, notehead: 'normal' },
-  snare: { id: 'P5-I38', name: 'Acoustic Snare', midi: 38, step: 'C', octave: 5, notehead: 'normal' },
-  sidestick: { id: 'P5-I37', name: 'Side Stick', midi: 37, step: 'C', octave: 5, notehead: 'x' },
-  rim: { id: 'P5-I37', name: 'Side Stick', midi: 37, step: 'C', octave: 5, notehead: 'x' },
-  hihat: { id: 'P5-I42', name: 'Closed Hi-Hat', midi: 42, step: 'G', octave: 5, notehead: 'x' },
-  'hihat-open': { id: 'P5-I46', name: 'Open Hi-Hat', midi: 46, step: 'G', octave: 5, notehead: 'circle-x' },
-  'hihat-pedal': { id: 'P5-I44', name: 'Pedal Hi-Hat', midi: 44, step: 'D', octave: 4, notehead: 'x' },
-  crash: { id: 'P5-I49', name: 'Crash Cymbal 1', midi: 49, step: 'A', octave: 5, notehead: 'x' },
-  ride: { id: 'P5-I51', name: 'Ride Cymbal 1', midi: 51, step: 'F', octave: 5, notehead: 'x' },
-  'tom-high': { id: 'P5-I50', name: 'High Tom', midi: 50, step: 'E', octave: 5, notehead: 'normal' },
-  'tom-mid': { id: 'P5-I47', name: 'Low-Mid Tom', midi: 47, step: 'D', octave: 5, notehead: 'normal' },
-  'tom-low': { id: 'P5-I43', name: 'High Floor Tom', midi: 43, step: 'A', octave: 4, notehead: 'normal' },
-};
 
 const NOTE_SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
+const DRUM_DEFS = {
+  kick: { code: 'I36', name: 'Bass Drum 1', midi: 36, step: 'F', octave: 4, notehead: 'normal' },
+  snare: { code: 'I38', name: 'Acoustic Snare', midi: 38, step: 'C', octave: 5, notehead: 'normal' },
+  sidestick: { code: 'I37', name: 'Side Stick', midi: 37, step: 'C', octave: 5, notehead: 'x' },
+  rim: { code: 'I37', name: 'Side Stick', midi: 37, step: 'C', octave: 5, notehead: 'x' },
+  hihat: { code: 'I42', name: 'Closed Hi-Hat', midi: 42, step: 'G', octave: 5, notehead: 'x' },
+  'hihat-open': { code: 'I46', name: 'Open Hi-Hat', midi: 46, step: 'G', octave: 5, notehead: 'circle-x' },
+  'hihat-pedal': { code: 'I44', name: 'Pedal Hi-Hat', midi: 44, step: 'D', octave: 4, notehead: 'x' },
+  crash: { code: 'I49', name: 'Crash Cymbal 1', midi: 49, step: 'A', octave: 5, notehead: 'x' },
+  china: { code: 'I52', name: 'Chinese Cymbal', midi: 52, step: 'B', octave: 5, notehead: 'x' },
+  splash: { code: 'I55', name: 'Splash Cymbal', midi: 55, step: 'B', octave: 5, notehead: 'circle-x' },
+  ride: { code: 'I51', name: 'Ride Cymbal 1', midi: 51, step: 'F', octave: 5, notehead: 'x' },
+  'tom-high': { code: 'I50', name: 'High Tom', midi: 50, step: 'E', octave: 5, notehead: 'normal' },
+  'tom-mid': { code: 'I47', name: 'Low-Mid Tom', midi: 47, step: 'D', octave: 5, notehead: 'normal' },
+  'tom-low': { code: 'I43', name: 'High Floor Tom', midi: 43, step: 'A', octave: 4, notehead: 'normal' },
+};
+
 // Diatonic spelling table for Eb minor / Gb major (6 flats: Bb, Eb, Ab, Db, Gb, Cb)
-// Maps pitch class (0..11) to { step, alter, octaveDelta }
 const EB_MINOR_SPELLING = [
-  { step: 'C', alter: 0, octaveDelta: 0 },   // 0: C
-  { step: 'D', alter: -1, octaveDelta: 0 },  // 1: Db
-  { step: 'D', alter: 0, octaveDelta: 0 },   // 2: D
-  { step: 'E', alter: -1, octaveDelta: 0 },  // 3: Eb
-  { step: 'E', alter: 0, octaveDelta: 0 },   // 4: E
-  { step: 'F', alter: 0, octaveDelta: 0 },   // 5: F
-  { step: 'G', alter: -1, octaveDelta: 0 },  // 6: Gb
-  { step: 'G', alter: 0, octaveDelta: 0 },   // 7: G
-  { step: 'A', alter: -1, octaveDelta: 0 },  // 8: Ab
-  { step: 'A', alter: 0, octaveDelta: 0 },   // 9: A
-  { step: 'B', alter: -1, octaveDelta: 0 },  // 10: Bb
-  { step: 'C', alter: -1, octaveDelta: 1 },  // 11: Cb (diatonic b6 in Eb minor)
+  { step: 'C', alter: 0, octaveDelta: 0 },
+  { step: 'D', alter: -1, octaveDelta: 0 },
+  { step: 'D', alter: 0, octaveDelta: 0 },
+  { step: 'E', alter: -1, octaveDelta: 0 },
+  { step: 'E', alter: 0, octaveDelta: 0 },
+  { step: 'F', alter: 0, octaveDelta: 0 },
+  { step: 'G', alter: -1, octaveDelta: 0 },
+  { step: 'G', alter: 0, octaveDelta: 0 },
+  { step: 'A', alter: -1, octaveDelta: 0 },
+  { step: 'A', alter: 0, octaveDelta: 0 },
+  { step: 'B', alter: -1, octaveDelta: 0 },
+  { step: 'C', alter: -1, octaveDelta: 1 },
 ];
 
-// Guitar-friendly chord root names for Eb minor (uses B instead of Cb for readability)
+const SHARP_SPELLING = [
+  { step: 'C', alter: 0, octaveDelta: 0 },
+  { step: 'C', alter: 1, octaveDelta: 0 },
+  { step: 'D', alter: 0, octaveDelta: 0 },
+  { step: 'D', alter: 1, octaveDelta: 0 },
+  { step: 'E', alter: 0, octaveDelta: 0 },
+  { step: 'F', alter: 0, octaveDelta: 0 },
+  { step: 'F', alter: 1, octaveDelta: 0 },
+  { step: 'G', alter: 0, octaveDelta: 0 },
+  { step: 'G', alter: 1, octaveDelta: 0 },
+  { step: 'A', alter: 0, octaveDelta: 0 },
+  { step: 'A', alter: 1, octaveDelta: 0 },
+  { step: 'B', alter: 0, octaveDelta: 0 },
+];
+
 const CHORD_ROOT_SPELLING = [
-  { step: 'C', alter: 0 },   // 0: C
-  { step: 'D', alter: -1 },  // 1: Db
-  { step: 'D', alter: 0 },   // 2: D
-  { step: 'E', alter: -1 },  // 3: Eb
-  { step: 'E', alter: 0 },   // 4: E
-  { step: 'F', alter: 0 },   // 5: F
-  { step: 'G', alter: -1 },  // 6: Gb
-  { step: 'G', alter: 0 },   // 7: G
-  { step: 'A', alter: -1 },  // 8: Ab
-  { step: 'A', alter: 0 },   // 9: A
-  { step: 'B', alter: -1 },  // 10: Bb
-  { step: 'B', alter: 0 },   // 11: B
+  { step: 'C', alter: 0 },
+  { step: 'D', alter: -1 },
+  { step: 'D', alter: 0 },
+  { step: 'E', alter: -1 },
+  { step: 'E', alter: 0 },
+  { step: 'F', alter: 0 },
+  { step: 'G', alter: -1 },
+  { step: 'G', alter: 0 },
+  { step: 'A', alter: -1 },
+  { step: 'A', alter: 0 },
+  { step: 'B', alter: -1 },
+  { step: 'B', alter: 0 },
 ];
-
-function transposePitch(p, semitones = KEY_TRANSPOSE_SEMITONES) {
-  if (!p || semitones === 0) return p;
-  const midi = p.midi + semitones;
-  const pc = ((midi % 12) + 12) % 12;
-  const sp = EB_MINOR_SPELLING[pc];
-  const octave = Math.floor(midi / 12) - 1 + sp.octaveDelta;
-  return { step: sp.step, alter: sp.alter, octave, midi };
-}
-
-function transposeChordRoot(step, alter, semitones = KEY_TRANSPOSE_SEMITONES) {
-  if (semitones === 0) return { step, alter };
-  const pc = ((NOTE_SEMITONES[step] + alter + semitones) % 12 + 12) % 12;
-  return CHORD_ROOT_SPELLING[pc];
-}
-
-function formatChordRoot(step, alter) {
-  return step + (alter === 1 ? '#' : alter === -1 ? 'b' : '');
-}
-
-function transposeChordSymbolString(sym, semitones = KEY_TRANSPOSE_SEMITONES) {
-  if (semitones === 0) return sym;
-  const m = String(sym).trim().match(/^([A-G])([#b]?)(.*)$/);
-  if (!m) return sym;
-  const r = transposeChordRoot(m[1], m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0, semitones);
-  let rest = m[3] || '';
-  const slashIdx = rest.indexOf('/');
-  if (slashIdx >= 0) {
-    const bassStr = rest.slice(slashIdx + 1);
-    const bm = bassStr.match(/^([A-G])([#b]?)$/);
-    if (bm) {
-      const b = transposeChordRoot(bm[1], bm[2] === '#' ? 1 : bm[2] === 'b' ? -1 : 0, semitones);
-      rest = rest.slice(0, slashIdx) + '/' + formatChordRoot(b.step, b.alter);
-    }
-  }
-  return formatChordRoot(r.step, r.alter) + rest;
-}
-
-function parsePitch(str) {
-  if (!str || typeof str !== 'string') return null;
-  const m = str.trim().match(/^([A-Ga-g])([#b]?)(-?\d+)$/);
-  if (!m) throw new Error(`Invalid pitch string: "${str}"`);
-  const step = m[1].toUpperCase();
-  const alter = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
-  const octave = parseInt(m[3], 10);
-  const midi = (octave + 1) * 12 + NOTE_SEMITONES[step] + alter;
-  return transposePitch({ step, alter, octave, midi });
-}
 
 function escapeXml(str) {
   return String(str)
@@ -200,7 +104,6 @@ function durationToTypeAndDots(beats) {
   for (const [t, type, dots, tuplet] of table) {
     if (ticks === t) return { ticks, type, dots, tuplet };
   }
-  // Fallback: pick closest standard type
   if (ticks >= 84) return { ticks, type: 'whole', dots: 0 };
   if (ticks >= 60) return { ticks, type: 'half', dots: 1 };
   if (ticks >= 42) return { ticks, type: 'half', dots: 0 };
@@ -208,66 +111,121 @@ function durationToTypeAndDots(beats) {
   if (ticks >= 21) return { ticks, type: 'quarter', dots: 0 };
   if (ticks >= 15) return { ticks, type: 'eighth', dots: 1 };
   if (ticks >= 10) return { ticks, type: 'eighth', dots: 0 };
-  return { ticks: Math.max(1, ticks), type: '16th', dots: 0 };
+  if (ticks >= 5) return { ticks, type: '16th', dots: 0 };
+  return { ticks: Math.max(1, ticks), type: '32nd', dots: 0 };
 }
 
-function parseChordSymbol(sym) {
-  const transposed = transposeChordSymbolString(sym);
-  const m = String(transposed).trim().match(/^([A-G])([#b]?)(.*)$/);
-  if (!m) return null;
-  const rootStep = m[1];
-  const rootAlter = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
-  let rest = m[3] || '';
-  let bassStep = null;
-  let bassAlter = 0;
-  const slashIdx = rest.indexOf('/');
-  if (slashIdx >= 0) {
-    const bassStr = rest.slice(slashIdx + 1);
-    rest = rest.slice(0, slashIdx);
-    const bm = bassStr.match(/^([A-G])([#b]?)$/);
-    if (bm) {
-      bassStep = bm[1];
-      bassAlter = bm[2] === '#' ? 1 : bm[2] === 'b' ? -1 : 0;
-    }
+function makeTrackHelpers(track) {
+  const transposeSemitones = track.keyTransposeSemitones || 0;
+  const spellingTable = track.spellingMode === 'eb-minor' ? EB_MINOR_SPELLING : SHARP_SPELLING;
+
+  function transposePitch(p) {
+    if (!p || transposeSemitones === 0) return p;
+    const midi = p.midi + transposeSemitones;
+    const pc = ((midi % 12) + 12) % 12;
+    const sp = spellingTable[pc];
+    const octave = Math.floor(midi / 12) - 1 + sp.octaveDelta;
+    return { step: sp.step, alter: sp.alter, octave, midi };
   }
-  let kind = 'major';
-  let text = rest;
-  if (rest === 'm' || rest === 'min') kind = 'minor';
-  else if (rest === 'm7') kind = 'minor-seventh';
-  else if (rest === 'maj7') kind = 'major-seventh';
-  else if (rest === '7') kind = 'dominant';
-  else if (rest === 'sus2') kind = 'suspended-second';
-  else if (rest === 'sus4') kind = 'suspended-fourth';
-  else if (rest === 'dim') kind = 'diminished';
-  else if (rest === 'aug') kind = 'augmented';
-  else if (rest === '5') kind = 'power';
-  return { rootStep, rootAlter, kind, text, bassStep, bassAlter };
+
+  function parsePitch(str) {
+    if (!str || typeof str !== 'string') return null;
+    const m = str.trim().match(/^([A-Ga-g])([#b]?)(-?\d+)$/);
+    if (!m) throw new Error(`Invalid pitch string: "${str}"`);
+    const step = m[1].toUpperCase();
+    const alter = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
+    const octave = parseInt(m[3], 10);
+    const midi = (octave + 1) * 12 + NOTE_SEMITONES[step] + alter;
+    return transposePitch({ step, alter, octave, midi });
+  }
+
+  function transposeChordRoot(step, alter) {
+    if (transposeSemitones === 0) return { step, alter };
+    const pc = (((NOTE_SEMITONES[step] + alter + transposeSemitones) % 12) + 12) % 12;
+    return CHORD_ROOT_SPELLING[pc];
+  }
+
+  function formatChordRoot(step, alter) {
+    return step + (alter === 1 ? '#' : alter === -1 ? 'b' : '');
+  }
+
+  function transposeChordSymbolString(sym) {
+    if (transposeSemitones === 0) return sym;
+    const m = String(sym).trim().match(/^([A-G])([#b]?)(.*)$/);
+    if (!m) return sym;
+    const r = transposeChordRoot(m[1], m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+    let rest = m[3] || '';
+    const slashIdx = rest.indexOf('/');
+    if (slashIdx >= 0) {
+      const bassStr = rest.slice(slashIdx + 1);
+      const bm = bassStr.match(/^([A-G])([#b]?)$/);
+      if (bm) {
+        const b = transposeChordRoot(bm[1], bm[2] === '#' ? 1 : bm[2] === 'b' ? -1 : 0);
+        rest = rest.slice(0, slashIdx) + '/' + formatChordRoot(b.step, b.alter);
+      }
+    }
+    return formatChordRoot(r.step, r.alter) + rest;
+  }
+
+  function parseChordSymbol(sym) {
+    const transposed = transposeChordSymbolString(sym);
+    const m = String(transposed).trim().match(/^([A-G])([#b]?)(.*)$/);
+    if (!m) return null;
+    const rootStep = m[1];
+    const rootAlter = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
+    let rest = m[3] || '';
+    let bassStep = null;
+    let bassAlter = 0;
+    const slashIdx = rest.indexOf('/');
+    if (slashIdx >= 0) {
+      const bassStr = rest.slice(slashIdx + 1);
+      rest = rest.slice(0, slashIdx);
+      const bm = bassStr.match(/^([A-G])([#b]?)$/);
+      if (bm) {
+        bassStep = bm[1];
+        bassAlter = bm[2] === '#' ? 1 : bm[2] === 'b' ? -1 : 0;
+      }
+    }
+    let kind = 'major';
+    let text = rest;
+    if (rest === 'm' || rest === 'min') kind = 'minor';
+    else if (rest === 'm7') kind = 'minor-seventh';
+    else if (rest === 'maj7') kind = 'major-seventh';
+    else if (rest === '7') kind = 'dominant';
+    else if (rest === 'sus2') kind = 'suspended-second';
+    else if (rest === 'sus4') kind = 'suspended-fourth';
+    else if (rest === 'dim') kind = 'diminished';
+    else if (rest === 'aug') kind = 'augmented';
+    else if (rest === '5') kind = 'power';
+    return { rootStep, rootAlter, kind, text, bassStep, bassAlter };
+  }
+
+  return { parsePitch, transposeChordSymbolString, parseChordSymbol };
 }
 
-function loadAllMeasures() {
-  const files = fs
-    .readdirSync(DATA_DIR)
+function loadTrackMeasures(trackDir, track) {
+  const entries = fs.readdirSync(trackDir);
+  let files = entries
     .filter((f) => /^page\d+\.json$/i.test(f))
     .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
 
+  if (files.length === 0 && entries.includes('measures.json')) {
+    files = ['measures.json'];
+  }
   if (files.length === 0) {
-    throw new Error('No data/page*.json files found!');
+    throw new Error(`No page*.json or measures.json found in ${trackDir}`);
   }
 
   const byNum = new Map();
   for (const file of files) {
-    const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), 'utf8'));
+    const raw = JSON.parse(fs.readFileSync(path.join(trackDir, file), 'utf8'));
     for (const m of raw.measures || []) {
-      if (byNum.has(m.number)) {
-        console.warn(`Warning: duplicate measure ${m.number} in ${file}, keeping first`);
-        continue;
-      }
+      if (byNum.has(m.number)) continue;
       byNum.set(m.number, m);
     }
   }
 
   const measures = [...byNum.values()].sort((a, b) => a.number - b.number);
-  // Validate sequence and beat sums
   const warnings = [];
   for (let i = 0; i < measures.length; i++) {
     const m = measures[i];
@@ -275,7 +233,7 @@ function loadAllMeasures() {
       warnings.push(`Measure sequence gap: expected ${i + 1}, got ${m.number}`);
     }
     const targetBeats = m.timeSig ? (m.timeSig.beats * 4) / m.timeSig.beatType : 4;
-    for (const part of PARTS) {
+    for (const part of track.parts) {
       const pdata = m.parts?.[part.key];
       if (!pdata || pdata === 'rest') continue;
       const voices = Array.isArray(pdata) ? [pdata] : [pdata.v1, pdata.v2].filter(Boolean);
@@ -287,27 +245,26 @@ function loadAllMeasures() {
       });
     }
   }
-  return { measures, warnings };
+  return { measures, warnings, files };
 }
 
-function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, octState) {
+function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, octState, helpers, staffNum = null) {
   const lines = [];
   let currentBeat = 1;
   const chordMap = new Map();
-  if (isFirstVoice && measureChords && (part.key === 'guitar' || part.key === 'bass')) {
+  if (isFirstVoice && measureChords && part.showChords) {
     for (const c of measureChords) {
       chordMap.set(Number(c.beat), c.symbol);
     }
   }
 
-  const stemDir = voiceNum === 1 ? 'up' : voiceNum === 2 ? 'down' : null;
-  let lyricState = 'none'; // track syllabic continuity across notes if needed
+  const stemDir = staffNum == null ? (voiceNum === 1 ? 'up' : voiceNum === 2 ? 'down' : null) : null;
+  let lyricState = 'none';
 
   for (const ev of events) {
-    // Emit chord symbol if matching current beat (within small epsilon)
     for (const [cBeat, cSym] of [...chordMap.entries()]) {
       if (Math.abs(cBeat - currentBeat) < 0.06) {
-        const parsed = parseChordSymbol(cSym);
+        const parsed = helpers.parseChordSymbol(cSym);
         if (parsed) {
           lines.push(`      <harmony>`);
           lines.push(`        <root>`);
@@ -324,18 +281,15 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
       }
     }
 
-    // Dynamics
-    if (ev.dyn) {
+    if (ev.dyn && (staffNum == null || staffNum === 1)) {
       lines.push(`      <direction placement="below"><direction-type><dynamics><${ev.dyn}/></dynamics></direction-type></direction>`);
     }
 
-    // 8va start (MusicXML octave-shift type="down" displays 8va above staff and expects sounding pitch)
     if (ev.oct === '8va-start' && !octState.active) {
       octState.active = true;
       lines.push(`      <direction placement="above"><direction-type><octave-shift type="down" size="8" number="1"/></direction-type></direction>`);
     }
 
-    // Bass T/P technique text
     if (ev.tech === 'T' || ev.tech === 'P') {
       lines.push(`      <direction placement="below"><direction-type><words font-weight="bold" font-size="9">${ev.tech}</words></direction-type></direction>`);
     }
@@ -351,18 +305,24 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
         lines.push(`        <voice>${voiceNum}</voice>`);
         lines.push(`        <type>${type}</type>`);
         for (let d = 0; d < dots; d++) lines.push(`        <dot/>`);
+        if (tuplet) {
+          lines.push(`        <time-modification><actual-notes>${tuplet.actual}</actual-notes><normal-notes>${tuplet.normal}</normal-notes></time-modification>`);
+        }
         lines.push(`      </note>`);
       } else {
         hits.forEach((hitName, idx) => {
-          const dm = DRUM_MAP[hitName] || DRUM_MAP.snare;
+          const dm = DRUM_DEFS[hitName] || DRUM_DEFS.snare;
           lines.push(`      <note>`);
           if (idx > 0) lines.push(`        <chord/>`);
           lines.push(`        <unpitched><display-step>${dm.step}</display-step><display-octave>${dm.octave}</display-octave></unpitched>`);
           lines.push(`        <duration>${ticks}</duration>`);
-          lines.push(`        <instrument id="${dm.id}"/>`);
+          lines.push(`        <instrument id="${part.id}-${dm.code}"/>`);
           lines.push(`        <voice>${voiceNum}</voice>`);
           lines.push(`        <type>${type}</type>`);
           for (let d = 0; d < dots; d++) lines.push(`        <dot/>`);
+          if (tuplet) {
+            lines.push(`        <time-modification><actual-notes>${tuplet.actual}</actual-notes><normal-notes>${tuplet.normal}</normal-notes></time-modification>`);
+          }
           if (stemDir) lines.push(`        <stem>${stemDir}</stem>`);
           if (dm.notehead !== 'normal') lines.push(`        <notehead>${dm.notehead}</notehead>`);
           lines.push(`      </note>`);
@@ -380,12 +340,12 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
         if (tuplet) {
           lines.push(`        <time-modification><actual-notes>${tuplet.actual}</actual-notes><normal-notes>${tuplet.normal}</normal-notes></time-modification>`);
         }
+        if (staffNum != null) lines.push(`        <staff>${staffNum}</staff>`);
         lines.push(`      </note>`);
       } else {
         pitches.forEach((pStr, idx) => {
-          const p = parsePitch(pStr);
-          // In MusicXML, <clef-octave-change> and <octave-shift> expect sounding pitch in <pitch>.
-          const xmlOctave = p.octave + (part.clef.octaveChange || 0) + (octState.active ? 1 : 0);
+          const p = helpers.parsePitch(pStr);
+          const xmlOctave = p.octave + (part.clef?.octaveChange || 0) + (octState.active ? 1 : 0);
           lines.push(`      <note>`);
           if (idx > 0) lines.push(`        <chord/>`);
           lines.push(`        <pitch>`);
@@ -402,7 +362,7 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
           if (tuplet) {
             lines.push(`        <time-modification><actual-notes>${tuplet.actual}</actual-notes><normal-notes>${tuplet.normal}</normal-notes></time-modification>`);
           }
-          // Notations (ties, slurs, articulations)
+          if (staffNum != null) lines.push(`        <staff>${staffNum}</staff>`);
           const notations = [];
           if (ev.tie === 'stop' || ev.tie === 'continue') notations.push(`<tied type="stop"/>`);
           if (ev.tie === 'start' || ev.tie === 'continue') notations.push(`<tied type="start"/>`);
@@ -414,7 +374,6 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
           if (notations.length > 0) {
             lines.push(`        <notations>${notations.join('')}</notations>`);
           }
-          // Lyrics
           if (idx === 0 && ev.lyric) {
             let text = String(ev.lyric).trim();
             const startsDash = text.startsWith('-');
@@ -445,37 +404,62 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
   return lines;
 }
 
-function buildMusicXML(measures) {
+function splitGrandStaffEvents(events, splitMidi, helpers) {
+  const treble = [];
+  const bass = [];
+  for (const ev of events) {
+    const pitches = ev.p == null ? [] : Array.isArray(ev.p) ? ev.p : [ev.p];
+    const hi = [];
+    const lo = [];
+    for (const pStr of pitches) {
+      const p = helpers.parsePitch(pStr);
+      if (p.midi >= splitMidi) hi.push(pStr);
+      else lo.push(pStr);
+    }
+    treble.push({
+      ...ev,
+      p: hi.length === 0 ? null : hi.length === 1 ? hi[0] : hi,
+    });
+    bass.push({
+      ...ev,
+      p: lo.length === 0 ? null : lo.length === 1 ? lo[0] : lo,
+      dyn: null,
+    });
+  }
+  return { treble, bass };
+}
+
+function buildMusicXML(track, measures, helpers) {
   const out = [];
   out.push(`<?xml version="1.0" encoding="UTF-8"?>`);
   out.push(`<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">`);
   out.push(`<score-partwise version="4.0">`);
-  out.push(`  <work><work-title>River of Darkness</work-title></work>`);
-  out.push(`  <movement-title>Rock Band Cover</movement-title>`);
+  out.push(`  <work><work-title>${escapeXml(track.title)}</work-title></work>`);
+  out.push(`  <movement-title>${escapeXml(track.subtitle)}</movement-title>`);
   out.push(`  <identification>`);
-  out.push(`    <creator type="composer">The Midnight</creator>`);
-  out.push(`    <creator type="arranger">Felix Parker</creator>`);
-  out.push(`    <rights>CC BY-NC 4.0</rights>`);
+  out.push(`    <creator type="composer">${escapeXml(track.artist)}</creator>`);
+  out.push(`    <creator type="arranger">${escapeXml(track.arranger)}</creator>`);
+  out.push(`    <rights>${escapeXml(track.rights)}</rights>`);
   out.push(`    <encoding><software>Score Forge</software></encoding>`);
   out.push(`  </identification>`);
   out.push(`  <part-list>`);
 
-  for (const part of PARTS) {
+  for (const part of track.parts) {
     out.push(`    <score-part id="${part.id}">`);
     out.push(`      <part-name>${escapeXml(part.name)}</part-name>`);
     out.push(`      <part-abbreviation>${escapeXml(part.abbr)}</part-abbreviation>`);
     if (part.isPercussion) {
       const seen = new Set();
-      for (const dm of Object.values(DRUM_MAP)) {
-        if (seen.has(dm.id)) continue;
-        seen.add(dm.id);
-        out.push(`      <score-instrument id="${dm.id}"><instrument-name>${escapeXml(dm.name)}</instrument-name></score-instrument>`);
+      for (const dm of Object.values(DRUM_DEFS)) {
+        if (seen.has(dm.code)) continue;
+        seen.add(dm.code);
+        out.push(`      <score-instrument id="${part.id}-${dm.code}"><instrument-name>${escapeXml(dm.name)}</instrument-name></score-instrument>`);
       }
       const seenM = new Set();
-      for (const dm of Object.values(DRUM_MAP)) {
-        if (seenM.has(dm.id)) continue;
-        seenM.add(dm.id);
-        out.push(`      <midi-instrument id="${dm.id}"><midi-channel>10</midi-channel><midi-unpitched>${dm.midi}</midi-unpitched></midi-instrument>`);
+      for (const dm of Object.values(DRUM_DEFS)) {
+        if (seenM.has(dm.code)) continue;
+        seenM.add(dm.code);
+        out.push(`      <midi-instrument id="${part.id}-${dm.code}"><midi-channel>10</midi-channel><midi-unpitched>${dm.midi}</midi-unpitched></midi-instrument>`);
       }
     } else {
       out.push(`      <score-instrument id="${part.id}-I1"><instrument-name>${escapeXml(part.name)}</instrument-name></score-instrument>`);
@@ -485,8 +469,8 @@ function buildMusicXML(measures) {
   }
   out.push(`  </part-list>`);
 
-  for (let pIdx = 0; pIdx < PARTS.length; pIdx++) {
-    const part = PARTS[pIdx];
+  for (let pIdx = 0; pIdx < track.parts.length; pIdx++) {
+    const part = track.parts[pIdx];
     const octState = { active: false };
     out.push(`  <part id="${part.id}">`);
 
@@ -494,7 +478,6 @@ function buildMusicXML(measures) {
       const m = measures[mIdx];
       out.push(`    <measure number="${m.number}">`);
 
-      // Left barline (repeat start / volta start)
       if (m.barline?.left === 'repeat' || m.ending?.type === 'start' || m.ending?.type === 'start-stop') {
         out.push(`      <barline location="left">`);
         if (m.barline?.left === 'repeat') {
@@ -507,32 +490,36 @@ function buildMusicXML(measures) {
         out.push(`      </barline>`);
       }
 
-      // Attributes on measure 1 (or if time signature changes)
       if (mIdx === 0 || m.timeSig) {
         const beats = m.timeSig?.beats || 4;
         const beatType = m.timeSig?.beatType || 4;
         out.push(`      <attributes>`);
         if (mIdx === 0) out.push(`        <divisions>${DIVISIONS}</divisions>`);
         if (mIdx === 0 && !part.isPercussion) {
-          out.push(`        <key><fifths>${part.fifths}</fifths></key>`);
+          out.push(`        <key><fifths>${track.keyFifths ?? 0}</fifths></key>`);
         }
         out.push(`        <time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time>`);
         if (mIdx === 0) {
-          out.push(`        <clef>`);
-          out.push(`          <sign>${part.clef.sign}</sign>`);
-          out.push(`          <line>${part.clef.line}</line>`);
-          if (part.clef.octaveChange) {
-            out.push(`          <clef-octave-change>${part.clef.octaveChange}</clef-octave-change>`);
+          if (part.grandStaff) {
+            out.push(`        <staves>2</staves>`);
+            out.push(`        <clef number="1"><sign>G</sign><line>2</line></clef>`);
+            out.push(`        <clef number="2"><sign>F</sign><line>4</line></clef>`);
+          } else {
+            out.push(`        <clef>`);
+            out.push(`          <sign>${part.clef.sign}</sign>`);
+            out.push(`          <line>${part.clef.line}</line>`);
+            if (part.clef.octaveChange) {
+              out.push(`          <clef-octave-change>${part.clef.octaveChange}</clef-octave-change>`);
+            }
+            out.push(`        </clef>`);
           }
-          out.push(`        </clef>`);
         }
         out.push(`      </attributes>`);
       }
 
-      // Directions on top part (tempo, rehearsal, segno, coda)
       if (pIdx === 0) {
         if (mIdx === 0 || m.tempo) {
-          const bpm = m.tempo || 135;
+          const bpm = m.tempo || track.defaultBpm;
           out.push(`      <direction placement="above">`);
           out.push(`        <direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type>`);
           out.push(`        <sound tempo="${bpm}"/>`);
@@ -552,22 +539,33 @@ function buildMusicXML(measures) {
         }
       }
 
-      // Notes
       const pdata = m.parts?.[part.key];
       const measureBeats = m.timeSig ? (m.timeSig.beats * 4) / m.timeSig.beatType : 4;
       const measureTicks = Math.round(measureBeats * DIVISIONS);
 
-      if (!pdata || pdata === 'rest') {
+      if (part.grandStaff) {
+        if (!pdata || pdata === 'rest') {
+          out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice><staff>1</staff></note>`);
+          out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
+          out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>2</voice><staff>2</staff></note>`);
+        } else {
+          const evs = Array.isArray(pdata) ? pdata : pdata.v1 || [];
+          const { treble, bass } = splitGrandStaffEvents(evs, part.splitMidi ?? 60, helpers);
+          out.push(...renderVoiceEvents(treble, part, 1, m.chords, true, octState, helpers, 1));
+          out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
+          out.push(...renderVoiceEvents(bass, part, 2, null, false, octState, helpers, 2));
+        }
+      } else if (!pdata || pdata === 'rest') {
         out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice></note>`);
       } else if (Array.isArray(pdata)) {
-        out.push(...renderVoiceEvents(pdata, part, 1, m.chords, true, octState));
+        out.push(...renderVoiceEvents(pdata, part, 1, m.chords, true, octState, helpers));
       } else {
         if (pdata.v1) {
-          out.push(...renderVoiceEvents(pdata.v1, part, 1, m.chords, true, octState));
+          out.push(...renderVoiceEvents(pdata.v1, part, 1, m.chords, true, octState, helpers));
         }
         if (pdata.v2) {
           out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
-          out.push(...renderVoiceEvents(pdata.v2, part, 2, null, false, octState));
+          out.push(...renderVoiceEvents(pdata.v2, part, 2, null, false, octState, helpers));
         }
       }
 
@@ -575,7 +573,6 @@ function buildMusicXML(measures) {
         out.push(`      <direction placement="above"><direction-type><words font-weight="bold">D.S. al Coda</words></direction-type><sound dalsegno="segno"/></direction>`);
       }
 
-      // Right barline
       const hasRightBar =
         m.barline?.right ||
         m.ending?.type === 'stop' ||
@@ -610,7 +607,6 @@ function buildMusicXML(measures) {
   return out.join('\n') + '\n';
 }
 
-// --- Playback sequence expansion (handles repeats, 1st/2nd voltas, D.S. al Coda) ---
 function expandPlaybackOrder(measures) {
   const order = [];
   const segnoIdx = measures.findIndex((m) => m.navigation?.includes('segno'));
@@ -623,13 +619,10 @@ function expandPlaybackOrder(measures) {
   const repeatDone = new Set();
   let safety = 0;
 
-  while (i < measures.length && safety++ < 600) {
+  while (i < measures.length && safety++ < 800) {
     const m = measures[i];
-    if (m.barline?.left === 'repeat') {
-      repeatStart = i;
-    }
+    if (m.barline?.left === 'repeat') repeatStart = i;
 
-    // Skip 1st ending on 2nd pass
     if (repeatPass === 2 && m.ending && String(m.ending.number).includes('1') && !String(m.ending.number).includes('2')) {
       i++;
       continue;
@@ -637,13 +630,11 @@ function expandPlaybackOrder(measures) {
 
     order.push(i);
 
-    // Jump to Coda on second time through after D.S.
     if (takenDS && m.navigation?.includes('to-coda') && codaIdx >= 0) {
       i = codaIdx;
       continue;
     }
 
-    // Backward repeat
     if (m.barline?.right === 'repeat' && !repeatDone.has(`${i}-${takenDS}`)) {
       repeatDone.add(`${i}-${takenDS}`);
       repeatPass = 2;
@@ -651,12 +642,10 @@ function expandPlaybackOrder(measures) {
       continue;
     }
 
-    // Reset repeatPass after passing 2nd ending
     if (repeatPass === 2 && m.ending && String(m.ending.number).includes('2') && (m.ending.type === 'stop' || m.ending.type === 'discontinue' || m.ending.type === 'start-stop')) {
       repeatPass = 1;
     }
 
-    // D.S. al Coda
     if (m.navigation?.includes('ds-al-coda') && !takenDS && segnoIdx >= 0) {
       takenDS = true;
       repeatPass = 1;
@@ -666,28 +655,18 @@ function expandPlaybackOrder(measures) {
 
     i++;
   }
-
   return order;
 }
 
-// --- Build playback timeline JSON (for Web Audio player AND MIDI export) ---
-function buildTimeline(measures) {
+function buildTimeline(track, measures, helpers) {
   const order = expandPlaybackOrder(measures);
-  const trackNotes = {
-    voice: [],
-    flute: [],
-    guitar: [],
-    bass: [],
-    drums: [],
-  };
+  const trackNotes = Object.fromEntries(track.parts.map((p) => [p.key, []]));
   const measureTimeline = [];
   const tempoEvents = [];
 
   let cursorBeat = 0;
-  let currentTempo = 135;
-
-  // Track 8va state per part across measures
-  const oct8va = { voice: false, flute: false, guitar: false, bass: false };
+  let currentTempo = track.defaultBpm;
+  const oct8va = Object.fromEntries(track.parts.map((p) => [p.key, false]));
 
   for (let stepIdx = 0; stepIdx < order.length; stepIdx++) {
     const mIdx = order[stepIdx];
@@ -705,10 +684,10 @@ function buildTimeline(measures) {
       startBeat: cursorBeat,
       beats: measureBeats,
       rehearsal: m.rehearsal || null,
-      chords: (m.chords || []).map((c) => ({ ...c, symbol: transposeChordSymbolString(c.symbol) })),
+      chords: (m.chords || []).map((c) => ({ ...c, symbol: helpers.transposeChordSymbolString(c.symbol) })),
     });
 
-    for (const part of PARTS) {
+    for (const part of track.parts) {
       const pdata = m.parts?.[part.key];
       if (!pdata || pdata === 'rest') continue;
 
@@ -722,29 +701,30 @@ function buildTimeline(measures) {
           if (part.isPercussion) {
             if (ev.hits && ev.hits.length > 0) {
               for (const hitName of ev.hits) {
-                const dm = DRUM_MAP[hitName] || DRUM_MAP.snare;
-                trackNotes.drums.push({
+                const dm = DRUM_DEFS[hitName] || DRUM_DEFS.snare;
+                trackNotes[part.key].push({
                   midi: dm.midi,
                   drum: hitName,
                   startBeat: localBeat,
                   durationBeats: Math.min(dur, 0.5),
-                  velocity: hitName === 'hihat' ? 78 : hitName === 'crash' ? 105 : 96,
+                  velocity: hitName === 'hihat' ? 78 : hitName === 'crash' || hitName === 'china' ? 105 : 96,
                   measureNumber: m.number,
                 });
               }
             }
           } else {
             const pitches = ev.p == null ? [] : Array.isArray(ev.p) ? ev.p : [ev.p];
-            const octOffset = (part.octaveShiftSound + (oct8va[part.key] ? 1 : 0)) * 12;
+            const octOffset = ((part.octaveShiftSound || 0) + (oct8va[part.key] ? 1 : 0)) * 12;
             const velocity =
               ev.dyn === 'ff' ? 112 : ev.dyn === 'f' ? 100 : ev.dyn === 'mf' ? 88 : ev.dyn === 'mp' ? 76 : ev.dyn === 'p' ? 66 : 86;
 
             for (const pStr of pitches) {
-              const p = parsePitch(pStr);
+              const p = helpers.parsePitch(pStr);
               const midi = Math.max(0, Math.min(127, p.midi + octOffset));
-              // Merge tied continuation onto previous matching note
               if (ev.tie === 'stop' || ev.tie === 'continue') {
-                const prev = [...trackNotes[part.key]].reverse().find((n) => n.midi === midi && Math.abs(n.startBeat + n.durationBeats - localBeat) < 0.08);
+                const prev = [...trackNotes[part.key]]
+                  .reverse()
+                  .find((n) => n.midi === midi && Math.abs(n.startBeat + n.durationBeats - localBeat) < 0.08);
                 if (prev) {
                   prev.durationBeats += dur;
                   continue;
@@ -772,20 +752,44 @@ function buildTimeline(measures) {
   }
 
   return {
-    title: 'River of Darkness',
-    subtitle: 'Rock Band Cover',
-    composer: 'The Midnight',
-    arranger: 'Felix Parker',
-    defaultBpm: 135,
+    slug: track.slug,
+    title: track.title,
+    titleCn: track.titleCn || '',
+    subtitle: track.subtitle,
+    artist: track.artist,
+    composer: track.artist,
+    arranger: track.arranger,
+    creditLine: track.creditLine,
+    description: track.description,
+    cover: track.cover,
+    coverAlt: track.coverAlt,
+    defaultBpm: track.defaultBpm,
+    bpmRange: track.bpmRange || [70, 180],
+    timeSig: track.timeSig || '4/4',
+    keyLabel: track.keyLabel,
+    tabTuningLabel: track.tabTuningLabel,
     totalBeats: cursorBeat,
     totalMeasures: measures.length,
+    playbackMeasures: order.length,
+    parts: track.parts.map((p) => ({
+      id: p.id,
+      key: p.key,
+      name: p.name,
+      label: p.label,
+      shortLabel: p.shortLabel,
+      role: p.role || '',
+      desc: p.desc || '',
+      synth: p.synth,
+      defaultVol: p.defaultVol ?? 0.9,
+      isPercussion: !!p.isPercussion,
+    })),
     tempoEvents,
     measureTimeline,
     tracks: trackNotes,
   };
 }
 
-// --- Pure JS Standard MIDI File (Type 1) encoder ---
+// --- Standard MIDI Type 1 encoder ---
 function writeVarLen(val) {
   let v = Math.max(0, Math.round(val));
   const bytes = [v & 0x7f];
@@ -798,7 +802,6 @@ function writeVarLen(val) {
 }
 
 function makeTrackChunk(events) {
-  // events: [{ tick, bytes }]
   events.sort((a, b) => a.tick - b.tick || (a.order || 0) - (b.order || 0));
   const data = [];
   let prevTick = 0;
@@ -807,9 +810,7 @@ function makeTrackChunk(events) {
     prevTick = ev.tick;
     data.push(...writeVarLen(delta), ...ev.bytes);
   }
-  // End of Track meta event
   data.push(0x00, 0xff, 0x2f, 0x00);
-
   const header = Buffer.alloc(8);
   header.write('MTrk', 0, 'ascii');
   header.writeUInt32BE(data.length, 4);
@@ -821,14 +822,13 @@ function metaText(type, text) {
   return [0xff, type, ...writeVarLen(buf.length), ...buf];
 }
 
-function buildMidi(timeline) {
+function buildMidi(track, timeline) {
   const chunks = [];
-
-  // Track 0: Tempo, Time Sig, Key Sig, Markers
   const t0 = [];
-  t0.push({ tick: 0, order: 0, bytes: metaText(0x03, 'River of Darkness - Rock Band Cover') });
-  t0.push({ tick: 0, order: 1, bytes: [0xff, 0x58, 0x04, 0x04, 0x02, 0x18, 0x08] }); // 4/4
-  t0.push({ tick: 0, order: 2, bytes: [0xff, 0x59, 0x02, KEY_FIFTHS & 0xff, 0x01] }); // 6 flats, minor (Eb minor)
+  t0.push({ tick: 0, order: 0, bytes: metaText(0x03, `${track.title} - ${track.artist}`) });
+  t0.push({ tick: 0, order: 1, bytes: [0xff, 0x58, 0x04, 0x04, 0x02, 0x18, 0x08] });
+  const keyModeByte = track.keyMode === 'minor' ? 0x01 : 0x00;
+  t0.push({ tick: 0, order: 2, bytes: [0xff, 0x59, 0x02, (track.keyFifths ?? 0) & 0xff, keyModeByte] });
 
   for (const te of timeline.tempoEvents) {
     const usPerQuarter = Math.round(60000000 / te.bpm);
@@ -845,15 +845,13 @@ function buildMidi(timeline) {
   }
   chunks.push(makeTrackChunk(t0));
 
-  // Tracks 1..5: Parts
-  for (const part of PARTS) {
+  for (const part of track.parts) {
     const ch = part.midiChannel - 1;
     const evs = [];
     evs.push({ tick: 0, order: 0, bytes: metaText(0x03, part.name) });
     if (!part.isPercussion) {
       evs.push({ tick: 0, order: 1, bytes: [0xc0 | ch, (part.midiProgram - 1) & 0x7f] });
     }
-
     for (const n of timeline.tracks[part.key]) {
       const startTick = Math.round(n.startBeat * PPQ);
       const endTick = Math.max(startTick + 10, Math.round((n.startBeat + n.durationBeats) * PPQ) - 4);
@@ -866,36 +864,17 @@ function buildMidi(timeline) {
   const header = Buffer.alloc(14);
   header.write('MThd', 0, 'ascii');
   header.writeUInt32BE(6, 4);
-  header.writeUInt16BE(1, 8); // Format 1
+  header.writeUInt16BE(1, 8);
   header.writeUInt16BE(chunks.length, 10);
   header.writeUInt16BE(PPQ, 12);
-
   return Buffer.concat([header, ...chunks]);
 }
 
-// --- Guitar Tablature Engine ---
-// E Standard Tuning: E4, B3, G3, D3, A2, E2 (strings 1..6, high e to low E).
-// In Eb minor (matching The Midnight's original studio recording), E Standard produces
-// the exact main theme fingerings (e 14-13, B 14, G 13-15).
-const GUITAR_TAB_TUNING = [
-  { string: 1, label: 'e', step: 'E', alter: 0, octave: 4, midi: 64 },
-  { string: 2, label: 'B', step: 'B', alter: 0, octave: 3, midi: 59 },
-  { string: 3, label: 'G', step: 'G', alter: 0, octave: 3, midi: 55 },
-  { string: 4, label: 'D', step: 'D', alter: 0, octave: 3, midi: 50 },
-  { string: 5, label: 'A', step: 'A', alter: 0, octave: 2, midi: 45 },
-  { string: 6, label: 'E', step: 'E', alter: 0, octave: 2, midi: 40 },
-];
-
+// --- Dynamic 6-string / 7-string Guitar Tablature Engine ---
 const MAX_GUITAR_FRET = 24;
-const TAB_PART_HOME_FRET = {
-  voice: 11,
-  flute: 14,
-  guitar: 14,
-  bass: 5,
-};
 
-function solveChordFingering(midiNotes, anchorFret, homeFret) {
-  // Sort ascending so lower pitches map to thicker (higher-numbered) strings
+function solveChordFingering(midiNotes, anchorFret, homeFret, tuning) {
+  const numStrings = tuning.length;
   const sorted = midiNotes.map((midi, origIdx) => ({ midi, origIdx })).sort((a, b) => a.midi - b.midi);
   const k = sorted.length;
   let best = null;
@@ -925,10 +904,9 @@ function solveChordFingering(midiNotes, anchorFret, homeFret) {
     }
 
     const { midi, origIdx } = sorted[idx];
-    // Remaining notes need strings strictly less than this note's string
     const minStringNeeded = k - idx;
     for (let s = maxAllowedString; s >= minStringNeeded; s--) {
-      const fret = midi - GUITAR_TAB_TUNING[s - 1].midi;
+      const fret = midi - tuning[s - 1].midi;
       if (fret < 0 || fret > MAX_GUITAR_FRET) continue;
       chosen.push({ string: s, fret, midi, origIdx });
       dfs(idx + 1, s - 1, chosen);
@@ -936,12 +914,11 @@ function solveChordFingering(midiNotes, anchorFret, homeFret) {
     }
   }
 
-  dfs(0, 6, []);
+  if (k <= numStrings) dfs(0, numStrings, []);
   if (!best) {
-    // Fallback: independent per-note mapping
     return midiNotes.map((midi) => {
-      let pick = { string: 1, fret: Math.max(0, Math.min(MAX_GUITAR_FRET, midi - GUITAR_TAB_TUNING[0].midi)) };
-      for (const st of GUITAR_TAB_TUNING) {
+      let pick = { string: 1, fret: Math.max(0, Math.min(MAX_GUITAR_FRET, midi - tuning[0].midi)) };
+      for (const st of tuning) {
         const f = midi - st.midi;
         if (f >= 0 && f <= MAX_GUITAR_FRET) {
           pick = { string: st.string, fret: f };
@@ -952,7 +929,6 @@ function solveChordFingering(midiNotes, anchorFret, homeFret) {
     });
   }
 
-  // Restore original pitch order
   const result = new Array(k);
   for (const c of best) {
     result[c.origIdx] = { string: c.string, fret: c.fret };
@@ -960,10 +936,10 @@ function solveChordFingering(midiNotes, anchorFret, homeFret) {
   return result;
 }
 
-function solveSingleNoteFingering(midi, prevFret, prevString, homeFret) {
+function solveSingleNoteFingering(midi, prevFret, prevString, homeFret, tuning) {
   let best = null;
   let bestCost = Infinity;
-  for (const st of GUITAR_TAB_TUNING) {
+  for (const st of tuning) {
     const fret = midi - st.midi;
     if (fret < 0 || fret > MAX_GUITAR_FRET) continue;
     const distHome = Math.abs(fret - homeFret);
@@ -978,29 +954,49 @@ function solveSingleNoteFingering(midi, prevFret, prevString, homeFret) {
     }
   }
   if (!best) {
-    return { string: 1, fret: Math.max(0, Math.min(MAX_GUITAR_FRET, midi - GUITAR_TAB_TUNING[0].midi)) };
+    return { string: 1, fret: Math.max(0, Math.min(MAX_GUITAR_FRET, midi - tuning[0].midi)) };
   }
   return best;
 }
 
-function mapVoiceEventsToTab(events, state, homeFret) {
+function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
   const mapped = [];
+  const numStrings = tuning.length;
   for (const ev of events) {
     const pitches = ev.p == null ? [] : Array.isArray(ev.p) ? ev.p : [ev.p];
     if (pitches.length === 0) {
       mapped.push({ ...ev, parsed: [], tab: [] });
       continue;
     }
-    const parsed = pitches.map(parsePitch);
-    const midis = parsed.map((p) => p.midi);
+    const parsed = pitches.map(helpers.parsePitch);
+
+    // Preserve exact GP fret/string coordinates when present and compatible with the track's TAB tuning
+    if (
+      Array.isArray(ev.tab) &&
+      ev.tab.length === parsed.length &&
+      part.key !== 'bass' &&
+      ev.tab.every((t) => t.string >= 1 && t.string <= numStrings && t.fret >= 0 && t.fret <= MAX_GUITAR_FRET)
+    ) {
+      mapped.push({ ...ev, parsed, tab: ev.tab });
+      continue;
+    }
+
+    const octOffset = (part.octaveShiftSound || 0) * 12;
+    const midis = parsed.map((p) => {
+      // Map guitar/bass written pitch to sounding pitch if it's in the tuning range, else keep written pitch
+      const sounding = p.midi + octOffset;
+      const lowestOpen = tuning[numStrings - 1].midi;
+      return sounding >= lowestOpen ? sounding : p.midi;
+    });
+
     let tabNotes;
     if (midis.length === 1) {
-      const pick = solveSingleNoteFingering(midis[0], state.prevFret, state.prevString, homeFret);
+      const pick = solveSingleNoteFingering(midis[0], state.prevFret, state.prevString, homeFret, tuning);
       tabNotes = [pick];
       state.prevFret = pick.fret * 0.6 + homeFret * 0.4;
       state.prevString = pick.string;
     } else {
-      tabNotes = solveChordFingering(midis, state.prevFret, homeFret);
+      tabNotes = solveChordFingering(midis, state.prevFret, homeFret, tuning);
       const avgF = tabNotes.reduce((a, t) => a + t.fret, 0) / tabNotes.length;
       state.prevFret = avgF * 0.65 + homeFret * 0.35;
       state.prevString = tabNotes[tabNotes.length - 1].string;
@@ -1010,12 +1006,13 @@ function mapVoiceEventsToTab(events, state, homeFret) {
   return mapped;
 }
 
-function assignAllTabData(measures) {
+function assignAllTabData(track, measures, helpers) {
   const tabByPart = {};
-  for (const part of PARTS) {
+  const tuning = track.tabTuning;
+  for (const part of track.parts) {
     if (part.isPercussion) continue;
-    const homeFret = TAB_PART_HOME_FRET[part.key] ?? 12;
-    const state = { prevFret: homeFret, prevString: part.key === 'bass' ? 5 : 1 };
+    const homeFret = part.homeFret ?? 9;
+    const state = { prevFret: homeFret, prevString: part.key === 'bass' ? tuning.length - 1 : 1 };
     const byMeasure = new Map();
 
     for (const m of measures) {
@@ -1025,10 +1022,10 @@ function assignAllTabData(measures) {
         continue;
       }
       if (Array.isArray(pdata)) {
-        byMeasure.set(m.number, { v1: mapVoiceEventsToTab(pdata, state, homeFret), v2: null });
+        byMeasure.set(m.number, { v1: mapVoiceEventsToTab(pdata, state, homeFret, tuning, part, helpers), v2: null });
       } else {
-        const v1 = pdata.v1 ? mapVoiceEventsToTab(pdata.v1, state, homeFret) : null;
-        const v2 = pdata.v2 ? mapVoiceEventsToTab(pdata.v2, state, homeFret) : null;
+        const v1 = pdata.v1 ? mapVoiceEventsToTab(pdata.v1, state, homeFret, tuning, part, helpers) : null;
+        const v2 = pdata.v2 ? mapVoiceEventsToTab(pdata.v2, state, homeFret, tuning, part, helpers) : null;
         byMeasure.set(m.number, { v1, v2 });
       }
     }
@@ -1037,27 +1034,22 @@ function assignAllTabData(measures) {
   return tabByPart;
 }
 
-function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFirstVoice) {
+function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFirstVoice, helpers) {
   const lines = [];
   let currentBeat = 1;
   const chordMap = new Map();
-  if (isFirstVoice && measureChords && (part.key === 'guitar' || part.key === 'bass')) {
-    for (const c of measureChords) {
-      chordMap.set(Number(c.beat), c.symbol);
-    }
+  if (isFirstVoice && measureChords && part.showChords) {
+    for (const c of measureChords) chordMap.set(Number(c.beat), c.symbol);
   }
   let lyricState = 'none';
 
   for (const ev of mappedEvents) {
     for (const [cBeat, cSym] of [...chordMap.entries()]) {
       if (Math.abs(cBeat - currentBeat) < 0.06) {
-        const parsed = parseChordSymbol(cSym);
+        const parsed = helpers.parseChordSymbol(cSym);
         if (parsed) {
           lines.push(`      <harmony>`);
-          lines.push(`        <root>`);
-          lines.push(`          <root-step>${parsed.rootStep}</root-step>`);
-          if (parsed.rootAlter !== 0) lines.push(`          <root-alter>${parsed.rootAlter}</root-alter>`);
-          lines.push(`        </root>`);
+          lines.push(`        <root><root-step>${parsed.rootStep}</root-step>${parsed.rootAlter !== 0 ? `<root-alter>${parsed.rootAlter}</root-alter>` : ''}</root>`);
           lines.push(`        <kind text="${escapeXml(parsed.text)}">${parsed.kind}</kind>`);
           if (parsed.bassStep) {
             lines.push(`        <bass><bass-step>${parsed.bassStep}</bass-step>${parsed.bassAlter ? `<bass-alter>${parsed.bassAlter}</bass-alter>` : ''}</bass>`);
@@ -1094,11 +1086,7 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
       parsed.forEach((p, idx) => {
         lines.push(`      <note>`);
         if (idx > 0) lines.push(`        <chord/>`);
-        lines.push(`        <pitch>`);
-        lines.push(`          <step>${p.step}</step>`);
-        if (p.alter !== 0) lines.push(`          <alter>${p.alter}</alter>`);
-        lines.push(`          <octave>${p.octave}</octave>`);
-        lines.push(`        </pitch>`);
+        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>`);
         lines.push(`        <duration>${ticks}</duration>`);
         if (ev.tie === 'stop' || ev.tie === 'continue') lines.push(`        <tie type="stop"/>`);
         if (ev.tie === 'start' || ev.tie === 'continue') lines.push(`        <tie type="start"/>`);
@@ -1143,22 +1131,24 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
   return lines;
 }
 
-function buildGuitarTabMusicXML(measures, tabByPart) {
+function buildGuitarTabMusicXML(track, measures, tabByPart, helpers) {
+  const tuning = track.tabTuning;
+  const numStrings = tuning.length;
   const out = [];
   out.push(`<?xml version="1.0" encoding="UTF-8"?>`);
   out.push(`<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">`);
   out.push(`<score-partwise version="4.0">`);
-  out.push(`  <work><work-title>River of Darkness — Guitar Tab (All Voicings)</work-title></work>`);
-  out.push(`  <movement-title>Rock Band Cover · Tuning: E A D G B E (Standard)</movement-title>`);
+  out.push(`  <work><work-title>${escapeXml(track.title)} — Guitar Tab (All Voicings)</work-title></work>`);
+  out.push(`  <movement-title>${escapeXml(track.subtitle)} · Tuning: ${escapeXml(track.tabTuningLabel)}</movement-title>`);
   out.push(`  <identification>`);
-  out.push(`    <creator type="composer">The Midnight</creator>`);
-  out.push(`    <creator type="arranger">Felix Parker (Tab by Score Forge)</creator>`);
-  out.push(`    <rights>CC BY-NC 4.0</rights>`);
+  out.push(`    <creator type="composer">${escapeXml(track.artist)}</creator>`);
+  out.push(`    <creator type="arranger">${escapeXml(track.arranger)} (Tab by Score Forge)</creator>`);
+  out.push(`    <rights>${escapeXml(track.rights)}</rights>`);
   out.push(`    <encoding><software>Score Forge</software></encoding>`);
   out.push(`  </identification>`);
   out.push(`  <part-list>`);
 
-  for (const part of PARTS) {
+  for (const part of track.parts) {
     const partName = part.isPercussion ? part.name : `${part.name} (TAB)`;
     const partAbbr = part.isPercussion ? part.abbr : `${part.abbr} TAB`;
     out.push(`    <score-part id="${part.id}">`);
@@ -1166,16 +1156,16 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
     out.push(`      <part-abbreviation>${escapeXml(partAbbr)}</part-abbreviation>`);
     if (part.isPercussion) {
       const seen = new Set();
-      for (const dm of Object.values(DRUM_MAP)) {
-        if (seen.has(dm.id)) continue;
-        seen.add(dm.id);
-        out.push(`      <score-instrument id="${dm.id}"><instrument-name>${escapeXml(dm.name)}</instrument-name></score-instrument>`);
+      for (const dm of Object.values(DRUM_DEFS)) {
+        if (seen.has(dm.code)) continue;
+        seen.add(dm.code);
+        out.push(`      <score-instrument id="${part.id}-${dm.code}"><instrument-name>${escapeXml(dm.name)}</instrument-name></score-instrument>`);
       }
       const seenM = new Set();
-      for (const dm of Object.values(DRUM_MAP)) {
-        if (seenM.has(dm.id)) continue;
-        seenM.add(dm.id);
-        out.push(`      <midi-instrument id="${dm.id}"><midi-channel>10</midi-channel><midi-unpitched>${dm.midi}</midi-unpitched></midi-instrument>`);
+      for (const dm of Object.values(DRUM_DEFS)) {
+        if (seenM.has(dm.code)) continue;
+        seenM.add(dm.code);
+        out.push(`      <midi-instrument id="${part.id}-${dm.code}"><midi-channel>10</midi-channel><midi-unpitched>${dm.midi}</midi-unpitched></midi-instrument>`);
       }
     } else {
       out.push(`      <score-instrument id="${part.id}-I1"><instrument-name>${escapeXml(partName)}</instrument-name></score-instrument>`);
@@ -1185,8 +1175,8 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
   }
   out.push(`  </part-list>`);
 
-  for (let pIdx = 0; pIdx < PARTS.length; pIdx++) {
-    const part = PARTS[pIdx];
+  for (let pIdx = 0; pIdx < track.parts.length; pIdx++) {
+    const part = track.parts[pIdx];
     const octState = { active: false };
     out.push(`  <part id="${part.id}">`);
 
@@ -1194,7 +1184,6 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
       const m = measures[mIdx];
       out.push(`    <measure number="${m.number}">`);
 
-      // Left barline
       if (m.barline?.left === 'repeat' || m.ending?.type === 'start' || m.ending?.type === 'start-stop') {
         out.push(`      <barline location="left">`);
         if (m.barline?.left === 'repeat') {
@@ -1207,7 +1196,6 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
         out.push(`      </barline>`);
       }
 
-      // Attributes
       if (mIdx === 0 || m.timeSig) {
         const beats = m.timeSig?.beats || 4;
         const beatType = m.timeSig?.beatType || 4;
@@ -1220,10 +1208,9 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
           } else {
             out.push(`        <clef><sign>TAB</sign><line>5</line></clef>`);
             out.push(`        <staff-details>`);
-            out.push(`          <staff-lines>6</staff-lines>`);
-            // MusicXML staff-tuning line="1" is bottom line (low E / string 6), line="6" is top line (high e / string 1)
-            for (let line = 1; line <= 6; line++) {
-              const st = GUITAR_TAB_TUNING[6 - line];
+            out.push(`          <staff-lines>${numStrings}</staff-lines>`);
+            for (let line = 1; line <= numStrings; line++) {
+              const st = tuning[numStrings - line];
               out.push(`          <staff-tuning line="${line}">`);
               out.push(`            <tuning-step>${st.step}</tuning-step>`);
               if (st.alter !== 0) out.push(`            <tuning-alter>${st.alter}</tuning-alter>`);
@@ -1236,10 +1223,9 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
         out.push(`      </attributes>`);
       }
 
-      // Directions on top part (tempo, rehearsal, segno, coda)
       if (pIdx === 0) {
         if (mIdx === 0 || m.tempo) {
-          const bpm = m.tempo || 135;
+          const bpm = m.tempo || track.defaultBpm;
           out.push(`      <direction placement="above">`);
           out.push(`        <direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type>`);
           out.push(`        <sound tempo="${bpm}"/>`);
@@ -1267,12 +1253,12 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
         if (!pdata || pdata === 'rest') {
           out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice></note>`);
         } else if (Array.isArray(pdata)) {
-          out.push(...renderVoiceEvents(pdata, part, 1, null, true, octState));
+          out.push(...renderVoiceEvents(pdata, part, 1, null, true, octState, helpers));
         } else {
-          if (pdata.v1) out.push(...renderVoiceEvents(pdata.v1, part, 1, null, true, octState));
+          if (pdata.v1) out.push(...renderVoiceEvents(pdata.v1, part, 1, null, true, octState, helpers));
           if (pdata.v2) {
             out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
-            out.push(...renderVoiceEvents(pdata.v2, part, 2, null, false, octState));
+            out.push(...renderVoiceEvents(pdata.v2, part, 2, null, false, octState, helpers));
           }
         }
       } else {
@@ -1280,11 +1266,9 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
         if (!mapped || (!mapped.v1 && !mapped.v2)) {
           const { ticks: restTicks, type: restType, dots: restDots } = durationToTypeAndDots(measureBeats);
           if (pIdx === 0) {
-            // OSMD 1.8.9 skips rest tickables on TAB staves; if P1 (top staff) has 0 tickables in a measure,
-            // VexFlow's Formatter leaves subsequent beats on all TAB staves unformatted.
-            // A non-printing placeholder TabNote anchors P1's TickContext without drawing a fret number.
+            const topSt = tuning[0];
             out.push(`      <note print-object="no" color="#010203">`);
-            out.push(`        <pitch><step>E</step><octave>4</octave></pitch>`);
+            out.push(`        <pitch><step>${topSt.step}</step>${topSt.alter ? `<alter>${topSt.alter}</alter>` : ''}<octave>${topSt.octave}</octave></pitch>`);
             out.push(`        <duration>${restTicks}</duration>`);
             out.push(`        <voice>1</voice>`);
             out.push(`        <type>${restType}</type>`);
@@ -1301,12 +1285,10 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
             out.push(`      </note>`);
           }
         } else {
-          if (mapped.v1) {
-            out.push(...renderTabVoiceEvents(mapped.v1, part, 1, m.chords, true));
-          }
+          if (mapped.v1) out.push(...renderTabVoiceEvents(mapped.v1, part, 1, m.chords, true, helpers));
           if (mapped.v2) {
             out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
-            out.push(...renderTabVoiceEvents(mapped.v2, part, 2, null, false));
+            out.push(...renderTabVoiceEvents(mapped.v2, part, 2, null, false, helpers));
           }
         }
       }
@@ -1315,7 +1297,6 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
         out.push(`      <direction placement="above"><direction-type><words font-weight="bold">D.S. al Coda</words></direction-type><sound dalsegno="segno"/></direction>`);
       }
 
-      // Right barline
       const hasRightBar =
         m.barline?.right ||
         m.ending?.type === 'stop' ||
@@ -1349,20 +1330,22 @@ function buildGuitarTabMusicXML(measures, tabByPart) {
   return out.join('\n') + '\n';
 }
 
-function buildGuitarTabText(measures, tabByPart) {
+function buildGuitarTabText(track, measures, tabByPart, helpers) {
+  const tuning = track.tabTuning;
+  const numStrings = tuning.length;
+  const pitchedParts = track.parts.filter((p) => !p.isPercussion);
   const lines = [];
   lines.push('==============================================================================');
-  lines.push('  RIVER OF DARKNESS — Guitar Tablature (All Voicings)');
-  lines.push('  The Midnight · Rock Band Cover (arr. Felix Parker)');
-  lines.push('  Voicings: Voice, Flute (Sax Synth), Electric Guitar, Electric Bass');
-  lines.push('  Tempo: 135 BPM | Time: 4/4 | Key: Eb minor / Gb major (Original Recording Key)');
-  lines.push('  Tuning: E A D G B E (Standard Tuning)');
+  lines.push(`  ${track.title.toUpperCase()} — Guitar Tablature (All Voicings)`);
+  lines.push(`  ${track.artist} · ${track.subtitle} (${track.arranger})`);
+  lines.push(`  Voicings: ${pitchedParts.map((p) => p.label).join(', ')}`);
+  lines.push(`  Tempo: ${track.defaultBpm} BPM | Time: ${track.timeSig || '4/4'} | Key: ${track.keyLabel}`);
+  lines.push(`  Tuning: ${track.tabTuningLabel}`);
   lines.push('==============================================================================');
   lines.push('');
 
-  const PITCHED_PARTS = PARTS.filter((p) => !p.isPercussion);
   const MEASURES_PER_ROW = 2;
-  const SLOTS_PER_MEASURE = 32; // 2 chars per 16th-note so 2-digit frets never collide
+  const SLOTS_PER_MEASURE = 32;
 
   let i = 0;
   while (i < measures.length) {
@@ -1380,14 +1363,14 @@ function buildGuitarTabText(measures, tabByPart) {
     i = j;
 
     const headerChunks = row.map((m) => {
-      const chordStr = (m.chords || []).map((c) => transposeChordSymbolString(c.symbol)).join('/');
+      const chordStr = (m.chords || []).map((c) => helpers.transposeChordSymbolString(c.symbol)).join('/');
       const lbl = `m.${m.number}${chordStr ? ' ' + chordStr : ''}`;
       return lbl.padEnd(SLOTS_PER_MEASURE + 1, ' ');
     });
     lines.push('   ' + headerChunks.join(''));
 
     let anyActive = false;
-    for (const part of PITCHED_PARTS) {
+    for (const part of pitchedParts) {
       const hasNotes = row.some((m) => {
         const mapped = tabByPart[part.key].get(m.number);
         if (!mapped) return false;
@@ -1398,11 +1381,11 @@ function buildGuitarTabText(measures, tabByPart) {
       anyActive = true;
 
       lines.push(`  -- ${part.name} --`);
-      const strRows = GUITAR_TAB_TUNING.map((st) => `${st.label.padEnd(2, ' ')}|`);
+      const strRows = tuning.map((st) => `${st.label.padEnd(2, ' ')}|`);
 
       for (const m of row) {
         const mapped = tabByPart[part.key].get(m.number);
-        const grid = Array.from({ length: 6 }, () => Array(SLOTS_PER_MEASURE).fill('-'));
+        const grid = Array.from({ length: numStrings }, () => Array(SLOTS_PER_MEASURE).fill('-'));
 
         if (mapped) {
           for (const voiceEvs of [mapped.v1, mapped.v2].filter(Boolean)) {
@@ -1411,6 +1394,7 @@ function buildGuitarTabText(measures, tabByPart) {
               const slot = Math.min(SLOTS_PER_MEASURE - 2, Math.round(beat * 8));
               for (const t of ev.tab || []) {
                 const sIdx = t.string - 1;
+                if (sIdx < 0 || sIdx >= numStrings) continue;
                 const txt = String(t.fret);
                 if (txt.length === 1) {
                   grid[sIdx][slot] = txt;
@@ -1424,7 +1408,7 @@ function buildGuitarTabText(measures, tabByPart) {
           }
         }
 
-        for (let s = 0; s < 6; s++) {
+        for (let s = 0; s < numStrings; s++) {
           strRows[s] += grid[s].join('') + '|';
         }
       }
@@ -1432,48 +1416,133 @@ function buildGuitarTabText(measures, tabByPart) {
       for (const r of strRows) lines.push(r);
     }
 
-    if (!anyActive) {
-      lines.push('  (all pitched voicings rest)');
-    }
+    if (!anyActive) lines.push('  (all pitched voicings rest)');
     lines.push('');
   }
 
   return lines.join('\n');
 }
 
-// --- Main ---
-const { measures, warnings } = loadAllMeasures();
-console.log(`Loaded ${measures.length} measures from data/page*.json`);
-if (warnings.length > 0) {
-  console.warn(`Validation warnings (${warnings.length}):`);
-  for (const w of warnings.slice(0, 30)) console.warn('  -', w);
-  if (warnings.length > 30) console.warn(`  ...and ${warnings.length - 30} more`);
-} else {
-  console.log('All measures passed beat-count and sequence validation!');
+function discoverTracks(filterSlug) {
+  const dirs = fs
+    .readdirSync(DATA_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(DATA_DIR, d.name, 'track.json')))
+    .map((d) => d.name);
+
+  // Preferred display order: river-of-darkness first, damocles second, then alphabetical
+  const preferred = ['river-of-darkness', 'damocles'];
+  dirs.sort((a, b) => {
+    const ia = preferred.indexOf(a);
+    const ib = preferred.indexOf(b);
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return a.localeCompare(b);
+  });
+
+  if (filterSlug) {
+    if (!dirs.includes(filterSlug)) {
+      throw new Error(`Unknown track "${filterSlug}". Available: ${dirs.join(', ')}`);
+    }
+    return [filterSlug];
+  }
+  return dirs;
 }
 
-const xml = buildMusicXML(measures);
-const xmlPath = path.join(OUT_DIR, 'river-of-darkness.musicxml');
-fs.writeFileSync(xmlPath, xml, 'utf8');
-console.log(`Wrote ${xmlPath} (${(xml.length / 1024).toFixed(1)} KB)`);
+function buildTrack(slug) {
+  const trackDir = path.join(DATA_DIR, slug);
+  const track = JSON.parse(fs.readFileSync(path.join(trackDir, 'track.json'), 'utf8'));
+  const trackOutDir = path.join(OUT_DIR, slug);
+  fs.mkdirSync(trackOutDir, { recursive: true });
 
-const tabByPart = assignAllTabData(measures);
-const tabXml = buildGuitarTabMusicXML(measures, tabByPart);
-const tabXmlPath = path.join(OUT_DIR, 'river-of-darkness-tab.musicxml');
-fs.writeFileSync(tabXmlPath, tabXml, 'utf8');
-console.log(`Wrote ${tabXmlPath} (${(tabXml.length / 1024).toFixed(1)} KB)`);
+  const helpers = makeTrackHelpers(track);
+  const { measures, warnings } = loadTrackMeasures(trackDir, track);
 
-const tabTxt = buildGuitarTabText(measures, tabByPart);
-const tabTxtPath = path.join(OUT_DIR, 'river-of-darkness-tab.txt');
-fs.writeFileSync(tabTxtPath, tabTxt, 'utf8');
-console.log(`Wrote ${tabTxtPath} (${(tabTxt.length / 1024).toFixed(1)} KB)`);
+  console.log(`\n=== [${slug}] ${track.title} (${track.artist}) ===`);
+  console.log(`Loaded ${measures.length} measures from data/${slug}/`);
+  if (warnings.length > 0) {
+    console.warn(`Validation warnings (${warnings.length}):`);
+    for (const w of warnings.slice(0, 20)) console.warn('  -', w);
+    if (warnings.length > 20) console.warn(`  ...and ${warnings.length - 20} more`);
+  } else {
+    console.log('All measures passed beat-count and sequence validation!');
+  }
 
-const timeline = buildTimeline(measures);
-const timelinePath = path.join(OUT_DIR, 'timeline.json');
-fs.writeFileSync(timelinePath, JSON.stringify(timeline), 'utf8');
-console.log(`Wrote ${timelinePath} (${timeline.measureTimeline.length} playback measures, ${(timeline.totalBeats / 135 * 60).toFixed(1)}s at 135 BPM)`);
+  const xml = buildMusicXML(track, measures, helpers);
+  const xmlPath = path.join(trackOutDir, `${slug}.musicxml`);
+  fs.writeFileSync(xmlPath, xml, 'utf8');
+  console.log(`Wrote ${path.relative(ROOT_DIR, xmlPath)} (${(xml.length / 1024).toFixed(1)} KB)`);
 
-const midiBuf = buildMidi(timeline);
-const midiPath = path.join(OUT_DIR, 'river-of-darkness.mid');
-fs.writeFileSync(midiPath, midiBuf);
-console.log(`Wrote ${midiPath} (${(midiBuf.length / 1024).toFixed(1)} KB)`);
+  const tabByPart = assignAllTabData(track, measures, helpers);
+  const tabXml = buildGuitarTabMusicXML(track, measures, tabByPart, helpers);
+  const tabXmlPath = path.join(trackOutDir, `${slug}-tab.musicxml`);
+  fs.writeFileSync(tabXmlPath, tabXml, 'utf8');
+  console.log(`Wrote ${path.relative(ROOT_DIR, tabXmlPath)} (${(tabXml.length / 1024).toFixed(1)} KB)`);
+
+  const tabTxt = buildGuitarTabText(track, measures, tabByPart, helpers);
+  const tabTxtPath = path.join(trackOutDir, `${slug}-tab.txt`);
+  fs.writeFileSync(tabTxtPath, tabTxt, 'utf8');
+  console.log(`Wrote ${path.relative(ROOT_DIR, tabTxtPath)} (${(tabTxt.length / 1024).toFixed(1)} KB)`);
+
+  const timeline = buildTimeline(track, measures, helpers);
+  const timelinePath = path.join(trackOutDir, 'timeline.json');
+  fs.writeFileSync(timelinePath, JSON.stringify(timeline), 'utf8');
+  const durationSec = (timeline.totalBeats / track.defaultBpm) * 60;
+  console.log(
+    `Wrote ${path.relative(ROOT_DIR, timelinePath)} (${timeline.measureTimeline.length} playback measures, ${durationSec.toFixed(1)}s at ${track.defaultBpm} BPM)`
+  );
+
+  const midiBuf = buildMidi(track, timeline);
+  const midiPath = path.join(trackOutDir, `${slug}.mid`);
+  fs.writeFileSync(midiPath, midiBuf);
+  console.log(`Wrote ${path.relative(ROOT_DIR, midiPath)} (${(midiBuf.length / 1024).toFixed(1)} KB)`);
+
+  return {
+    slug: track.slug,
+    title: track.title,
+    titleCn: track.titleCn || '',
+    subtitle: track.subtitle,
+    artist: track.artist,
+    creditLine: track.creditLine,
+    description: track.description,
+    cover: track.cover,
+    coverAlt: track.coverAlt,
+    defaultBpm: track.defaultBpm,
+    bpmRange: track.bpmRange || [70, 180],
+    timeSig: track.timeSig || '4/4',
+    keyLabel: track.keyLabel,
+    tabTuningLabel: track.tabTuningLabel,
+    totalMeasures: timeline.totalMeasures,
+    playbackMeasures: timeline.playbackMeasures,
+    totalBeats: timeline.totalBeats,
+    durationSec: Math.round(durationSec),
+    partCount: track.parts.length,
+    parts: timeline.parts,
+    files: {
+      musicxml: `/output/${slug}/${slug}.musicxml`,
+      tabXml: `/output/${slug}/${slug}-tab.musicxml`,
+      tabTxt: `/output/${slug}/${slug}-tab.txt`,
+      midi: `/output/${slug}/${slug}.mid`,
+      wav: `/output/${slug}/${slug}.wav`,
+      timeline: `/output/${slug}/timeline.json`,
+      stemsDir: `/output/${slug}/stems`,
+    },
+  };
+}
+
+// --- Main ---
+const trackArgIdx = process.argv.indexOf('--track');
+const filterSlug = trackArgIdx >= 0 ? process.argv[trackArgIdx + 1] : null;
+const slugs = discoverTracks(filterSlug);
+
+const catalogEntries = [];
+for (const slug of slugs) {
+  catalogEntries.push(buildTrack(slug));
+}
+
+// Write/update output/catalog.json with all tracks
+if (!filterSlug) {
+  const catalogPath = path.join(OUT_DIR, 'catalog.json');
+  fs.writeFileSync(catalogPath, JSON.stringify({ tracks: catalogEntries }, null, 2), 'utf8');
+  console.log(`\nWrote ${path.relative(ROOT_DIR, catalogPath)} (${catalogEntries.length} tracks)`);
+}

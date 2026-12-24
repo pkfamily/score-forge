@@ -44,6 +44,8 @@
       <score-instrument id="P5-I46"><instrument-name>Open Hi-Hat</instrument-name></score-instrument>
       <score-instrument id="P5-I44"><instrument-name>Pedal Hi-Hat</instrument-name></score-instrument>
       <score-instrument id="P5-I49"><instrument-name>Crash Cymbal 1</instrument-name></score-instrument>
+      <score-instrument id="P5-I52"><instrument-name>Chinese Cymbal</instrument-name></score-instrument>
+      <score-instrument id="P5-I55"><instrument-name>Splash Cymbal</instrument-name></score-instrument>
       <score-instrument id="P5-I51"><instrument-name>Ride Cymbal 1</instrument-name></score-instrument>
       <score-instrument id="P5-I50"><instrument-name>High Tom</instrument-name></score-instrument>
       <score-instrument id="P5-I47"><instrument-name>Low-Mid Tom</instrument-name></score-instrument>
@@ -55,6 +57,8 @@
       <midi-instrument id="P5-I46"><midi-channel>10</midi-channel><midi-unpitched>46</midi-unpitched></midi-instrument>
       <midi-instrument id="P5-I44"><midi-channel>10</midi-channel><midi-unpitched>44</midi-unpitched></midi-instrument>
       <midi-instrument id="P5-I49"><midi-channel>10</midi-channel><midi-unpitched>49</midi-unpitched></midi-instrument>
+      <midi-instrument id="P5-I52"><midi-channel>10</midi-channel><midi-unpitched>52</midi-unpitched></midi-instrument>
+      <midi-instrument id="P5-I55"><midi-channel>10</midi-channel><midi-unpitched>55</midi-unpitched></midi-instrument>
       <midi-instrument id="P5-I51"><midi-channel>10</midi-channel><midi-unpitched>51</midi-unpitched></midi-instrument>
       <midi-instrument id="P5-I50"><midi-channel>10</midi-channel><midi-unpitched>50</midi-unpitched></midi-instrument>
       <midi-instrument id="P5-I47"><midi-channel>10</midi-channel><midi-unpitched>47</midi-unpitched></midi-instrument>

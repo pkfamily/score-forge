@@ -1,0 +1,206 @@
+{
+  "tracks": [
+    {
+      "slug": "river-of-darkness",
+      "title": "River of Darkness",
+      "titleCn": "黑暗之河",
+      "subtitle": "Rock Band Cover",
+      "artist": "The Midnight",
+      "creditLine": "Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)",
+      "description": "Follow every measure in real time with synchronized 5-stem audio, instant tempo scaling, isolated part views, and a complete 6-string Guitar TAB edition.",
+      "cover": "/assets/river-of-darkness-cover.jpg",
+      "coverAlt": "River of Darkness (黑暗之河) watercolor album artwork showing a lone boat with a glowing coral lantern drifting toward distant city lights in the rain",
+      "defaultBpm": 135,
+      "bpmRange": [
+        70,
+        180
+      ],
+      "timeSig": "4/4",
+      "keyLabel": "E♭ minor / G♭ major (6♭)",
+      "tabTuningLabel": "E A D G B E (Standard)",
+      "totalMeasures": 140,
+      "playbackMeasures": 180,
+      "totalBeats": 720,
+      "durationSec": 320,
+      "partCount": 5,
+      "parts": [
+        {
+          "id": "P1",
+          "key": "voice",
+          "name": "Voice",
+          "label": "Voice",
+          "shortLabel": "Voice",
+          "role": "Lead Melody",
+          "desc": "Synth-voice lead melody carrying the vocal hooks and chorus lines.",
+          "synth": "voice",
+          "defaultVol": 0.9,
+          "isPercussion": false
+        },
+        {
+          "id": "P2",
+          "key": "flute",
+          "name": "Flute",
+          "label": "Flute (Sax Synth)",
+          "shortLabel": "Flute",
+          "role": "Sax / Counter-Melody",
+          "desc": "Expressive saxophone-voiced counter-melody and iconic synthwave solos.",
+          "synth": "sax",
+          "defaultVol": 0.9,
+          "isPercussion": false
+        },
+        {
+          "id": "P3",
+          "key": "guitar",
+          "name": "Electric Guitar",
+          "label": "Guitar (Clean)",
+          "shortLabel": "Guitar",
+          "role": "Clean Arpeggios & Chords",
+          "desc": "Standard-tuned clean guitar arpeggios, chords, and rhythmic drive.",
+          "synth": "guitar-clean",
+          "defaultVol": 0.9,
+          "isPercussion": false
+        },
+        {
+          "id": "P4",
+          "key": "bass",
+          "name": "Electric Bass",
+          "label": "Bass (Pick/Slap)",
+          "shortLabel": "Bass",
+          "role": "Pick & Slap Foundation",
+          "desc": "Driving 8th-note pick bass with punctuated thumb/pop slap passages.",
+          "synth": "bass",
+          "defaultVol": 0.95,
+          "isPercussion": false
+        },
+        {
+          "id": "P5",
+          "key": "drums",
+          "name": "Drumset",
+          "label": "Drums",
+          "shortLabel": "Drums",
+          "role": "Rock Kit",
+          "desc": "Four-on-the-floor synthwave rock groove, fills, and crash accents.",
+          "synth": "drums",
+          "defaultVol": 0.9,
+          "isPercussion": true
+        }
+      ],
+      "files": {
+        "musicxml": "/output/river-of-darkness/river-of-darkness.musicxml",
+        "tabXml": "/output/river-of-darkness/river-of-darkness-tab.musicxml",
+        "tabTxt": "/output/river-of-darkness/river-of-darkness-tab.txt",
+        "midi": "/output/river-of-darkness/river-of-darkness.mid",
+        "wav": "/output/river-of-darkness/river-of-darkness.wav",
+        "timeline": "/output/river-of-darkness/timeline.json",
+        "stemsDir": "/output/river-of-darkness/stems"
+      }
+    },
+    {
+      "slug": "damocles",
+      "title": "Damocles",
+      "titleCn": "一髮懸劍",
+      "subtitle": "Full Band Transcription",
+      "artist": "Sleep Token",
+      "creditLine": "Full Band Transcription · Sleep Token · Even in Arcadia (2025)",
+      "description": "Vessel's fragile grand piano, merged lead & bridge vocals, II's intricate drum grooves, and IV's crushing 7-string Drop G♯ guitars — fully synced with 6 isolated stems.",
+      "cover": "/assets/damocles-cover.jpg",
+      "coverAlt": "Damocles (一髮懸劍) Chinese ink-wash watercolor artwork showing a weary hooded figure on a weathered gilded throne inside a stone pavilion above a sea of clouds beneath a sword suspended by a single silver thread",
+      "defaultBpm": 156,
+      "bpmRange": [
+        80,
+        210
+      ],
+      "timeSig": "4/4",
+      "keyLabel": "F♯ major / D♯ minor (6♯)",
+      "tabTuningLabel": "G♯ D♯ G♯ C♯ F♯ A♯ D♯ (7-String Drop G♯)",
+      "totalMeasures": 172,
+      "playbackMeasures": 172,
+      "totalBeats": 688,
+      "durationSec": 265,
+      "partCount": 6,
+      "parts": [
+        {
+          "id": "P1",
+          "key": "vocals",
+          "name": "Vocals",
+          "label": "Vocals (Vessel)",
+          "shortLabel": "Vocals",
+          "role": "Lead & Bridge Harmonies",
+          "desc": "Vessel's lead vocal melody merged with Bridge backing harmonies (v1/v2).",
+          "synth": "voice",
+          "defaultVol": 0.9,
+          "isPercussion": false
+        },
+        {
+          "id": "P2",
+          "key": "piano",
+          "name": "Acoustic Grand Piano",
+          "label": "Piano (Vessel)",
+          "shortLabel": "Piano",
+          "role": "Grand Staff Backbone",
+          "desc": "Vulnerable grand-staff piano voicings anchoring the verses, choruses, and outro.",
+          "synth": "piano",
+          "defaultVol": 0.95,
+          "isPercussion": false
+        },
+        {
+          "id": "P3",
+          "key": "guitarClean",
+          "name": "Clean Guitar",
+          "label": "Guitar (Clean)",
+          "shortLabel": "Clean Gtr",
+          "role": "Ambient Clean Layers",
+          "desc": "7-string Drop G♯ atmospheric clean textures through Post-Chorus & Verse 2.",
+          "synth": "guitar-clean",
+          "defaultVol": 0.85,
+          "isPercussion": false
+        },
+        {
+          "id": "P4",
+          "key": "guitarDist",
+          "name": "Distortion Guitar",
+          "label": "Guitar (7-Str Dist)",
+          "shortLabel": "Dist Gtr",
+          "role": "7-String Drop G♯ Riffs",
+          "desc": "High-gain 7-string Drop G♯ power chords and palm-muted riffs from Chorus 2 onward.",
+          "synth": "guitar-dist",
+          "defaultVol": 0.88,
+          "isPercussion": false
+        },
+        {
+          "id": "P5",
+          "key": "bass",
+          "name": "Electric Bass",
+          "label": "Bass (B-Standard)",
+          "shortLabel": "Bass",
+          "role": "Low B-Standard Foundation",
+          "desc": "Deep B-standard pick bass locking in with the 7-string guitars and kick.",
+          "synth": "bass-low",
+          "defaultVol": 0.95,
+          "isPercussion": false
+        },
+        {
+          "id": "P6",
+          "key": "drums",
+          "name": "Drumset",
+          "label": "Drums (II)",
+          "shortLabel": "Drums",
+          "role": "Progressive Metal Kit",
+          "desc": "II's dynamic groove, ghost notes, china/splash accents, and linear fills.",
+          "synth": "drums",
+          "defaultVol": 0.9,
+          "isPercussion": true
+        }
+      ],
+      "files": {
+        "musicxml": "/output/damocles/damocles.musicxml",
+        "tabXml": "/output/damocles/damocles-tab.musicxml",
+        "tabTxt": "/output/damocles/damocles-tab.txt",
+        "midi": "/output/damocles/damocles.mid",
+        "wav": "/output/damocles/damocles.wav",
+        "timeline": "/output/damocles/timeline.json",
+        "stemsDir": "/output/damocles/stems"
+      }
+    }
+  ]
+}

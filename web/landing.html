@@ -3,32 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>River of Darkness (黑暗之河) — Score Forge</title>
-  <meta name="description" content="Interactive 5-part rock band score, 6-string guitar TAB, and synchronized multi-stem audio player for River of Darkness." />
-  <meta property="og:title" content="River of Darkness — Score Forge" />
-  <meta property="og:description" content="Interactive full-band sheet music, Guitar TAB, and 5-stem audio studio." />
+  <title>Score Forge — Interactive Full-Band Scores</title>
+  <meta name="description" content="Interactive multi-stem band scores, Guitar TAB, and synchronized audio studio for River of Darkness and Damocles." />
+  <meta property="og:title" content="Score Forge — Interactive Full-Band Scores" />
+  <meta property="og:description" content="Interactive full-band sheet music, Guitar TAB, and synchronized multi-stem audio studio." />
   <meta property="og:image" content="/assets/river-of-darkness-cover.jpg" />
-  <link rel="icon" type="image/jpeg" href="/assets/river-of-darkness-cover.jpg" />
+  <link id="favicon-link" rel="icon" type="image/jpeg" href="/assets/river-of-darkness-cover.jpg" />
   <link rel="stylesheet" href="/landing.css" />
 </head>
 <body>
   <header class="site-nav">
     <a class="brand" href="/">
-      <img class="brand-thumb" src="/assets/river-of-darkness-cover.jpg" alt="River of Darkness cover art" />
+      <img class="brand-thumb" id="nav-brand-thumb" src="/assets/river-of-darkness-cover.jpg" alt="Score Forge cover art" />
       <span class="brand-text">
         <strong>Score Forge</strong>
-        <span class="brand-cn">黑暗之河</span>
+        <span class="brand-cn" id="nav-brand-cn">黑暗之河</span>
       </span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#sections">Song Map</a>
-      <a href="#stems">5 Stems</a>
+      <a href="#stems" id="nav-stems-link">Stems</a>
       <a href="#downloads">Downloads</a>
-      <a class="nav-cta" href="/studio">Open Studio →</a>
+      <a class="nav-cta" id="nav-studio-cta" href="/studio">Open Studio →</a>
     </nav>
   </header>
 
   <main>
+    <section class="track-switcher-bar" aria-label="Select Score">
+      <div class="track-switcher-inner">
+        <span class="switcher-kicker">Library</span>
+        <div class="track-cards" id="track-cards"></div>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -37,27 +44,27 @@
             <span class="eyebrow-dot"></span>
             <span>Interactive Full-Band Score</span>
             <span class="eyebrow-sep">·</span>
-            <span class="eyebrow-cn">黑暗之河</span>
+            <span class="eyebrow-cn" id="hero-cn">黑暗之河</span>
           </div>
 
-          <h1>River of Darkness</h1>
-          <p class="credit">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</p>
+          <h1 id="hero-title">River of Darkness</h1>
+          <p class="credit" id="hero-credit">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</p>
 
-          <p class="lead">
+          <p class="lead" id="hero-lead">
             Follow every measure in real time with synchronized 5-stem audio, instant tempo scaling,
             isolated part views, and a complete 6-string Guitar TAB edition.
           </p>
 
           <div class="meta-pills">
-            <span class="meta-pill">E♭ minor / G♭ major</span>
-            <span class="meta-pill">135 BPM · 4/4</span>
+            <span class="meta-pill" id="hero-key">E♭ minor / G♭ major</span>
+            <span class="meta-pill" id="hero-bpm">135 BPM · 4/4</span>
             <span class="meta-pill" id="hero-measures">140 Measures (180 w/ repeats)</span>
-            <span class="meta-pill">5 Synced Stems</span>
+            <span class="meta-pill" id="hero-stems-pill">5 Synced Stems</span>
           </div>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/studio">Open Score Studio</a>
-            <a class="btn btn-teal" href="/studio?mode=tab">Open Guitar Tab</a>
+            <a class="btn btn-primary" id="hero-studio-btn" href="/studio">Open Score Studio</a>
+            <a class="btn btn-teal" id="hero-tab-btn" href="/studio?mode=tab">Open Guitar Tab</a>
             <a class="btn btn-ghost" href="#downloads">Download Files</a>
           </div>
 
@@ -66,7 +73,7 @@
             <div class="qp-body">
               <div class="qp-top">
                 <span class="qp-title">Full Mix Preview</span>
-                <span class="qp-section-badge" id="qp-section">Prelude · m. 1</span>
+                <span class="qp-section-badge" id="qp-section">m. 1</span>
                 <span class="qp-time"><span id="qp-current">0:00</span> / <span id="qp-total">5:20</span></span>
               </div>
               <input id="qp-scrubber" class="qp-scrubber" type="range" min="0" max="1000" value="0" aria-label="Seek preview" />
@@ -79,12 +86,13 @@
             <div class="cover-glow" aria-hidden="true"></div>
             <img
               class="cover-img"
+              id="hero-cover-img"
               src="/assets/river-of-darkness-cover.jpg"
-              alt="River of Darkness (黑暗之河) watercolor album artwork showing a lone boat with a glowing coral lantern drifting toward distant city lights in the rain"
+              alt="Album artwork"
             />
             <div class="cover-caption">
-              <span>黑暗之河 · River of Darkness</span>
-              <span>Full Band Transcription</span>
+              <span id="hero-caption-title">黑暗之河 · River of Darkness</span>
+              <span id="hero-caption-sub">Full Band Transcription</span>
             </div>
           </div>
         </div>
@@ -110,73 +118,13 @@
       <div class="section-head">
         <div>
           <span class="section-kicker">Band Arrangement</span>
-          <h2>5 Synchronized Instrument Stems</h2>
+          <h2 id="stems-heading">Synchronized Instrument Stems</h2>
         </div>
         <p class="section-desc">
           Isolate any part in the studio to focus on its notation and mix, or download individual WAV stems.
         </p>
       </div>
-      <div class="stems-grid">
-        <article class="stem-card">
-          <div class="stem-top">
-            <span class="stem-badge">P1</span>
-            <h3>Voice</h3>
-          </div>
-          <p>Lead vocal melody with full lyrics aligned across verses, choruses, and bridge.</p>
-          <div class="stem-actions">
-            <a class="link-pill" href="/studio?isolate=voice">Isolate in Studio →</a>
-            <a class="link-subtle" href="/output/stems/voice.wav" download>WAV Stem</a>
-          </div>
-        </article>
-
-        <article class="stem-card">
-          <div class="stem-top">
-            <span class="stem-badge">P2</span>
-            <h3>Flute (Sax Synth)</h3>
-          </div>
-          <p>Soaring synth-sax &amp; flute lead lines with 8va passages and expressive duetto hooks.</p>
-          <div class="stem-actions">
-            <a class="link-pill" href="/studio?isolate=flute">Isolate in Studio →</a>
-            <a class="link-subtle" href="/output/stems/flute.wav" download>WAV Stem</a>
-          </div>
-        </article>
-
-        <article class="stem-card">
-          <div class="stem-top">
-            <span class="stem-badge">P3</span>
-            <h3>Guitar (Clean)</h3>
-          </div>
-          <p>Arpeggiated chord voicings and clean synthwave rhythm, available in standard &amp; 6-string TAB.</p>
-          <div class="stem-actions">
-            <a class="link-pill" href="/studio?mode=tab&isolate=guitar">Open in Guitar Tab →</a>
-            <a class="link-subtle" href="/output/stems/guitar.wav" download>WAV Stem</a>
-          </div>
-        </article>
-
-        <article class="stem-card">
-          <div class="stem-top">
-            <span class="stem-badge">P4</span>
-            <h3>Bass (Pick / Slap)</h3>
-          </div>
-          <p>Driving eighth-note E♭m–B–D♭ foundation anchoring the groove through every section.</p>
-          <div class="stem-actions">
-            <a class="link-pill" href="/studio?isolate=bass">Isolate in Studio →</a>
-            <a class="link-subtle" href="/output/stems/bass.wav" download>WAV Stem</a>
-          </div>
-        </article>
-
-        <article class="stem-card">
-          <div class="stem-top">
-            <span class="stem-badge">P5</span>
-            <h3>Drums</h3>
-          </div>
-          <p>Full rock kit notation with kick, snare, hats, toms, crashes, and section transitions.</p>
-          <div class="stem-actions">
-            <a class="link-pill" href="/studio?isolate=drums">Isolate in Studio →</a>
-            <a class="link-subtle" href="/output/stems/drums.wav" download>WAV Stem</a>
-          </div>
-        </article>
-      </div>
+      <div class="stems-grid" id="stems-grid"></div>
     </section>
 
     <section class="content-section" id="downloads">
@@ -186,43 +134,17 @@
           <h2>Score &amp; Audio Downloads</h2>
         </div>
         <p class="section-desc">
-          Compiled directly from the structured Score Forge source with validated beat counts and expanded repeats.
+          Compiled directly from the structured Score Forge source with validated beat counts and full playback timing.
         </p>
       </div>
-      <div class="downloads-grid">
-        <a class="dl-card" href="/output/river-of-darkness.musicxml" download>
-          <span class="dl-ext">MusicXML</span>
-          <strong>Full 5-Part Score</strong>
-          <span>Import into MuseScore, Finale, Dorico, or Sibelius.</span>
-        </a>
-        <a class="dl-card" href="/output/river-of-darkness-tab.musicxml" download>
-          <span class="dl-ext">Tab XML</span>
-          <strong>6-String Guitar TAB Score</strong>
-          <span>Standard E A D G B E tablature for pitched parts + drums.</span>
-        </a>
-        <a class="dl-card" href="/output/river-of-darkness-tab.txt" download>
-          <span class="dl-ext">TXT</span>
-          <strong>ASCII Guitar Tab</strong>
-          <span>Plain-text printable tablature for quick reference.</span>
-        </a>
-        <a class="dl-card" href="/output/river-of-darkness.mid" download>
-          <span class="dl-ext">MIDI</span>
-          <strong>Expanded Type 1 MIDI</strong>
-          <span>All repeats, voltas, and D.S. al Coda expanded (180 bars).</span>
-        </a>
-        <a class="dl-card" href="/output/river-of-darkness.wav" download>
-          <span class="dl-ext">WAV</span>
-          <strong>Full Mix Audio</strong>
-          <span>Pre-rendered 16-bit PCM mix of all 5 synthesized stems.</span>
-        </a>
-      </div>
+      <div class="downloads-grid" id="downloads-grid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span><strong>River of Darkness</strong> (黑暗之河) · Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
-      <a href="/studio">Launch Score Studio →</a>
+      <span id="footer-credit"><strong>River of Darkness</strong> (黑暗之河) · Rock Band Cover · The Midnight</span>
+      <a id="footer-studio-link" href="/studio">Launch Score Studio →</a>
     </div>
   </footer>
 

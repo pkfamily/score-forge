@@ -13,20 +13,24 @@
 <body>
   <header class="topbar">
     <div class="title-wrap">
-      <a class="topbar-cover-link" href="/" title="Back to Landing Page">
-        <img class="topbar-cover" src="/assets/river-of-darkness-cover.jpg" alt="River of Darkness cover" />
+      <a class="topbar-cover-link" id="topbar-home-link" href="/" title="Back to Landing Page">
+        <img class="topbar-cover" id="studio-cover-img" src="/assets/river-of-darkness-cover.jpg" alt="Track cover" />
       </a>
       <div class="title-block">
-        <h1>River of Darkness <span class="title-cn">黑暗之河</span></h1>
-        <span class="subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
+        <h1><span id="studio-title">River of Darkness</span> <span class="title-cn" id="studio-title-cn">黑暗之河</span></h1>
+        <span class="subtitle" id="studio-subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
       </div>
     </div>
     <div class="downloads">
-      <a class="btn btn-secondary btn-home" href="/" title="Back to Landing Page">← Home</a>
-      <a class="btn btn-secondary" href="/output/river-of-darkness.musicxml" download>MusicXML</a>
-      <a class="btn btn-secondary" href="/output/river-of-darkness-tab.musicxml" download>Tab XML</a>
-      <a class="btn btn-secondary" href="/output/river-of-darkness-tab.txt" download>Tab TXT</a>
-      <a class="btn btn-secondary" href="/output/river-of-darkness.mid" download>MIDI</a>
+      <label class="track-switcher-wrap" for="track-select" title="Switch Track">
+        <span class="track-switcher-label">Track</span>
+        <select id="track-select" class="track-select" aria-label="Select track"></select>
+      </label>
+      <a class="btn btn-secondary btn-home" id="btn-home-link" href="/" title="Back to Landing Page">← Home</a>
+      <a class="btn btn-secondary" id="dl-musicxml" href="/output/river-of-darkness/river-of-darkness.musicxml" download>MusicXML</a>
+      <a class="btn btn-secondary" id="dl-tabxml" href="/output/river-of-darkness/river-of-darkness-tab.musicxml" download>Tab XML</a>
+      <a class="btn btn-secondary" id="dl-tabtxt" href="/output/river-of-darkness/river-of-darkness-tab.txt" download>Tab TXT</a>
+      <a class="btn btn-secondary" id="dl-midi" href="/output/river-of-darkness/river-of-darkness.mid" download>MIDI</a>
     </div>
   </header>
 
@@ -73,11 +77,11 @@
 
   <main class="workspace">
     <aside class="mixer-panel">
-      <a class="sidebar-cover-card" href="/" title="View Cover & Song Overview">
-        <img class="sidebar-cover-img" src="/assets/river-of-darkness-cover.jpg" alt="River of Darkness artwork" />
+      <a class="sidebar-cover-card" id="sidebar-cover-link" href="/" title="View Cover & Song Overview">
+        <img class="sidebar-cover-img" id="sidebar-cover-img" src="/assets/river-of-darkness-cover.jpg" alt="Track artwork" />
         <div class="sidebar-cover-meta">
-          <strong>黑暗之河</strong>
-          <span>River of Darkness</span>
+          <strong id="sidebar-title-cn">黑暗之河</strong>
+          <span id="sidebar-title">River of Darkness</span>
         </div>
       </a>
       <h2>Band Mixer</h2>
@@ -85,12 +89,12 @@
       <div class="score-info">
         <h3>Score Info</h3>
         <ul>
-          <li><strong>Key:</strong> E♭ minor / G♭ major (6♭)</li>
-          <li><strong>Time:</strong> 4/4</li>
-          <li><strong>Tempo:</strong> 135 BPM</li>
+          <li><strong>Key:</strong> <span id="info-key">E♭ minor / G♭ major (6♭)</span></li>
+          <li><strong>Time:</strong> <span id="info-time">4/4</span></li>
+          <li><strong>Tempo:</strong> <span id="info-tempo">135 BPM</span></li>
           <li><strong>Measures:</strong> <span id="info-measures">—</span></li>
           <li><strong>Parts:</strong> <span id="info-parts">Voice, Flute, Guitar, Bass, Drums</span></li>
-          <li><strong>Tab Tuning:</strong> E A D G B E (Standard)</li>
+          <li><strong>Tab Tuning:</strong> <span id="info-tuning">E A D G B E (Standard)</span></li>
         </ul>
       </div>
     </aside>

@@ -1,23 +1,50 @@
-const BASE_BPM = 135;
-const BASE_SEC_PER_BEAT = 60 / BASE_BPM;
-
-const audio = new Audio('/output/river-of-darkness.wav');
+const audio = new Audio();
 audio.preload = 'metadata';
 
 const els = {
+  favicon: document.getElementById('favicon-link'),
+  navBrandThumb: document.getElementById('nav-brand-thumb'),
+  navBrandCn: document.getElementById('nav-brand-cn'),
+  navStemsLink: document.getElementById('nav-stems-link'),
+  navStudioCta: document.getElementById('nav-studio-cta'),
+  trackCards: document.getElementById('track-cards'),
+  heroCn: document.getElementById('hero-cn'),
+  heroTitle: document.getElementById('hero-title'),
+  heroCredit: document.getElementById('hero-credit'),
+  heroLead: document.getElementById('hero-lead'),
+  heroKey: document.getElementById('hero-key'),
+  heroBpm: document.getElementById('hero-bpm'),
+  heroMeasures: document.getElementById('hero-measures'),
+  heroStemsPill: document.getElementById('hero-stems-pill'),
+  heroStudioBtn: document.getElementById('hero-studio-btn'),
+  heroTabBtn: document.getElementById('hero-tab-btn'),
+  heroCoverImg: document.getElementById('hero-cover-img'),
+  heroCaptionTitle: document.getElementById('hero-caption-title'),
+  heroCaptionSub: document.getElementById('hero-caption-sub'),
   playBtn: document.getElementById('qp-play'),
   scrubber: document.getElementById('qp-scrubber'),
   timeCurrent: document.getElementById('qp-current'),
   timeTotal: document.getElementById('qp-total'),
   sectionBadge: document.getElementById('qp-section'),
   coverFrame: document.getElementById('cover-frame'),
-  heroMeasures: document.getElementById('hero-measures'),
   sectionsGrid: document.getElementById('landing-sections'),
+  stemsHeading: document.getElementById('stems-heading'),
+  stemsGrid: document.getElementById('stems-grid'),
+  downloadsGrid: document.getElementById('downloads-grid'),
+  footerCredit: document.getElementById('footer-credit'),
+  footerStudioLink: document.getElementById('footer-studio-link'),
 };
 
+let catalog = null;
+let activeTrack = null;
 let timeline = null;
 let sectionEntries = [];
 let rafId = null;
+
+function getSecPerBeat() {
+  const bpm = activeTrack?.defaultBpm || timeline?.defaultBpm || 135;
+  return 60 / bpm;
+}
 
 function formatTime(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -31,9 +58,9 @@ function getDurationSeconds() {
     return audio.duration;
   }
   if (timeline?.totalBeats) {
-    return timeline.totalBeats * BASE_SEC_PER_BEAT;
+    return timeline.totalBeats * getSecPerBeat();
   }
-  return 320;
+  return activeTrack?.durationSec || 260;
 }
 
 function updatePlayerUI() {
@@ -44,27 +71,21 @@ function updatePlayerUI() {
   els.scrubber.value = total > 0 ? Math.round((cur / total) * 1000) : 0;
 
   if (timeline?.measureTimeline?.length) {
-    const beat = cur / BASE_SEC_PER_BEAT;
+    const beat = cur / getSecPerBeat();
     let currentMeasure = timeline.measureTimeline[0];
     let activeSection = sectionEntries[0] || null;
 
     for (const mt of timeline.measureTimeline) {
-      if (mt.startBeat <= beat) {
-        currentMeasure = mt;
-      } else {
-        break;
-      }
+      if (mt.startBeat <= beat) currentMeasure = mt;
+      else break;
     }
 
     for (const entry of sectionEntries) {
-      if (entry.startBeat <= beat) {
-        activeSection = entry;
-      } else {
-        break;
-      }
+      if (entry.startBeat <= beat) activeSection = entry;
+      else break;
     }
 
-    const label = activeSection ? activeSection.label : 'Score';
+    const label = activeSection ? activeSection.label : 'Intro';
     els.sectionBadge.textContent = `${label} · m. ${currentMeasure.measureNumber}`;
 
     for (const entry of sectionEntries) {
@@ -107,7 +128,7 @@ async function togglePlay() {
 }
 
 async function previewFromBeat(startBeat) {
-  audio.currentTime = Math.max(0, startBeat * BASE_SEC_PER_BEAT);
+  audio.currentTime = Math.max(0, startBeat * getSecPerBeat());
   updatePlayerUI();
   try {
     await audio.play();
@@ -116,11 +137,12 @@ async function previewFromBeat(startBeat) {
   }
 }
 
-function buildSectionCards() {
+function buildSectionCards(track) {
   if (!timeline?.measureTimeline) return;
   els.sectionsGrid.innerHTML = '';
   sectionEntries = [];
 
+  const secPerBeat = getSecPerBeat();
   const seen = new Set();
   for (const mt of timeline.measureTimeline) {
     if (!mt.rehearsal) continue;
@@ -128,7 +150,7 @@ function buildSectionCards() {
     if (seen.has(key)) continue;
     seen.add(key);
 
-    const startSec = mt.startBeat * BASE_SEC_PER_BEAT;
+    const startSec = mt.startBeat * secPerBeat;
     const card = document.createElement('article');
     card.className = 'section-card';
     card.innerHTML = `
@@ -138,14 +160,12 @@ function buildSectionCards() {
       </div>
       <div class="section-meta">Measure ${mt.measureNumber} · Beat ${mt.startBeat + 1}</div>
       <div class="section-card-actions">
-        <a class="card-studio-link" href="/studio?beat=${mt.startBeat}">Open in Studio →</a>
+        <a class="card-studio-link" href="/studio?track=${encodeURIComponent(track.slug)}&beat=${mt.startBeat}">Open in Studio →</a>
         <button class="card-preview-btn" type="button">▶ Listen</button>
       </div>
     `;
 
-    const previewBtn = card.querySelector('.card-preview-btn');
-    previewBtn.addEventListener('click', () => previewFromBeat(mt.startBeat));
-
+    card.querySelector('.card-preview-btn').addEventListener('click', () => previewFromBeat(mt.startBeat));
     els.sectionsGrid.appendChild(card);
     sectionEntries.push({
       label: mt.rehearsal,
@@ -156,8 +176,153 @@ function buildSectionCards() {
   }
 }
 
-els.playBtn.addEventListener('click', togglePlay);
+function buildStemCards(track) {
+  els.stemsHeading.textContent = `${track.partCount} Synchronized Instrument Stems`;
+  els.stemsGrid.innerHTML = '';
+  for (const part of track.parts) {
+    const card = document.createElement('article');
+    card.className = 'stem-card';
+    const isGuitar = part.key.toLowerCase().includes('guitar');
+    const studioHref = isGuitar
+      ? `/studio?track=${encodeURIComponent(track.slug)}&mode=tab&isolate=${encodeURIComponent(part.key)}`
+      : `/studio?track=${encodeURIComponent(track.slug)}&isolate=${encodeURIComponent(part.key)}`;
+    const linkLabel = isGuitar ? 'Open in Guitar Tab →' : 'Isolate in Studio →';
+    card.innerHTML = `
+      <div class="stem-top">
+        <span class="stem-badge">${part.id}</span>
+        <h3>${part.label}</h3>
+      </div>
+      <p>${part.desc || part.role || ''}</p>
+      <div class="stem-actions">
+        <a class="link-pill" href="${studioHref}">${linkLabel}</a>
+        <a class="link-subtle" href="${track.files.stemsDir}/${part.key}.wav" download>WAV Stem</a>
+      </div>
+    `;
+    els.stemsGrid.appendChild(card);
+  }
+}
 
+function buildDownloadCards(track) {
+  const repeatNote =
+    track.playbackMeasures !== track.totalMeasures
+      ? `All repeats and voltas expanded (${track.playbackMeasures} bars).`
+      : `Full linear arrangement (${track.totalMeasures} bars at ${track.defaultBpm} BPM).`;
+
+  els.downloadsGrid.innerHTML = `
+    <a class="dl-card" href="${track.files.musicxml}" download>
+      <span class="dl-ext">MusicXML</span>
+      <strong>Full ${track.partCount}-Part Score</strong>
+      <span>Import into MuseScore, Finale, Dorico, or Sibelius.</span>
+    </a>
+    <a class="dl-card" href="${track.files.tabXml}" download>
+      <span class="dl-ext">Tab XML</span>
+      <strong>Guitar TAB Score</strong>
+      <span>${track.tabTuningLabel} tablature for pitched parts + drums.</span>
+    </a>
+    <a class="dl-card" href="${track.files.tabTxt}" download>
+      <span class="dl-ext">TXT</span>
+      <strong>ASCII Guitar Tab</strong>
+      <span>Plain-text printable tablature for quick reference.</span>
+    </a>
+    <a class="dl-card" href="${track.files.midi}" download>
+      <span class="dl-ext">MIDI</span>
+      <strong>Type 1 Multi-Track MIDI</strong>
+      <span>${repeatNote}</span>
+    </a>
+    <a class="dl-card" href="${track.files.wav}" download>
+      <span class="dl-ext">WAV</span>
+      <strong>Full Mix Audio</strong>
+      <span>Pre-rendered 16-bit PCM mix of all ${track.partCount} synthesized stems.</span>
+    </a>
+  `;
+}
+
+function buildTrackSwitcher() {
+  els.trackCards.innerHTML = '';
+  for (const track of catalog.tracks) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'track-card-btn' + (track.slug === activeTrack?.slug ? ' active' : '');
+    btn.dataset.slug = track.slug;
+    btn.innerHTML = `
+      <img class="track-card-thumb" src="${track.cover}" alt="${track.title} cover" />
+      <span class="track-card-meta">
+        <strong>${track.title} <span class="track-card-cn">${track.titleCn || ''}</span></strong>
+        <span>${track.artist} · ${track.defaultBpm} BPM · ${track.partCount} Stems</span>
+      </span>
+    `;
+    btn.addEventListener('click', () => selectTrack(track.slug, true));
+    els.trackCards.appendChild(btn);
+  }
+}
+
+async function selectTrack(slug, updateUrl = false) {
+  const track = catalog.tracks.find((t) => t.slug === slug) || catalog.tracks[0];
+  activeTrack = track;
+
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('track', track.slug);
+    window.history.replaceState({}, '', url);
+  }
+
+  audio.pause();
+  audio.src = track.files.wav;
+  audio.currentTime = 0;
+  syncPlayState();
+
+  document.title = `${track.title}${track.titleCn ? ` (${track.titleCn})` : ''} — Score Forge`;
+  if (els.favicon) els.favicon.href = track.cover;
+  els.navBrandThumb.src = track.cover;
+  els.navBrandCn.textContent = track.titleCn || track.title;
+  els.navStemsLink.textContent = `${track.partCount} Stems`;
+  const studioHref = `/studio?track=${encodeURIComponent(track.slug)}`;
+  els.navStudioCta.href = studioHref;
+  els.heroStudioBtn.href = studioHref;
+  els.heroTabBtn.href = `${studioHref}&mode=tab`;
+  els.footerStudioLink.href = studioHref;
+
+  els.heroCn.textContent = track.titleCn || track.artist;
+  els.heroTitle.textContent = track.title;
+  els.heroCredit.textContent = track.creditLine;
+  els.heroLead.textContent = track.description;
+  els.heroKey.textContent = track.keyLabel;
+  els.heroBpm.textContent = `${track.defaultBpm} BPM · ${track.timeSig}`;
+  const repeatText =
+    track.playbackMeasures !== track.totalMeasures
+      ? ` (${track.playbackMeasures} w/ repeats)`
+      : '';
+  els.heroMeasures.textContent = `${track.totalMeasures} Measures${repeatText}`;
+  els.heroStemsPill.textContent = `${track.partCount} Synced Stems`;
+
+  els.heroCoverImg.src = track.cover;
+  els.heroCoverImg.alt = track.coverAlt || track.title;
+  els.heroCaptionTitle.textContent = track.titleCn ? `${track.titleCn} · ${track.title}` : track.title;
+  els.heroCaptionSub.textContent = `${track.artist} · ${track.subtitle}`;
+
+  els.footerCredit.innerHTML = `<strong>${track.title}</strong>${track.titleCn ? ` (${track.titleCn})` : ''} · ${track.creditLine}`;
+
+  for (const btn of els.trackCards.querySelectorAll('.track-card-btn')) {
+    btn.classList.toggle('active', btn.dataset.slug === track.slug);
+  }
+
+  buildStemCards(track);
+  buildDownloadCards(track);
+
+  els.sectionsGrid.innerHTML = '<div class="loading-placeholder">Loading song sections...</div>';
+  try {
+    const res = await fetch(track.files.timeline);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    timeline = await res.json();
+    buildSectionCards(track);
+    updatePlayerUI();
+  } catch (err) {
+    els.sectionsGrid.innerHTML = `<div class="loading-placeholder">Could not load song sections (${err.message}).</div>`;
+    console.error(err);
+  }
+}
+
+els.playBtn.addEventListener('click', togglePlay);
 els.scrubber.addEventListener('input', (e) => {
   const total = getDurationSeconds();
   audio.currentTime = (Number(e.target.value) / 1000) * total;
@@ -171,16 +336,16 @@ audio.addEventListener('loadedmetadata', updatePlayerUI);
 
 async function init() {
   try {
-    const res = await fetch('/output/timeline.json');
+    const res = await fetch('/output/catalog.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    timeline = await res.json();
-    if (els.heroMeasures) {
-      els.heroMeasures.textContent = `${timeline.totalMeasures} Measures (${timeline.measureTimeline.length} w/ repeats)`;
-    }
-    buildSectionCards();
-    updatePlayerUI();
+    catalog = await res.json();
+    const params = new URLSearchParams(window.location.search);
+    const initialSlug = params.get('track') || catalog.tracks[0].slug;
+    activeTrack = catalog.tracks.find((t) => t.slug === initialSlug) || catalog.tracks[0];
+    buildTrackSwitcher();
+    await selectTrack(activeTrack.slug, false);
   } catch (err) {
-    els.sectionsGrid.innerHTML = `<div class="loading-placeholder">Could not load song sections (${err.message}).</div>`;
+    els.sectionsGrid.innerHTML = `<div class="loading-placeholder">Could not load track catalog (${err.message}).</div>`;
     console.error(err);
   }
 }
