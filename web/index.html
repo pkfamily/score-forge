@@ -80,6 +80,12 @@
     </aside>
 
     <section class="score-viewport" id="score-viewport">
+      <div class="instrument-filter-bar" id="instrument-filter-bar" role="group" aria-label="Visible Instruments in Score">
+        <span class="filter-label">Visible Parts:</span>
+        <div id="instrument-filter-pills" class="filter-pills"></div>
+        <button id="btn-filter-all" class="filter-action-btn" type="button" title="Show all 5 instruments">Show All</button>
+        <span class="filter-hint">Click to toggle · Double-click to isolate</span>
+      </div>
       <div id="score-status" class="score-status">Loading MusicXML score...</div>
       <div id="score-stage" class="score-stage theme-dark">
         <div id="osmd-container"></div>

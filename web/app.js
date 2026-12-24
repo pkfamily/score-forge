@@ -1,10 +1,12 @@
 const INSTRUMENTS = [
-  { key: 'voice', label: 'Voice', vol: 0.9 },
-  { key: 'flute', label: 'Flute (Sax Synth)', vol: 0.9 },
-  { key: 'guitar', label: 'Guitar (Clean)', vol: 0.9 },
-  { key: 'bass', label: 'Bass (Pick/Slap)', vol: 0.95 },
-  { key: 'drums', label: 'Drums', vol: 0.9 },
+  { key: 'voice', label: 'Voice', shortLabel: 'Voice', partId: 'P1', vol: 0.9 },
+  { key: 'flute', label: 'Flute (Sax Synth)', shortLabel: 'Flute', partId: 'P2', vol: 0.9 },
+  { key: 'guitar', label: 'Guitar (Clean)', shortLabel: 'Guitar', partId: 'P3', vol: 0.9 },
+  { key: 'bass', label: 'Bass (Pick/Slap)', shortLabel: 'Bass', partId: 'P4', vol: 0.95 },
+  { key: 'drums', label: 'Drums', shortLabel: 'Drums', partId: 'P5', vol: 0.9 },
 ];
+
+const PART_ID_TO_KEY = Object.fromEntries(INSTRUMENTS.map((i) => [i.partId, i.key]));
 
 const BASE_BPM = 135;
 
@@ -40,6 +42,7 @@ const state = {
   stems: {},
   muted: {},
   soloed: {},
+  visibleParts: Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true])),
   volumes: Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol])),
   bpm: BASE_BPM,
   isPlaying: false,
@@ -77,6 +80,8 @@ const els = {
   progressSlider: document.getElementById('progress-slider'),
   sectionPills: document.getElementById('section-pills'),
   mixerChannels: document.getElementById('mixer-channels'),
+  instrumentFilterPills: document.getElementById('instrument-filter-pills'),
+  btnFilterAll: document.getElementById('btn-filter-all'),
   infoMeasures: document.getElementById('info-measures'),
   infoParts: document.getElementById('info-parts'),
   scoreStatus: document.getElementById('score-status'),
@@ -239,7 +244,12 @@ function computeMeasureBoxes() {
     const staffMeasures = measureList[mIdx];
     if (!staffMeasures || !staffMeasures.length) continue;
 
-    const valid = staffMeasures.filter(Boolean);
+    const valid = staffMeasures.filter((m) => {
+      if (!m || !m.PositionAndShape || !m.parentStaffLine) return false;
+      if (typeof m.isVisible === 'function' && !m.isVisible()) return false;
+      if (m.ParentStaff?.ParentInstrument && m.ParentStaff.ParentInstrument.Visible === false) return false;
+      return true;
+    });
     if (!valid.length) continue;
 
     const topMeasure = valid[0];
@@ -596,6 +606,153 @@ function playTestClip() {
   }, 1800);
 }
 
+function getVisibleInstrumentKeys() {
+  return INSTRUMENTS.filter((i) => state.visibleParts[i.key]).map((i) => i.key);
+}
+
+function updateInfoParts() {
+  if (!els.infoParts) return;
+  const visible = INSTRUMENTS.filter((i) => state.visibleParts[i.key]);
+  if (state.scoreMode === 'tab') {
+    const tabParts = visible.filter((i) => i.key !== 'drums').map((i) => i.shortLabel);
+    const hasDrums = visible.some((i) => i.key === 'drums');
+    const segments = [];
+    if (tabParts.length) segments.push(`${tabParts.join(', ')} (6-String TAB)`);
+    if (hasDrums) segments.push('Drums');
+    els.infoParts.textContent = segments.join(' + ') || 'None';
+  } else {
+    els.infoParts.textContent = visible.map((i) => i.shortLabel).join(', ') || 'None';
+  }
+}
+
+function applyVisiblePartsToOSMD() {
+  if (!state.osmd || !state.osmd.Sheet || !state.osmd.Sheet.Instruments) return false;
+  let changed = false;
+  const osmdInstruments = state.osmd.Sheet.Instruments;
+  osmdInstruments.forEach((osmdInst, idx) => {
+    const key = PART_ID_TO_KEY[osmdInst.IdString] || INSTRUMENTS[idx]?.key;
+    if (!key) return;
+    const nextVisible = Boolean(state.visibleParts[key]);
+    if (osmdInst.Visible !== nextVisible) {
+      osmdInst.Visible = nextVisible;
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+function syncInstrumentVisibilityUI() {
+  const visibleKeys = getVisibleInstrumentKeys();
+  const allVisible = visibleKeys.length === INSTRUMENTS.length;
+  const onlyOneVisible = visibleKeys.length === 1;
+
+  if (els.instrumentFilterPills) {
+    const pills = els.instrumentFilterPills.querySelectorAll('button[data-filter-key]');
+    for (const pill of pills) {
+      const key = pill.dataset.filterKey;
+      const isVisible = Boolean(state.visibleParts[key]);
+      const isLast = isVisible && onlyOneVisible;
+      pill.classList.toggle('active', isVisible);
+      pill.classList.toggle('last-visible', isLast);
+      pill.setAttribute('aria-pressed', String(isVisible));
+      pill.title = isLast
+        ? 'At least one instrument must remain visible (double-click to show all)'
+        : 'Click to toggle · Double-click to isolate';
+    }
+  }
+
+  if (els.btnFilterAll) {
+    els.btnFilterAll.disabled = allVisible;
+  }
+
+  if (els.mixerChannels) {
+    for (const inst of INSTRUMENTS) {
+      const isVisible = Boolean(state.visibleParts[inst.key]);
+      const btn = els.mixerChannels.querySelector(`button[data-action="visible"][data-key="${inst.key}"]`);
+      if (btn) {
+        btn.classList.toggle('visible-on', isVisible);
+        btn.classList.toggle('visible-off', !isVisible);
+        btn.setAttribute('aria-pressed', String(isVisible));
+        btn.title = isVisible
+          ? 'Hide in score (Shift+click to isolate)'
+          : 'Show in score (Shift+click to isolate)';
+      }
+      const channel = btn?.closest('.mixer-channel');
+      if (channel) {
+        channel.classList.toggle('part-hidden', !isVisible);
+      }
+    }
+  }
+
+  updateInfoParts();
+}
+
+function commitVisibilityChange() {
+  syncInstrumentVisibilityUI();
+  state.lastScrolledSystemY = null;
+  state.lastHighlightedMeasure = null;
+  renderScore({ updateGraphic: true });
+}
+
+function toggleInstrumentVisibility(key) {
+  const currentlyVisible = Boolean(state.visibleParts[key]);
+  if (currentlyVisible && getVisibleInstrumentKeys().length <= 1) {
+    return;
+  }
+  state.visibleParts[key] = !currentlyVisible;
+  commitVisibilityChange();
+}
+
+function isolateInstrument(key) {
+  const visibleKeys = getVisibleInstrumentKeys();
+  if (visibleKeys.length === 1 && visibleKeys[0] === key) {
+    showAllInstruments();
+    return;
+  }
+  for (const inst of INSTRUMENTS) {
+    state.visibleParts[inst.key] = inst.key === key;
+  }
+  commitVisibilityChange();
+}
+
+function showAllInstruments() {
+  for (const inst of INSTRUMENTS) {
+    state.visibleParts[inst.key] = true;
+  }
+  commitVisibilityChange();
+}
+
+function buildInstrumentFilterUI() {
+  if (!els.instrumentFilterPills) return;
+  els.instrumentFilterPills.innerHTML = '';
+  for (const inst of INSTRUMENTS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-pill active';
+    btn.dataset.filterKey = inst.key;
+    btn.textContent = inst.shortLabel;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.addEventListener('click', (e) => {
+      if (e.shiftKey) {
+        isolateInstrument(inst.key);
+      } else {
+        toggleInstrumentVisibility(inst.key);
+      }
+    });
+    btn.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      isolateInstrument(inst.key);
+    });
+    els.instrumentFilterPills.appendChild(btn);
+  }
+
+  if (els.btnFilterAll) {
+    els.btnFilterAll.addEventListener('click', showAllInstruments);
+  }
+
+  syncInstrumentVisibilityUI();
+}
+
 function buildMixerUI() {
   els.mixerChannels.innerHTML = '';
   for (const inst of INSTRUMENTS) {
@@ -605,6 +762,7 @@ function buildMixerUI() {
       <div class="mixer-header">
         <span>${inst.label}</span>
         <div class="mixer-btns">
+          <button class="mini-btn visible-on" data-action="visible" data-key="${inst.key}" title="Hide in score (Shift+click to isolate)" aria-pressed="true">👁</button>
           <button class="mini-btn" data-action="mute" data-key="${inst.key}">M</button>
           <button class="mini-btn" data-action="solo" data-key="${inst.key}">S</button>
         </div>
@@ -618,6 +776,14 @@ function buildMixerUI() {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const { action, key } = btn.dataset;
+    if (action === 'visible') {
+      if (e.shiftKey) {
+        isolateInstrument(key);
+      } else {
+        toggleInstrumentVisibility(key);
+      }
+      return;
+    }
     if (action === 'mute') {
       state.muted[key] = !state.muted[key];
       btn.classList.toggle('muted', state.muted[key]);
@@ -657,9 +823,13 @@ function buildSectionPills() {
   }
 }
 
-function renderScore() {
+function renderScore({ updateGraphic = false } = {}) {
   if (!state.osmd) return;
   applyThemeToOSMD();
+  const visibilityChanged = applyVisiblePartsToOSMD();
+  if ((updateGraphic || visibilityChanged) && typeof state.osmd.updateGraphic === 'function') {
+    state.osmd.updateGraphic();
+  }
   state.osmd.render();
   styleRenderedSvgForTheme();
   requestAnimationFrame(() => {
@@ -685,12 +855,7 @@ async function switchScoreMode(mode) {
   state.scoreMode = mode;
   if (els.btnModeFull) els.btnModeFull.classList.toggle('active', mode === 'full');
   if (els.btnModeTab) els.btnModeTab.classList.toggle('active', mode === 'tab');
-  if (els.infoParts) {
-    els.infoParts.textContent =
-      mode === 'tab'
-        ? 'Voice, Flute, Guitar, Bass (6-String TAB) + Drums'
-        : 'Voice, Flute, Guitar, Bass, Drums';
-  }
+  updateInfoParts();
   if (!state.osmd) return;
 
   try {
@@ -754,6 +919,7 @@ function handleScoreClick(e) {
 
 async function init() {
   buildMixerUI();
+  buildInstrumentFilterUI();
   initStems();
 
   els.btnPlay.addEventListener('click', startPlayback);
