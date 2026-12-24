@@ -20,6 +20,10 @@ const MIME_TYPES = {
   '.wav': 'audio/wav',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
 };
 
 const server = http.createServer((req, res) => {
@@ -27,6 +31,8 @@ const server = http.createServer((req, res) => {
   let filePath;
 
   if (urlPath === '/' || urlPath === '/index.html') {
+    filePath = path.join(__dirname, 'web', 'landing.html');
+  } else if (urlPath === '/studio' || urlPath === '/studio/' || urlPath === '/studio.html' || urlPath === '/player') {
     filePath = path.join(__dirname, 'web', 'index.html');
   } else if (urlPath.startsWith('/output/')) {
     filePath = path.join(__dirname, urlPath.slice(1));

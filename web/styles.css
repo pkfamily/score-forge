@@ -32,11 +32,50 @@ body {
   gap: 16px;
 }
 
+.title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-cover-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 77, 141, 0.45);
+  box-shadow: 0 0 12px rgba(255, 77, 141, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.topbar-cover-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(255, 77, 141, 0.45);
+}
+
+.topbar-cover {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+}
+
 .title-block h1 {
   margin: 0;
   font-size: 1.25rem;
   letter-spacing: 0.02em;
   color: #fff;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.title-cn {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
 }
 
 .subtitle {
@@ -44,7 +83,15 @@ body {
   color: var(--muted);
 }
 
-.downloads { display: flex; gap: 8px; }
+.downloads { display: flex; gap: 8px; align-items: center; }
+
+.btn-home {
+  border-color: rgba(94, 234, 212, 0.35);
+  color: var(--accent-2);
+}
+.btn-home:hover:not(:disabled) {
+  background: rgba(94, 234, 212, 0.14);
+}
 
 .btn {
   border: 1px solid var(--border);
@@ -212,6 +259,58 @@ body {
   overflow-y: auto;
 }
 
+.sidebar-cover-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.09), rgba(31, 35, 52, 0.92));
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.3s ease;
+}
+
+.sidebar-cover-card:hover {
+  border-color: rgba(255, 77, 141, 0.5);
+}
+
+body.is-playing .sidebar-cover-card {
+  border-color: rgba(255, 77, 141, 0.65);
+  box-shadow: 0 0 20px rgba(255, 77, 141, 0.26);
+}
+
+.sidebar-cover-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-cover-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-cover-meta strong {
+  font-size: 0.92rem;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-cover-meta span {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .mixer-panel h2, .mixer-panel h3 {
   margin: 0 0 12px;
   font-size: 0.9rem;
@@ -278,11 +377,37 @@ body {
 .score-info strong { color: var(--text); }
 
 .score-pane {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
+  background: #10131e;
+}
+
+.score-pane::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  background-image: url('/assets/river-of-darkness-cover.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(44px) saturate(1.1);
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.theme-light-mode .score-pane::before {
+  opacity: 0;
+}
+
+.score-pane > * {
+  position: relative;
+  z-index: 1;
 }
 
 .score-viewport {
@@ -291,7 +416,7 @@ body {
   background:
     radial-gradient(circle at top center, rgba(255, 77, 141, 0.08), transparent 45%),
     radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.06), transparent 45%),
-    #10131e;
+    rgba(16, 19, 30, 0.72);
   padding: 24px;
   scroll-behavior: smooth;
 }

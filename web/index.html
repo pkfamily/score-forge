@@ -3,17 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>River of Darkness — Score Forge</title>
+  <title>River of Darkness — Score Forge Studio</title>
+  <meta property="og:title" content="River of Darkness — Score Forge Studio" />
+  <meta property="og:image" content="/assets/river-of-darkness-cover.jpg" />
+  <link rel="icon" type="image/jpeg" href="/assets/river-of-darkness-cover.jpg" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.9/build/opensheetmusicdisplay.min.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <div class="title-block">
-      <h1>River of Darkness</h1>
-      <span class="subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
+    <div class="title-wrap">
+      <a class="topbar-cover-link" href="/" title="Back to Landing Page">
+        <img class="topbar-cover" src="/assets/river-of-darkness-cover.jpg" alt="River of Darkness cover" />
+      </a>
+      <div class="title-block">
+        <h1>River of Darkness <span class="title-cn">黑暗之河</span></h1>
+        <span class="subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
+      </div>
     </div>
     <div class="downloads">
+      <a class="btn btn-secondary btn-home" href="/" title="Back to Landing Page">← Home</a>
       <a class="btn btn-secondary" href="/output/river-of-darkness.musicxml" download>MusicXML</a>
       <a class="btn btn-secondary" href="/output/river-of-darkness-tab.musicxml" download>Tab XML</a>
       <a class="btn btn-secondary" href="/output/river-of-darkness-tab.txt" download>Tab TXT</a>
@@ -64,6 +73,13 @@
 
   <main class="workspace">
     <aside class="mixer-panel">
+      <a class="sidebar-cover-card" href="/" title="View Cover & Song Overview">
+        <img class="sidebar-cover-img" src="/assets/river-of-darkness-cover.jpg" alt="River of Darkness artwork" />
+        <div class="sidebar-cover-meta">
+          <strong>黑暗之河</strong>
+          <span>River of Darkness</span>
+        </div>
+      </a>
       <h2>Band Mixer</h2>
       <div id="mixer-channels" class="mixer-channels"></div>
       <div class="score-info">

@@ -571,6 +571,7 @@ async function startPlayback() {
   try {
     await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
     state.isPlaying = true;
+    document.body.classList.add('is-playing');
     els.btnPlay.disabled = true;
     els.btnPause.disabled = false;
     els.btnStop.disabled = false;
@@ -584,6 +585,7 @@ async function startPlayback() {
 
 function pausePlayback() {
   state.isPlaying = false;
+  document.body.classList.remove('is-playing');
   if (state.rafId) cancelAnimationFrame(state.rafId);
   for (const inst of INSTRUMENTS) {
     if (state.stems[inst.key]) state.stems[inst.key].pause();
@@ -958,6 +960,7 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
 
 function setTheme(theme) {
   state.theme = theme;
+  document.body.classList.toggle('theme-light-mode', theme === 'light');
   els.scoreStage.classList.toggle('theme-dark', theme === 'dark');
   els.scoreStage.classList.toggle('theme-light', theme === 'light');
   if (els.btnTheme) {
@@ -1159,10 +1162,30 @@ async function init() {
     }, 250);
   });
 
+  const params = new URLSearchParams(window.location.search);
+  const initialMode = params.get('mode') === 'tab' ? 'tab' : 'full';
+  const isolateKey = params.get('isolate');
+  const initialBeatParam = params.get('beat');
+  const initialBeat = initialBeatParam !== null ? Number(initialBeatParam) : null;
+
+  if (isolateKey && INSTRUMENTS.some((i) => i.key === isolateKey)) {
+    for (const inst of INSTRUMENTS) {
+      state.visibleParts[inst.key] = inst.key === isolateKey;
+    }
+    syncInstrumentVisibilityUI();
+  }
+
+  if (initialMode === 'tab') {
+    state.scoreMode = 'tab';
+    if (els.btnModeFull) els.btnModeFull.classList.remove('active');
+    if (els.btnModeTab) els.btnModeTab.classList.add('active');
+    updateInfoParts();
+  }
+
   try {
     const [tlRes, xmlRes] = await Promise.all([
       fetch('/output/timeline.json'),
-      fetch('/output/river-of-darkness.musicxml'),
+      fetch(SCORE_URLS[initialMode]),
     ]);
     state.timeline = await tlRes.json();
     els.infoMeasures.textContent = `${state.timeline.totalMeasures} (${state.timeline.measureTimeline.length} w/ repeats)`;
@@ -1170,7 +1193,7 @@ async function init() {
     updateUI();
 
     const xmlText = await xmlRes.text();
-    state.xmlCache.full = xmlText;
+    state.xmlCache[initialMode] = xmlText;
     if (window.opensheetmusicdisplay) {
       state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
         autoResize: true,
@@ -1185,9 +1208,12 @@ async function init() {
       });
       state.osmd.zoom = 0.85;
       await state.osmd.load(xmlText);
-      state.osmdLoadedMode = 'full';
+      state.osmdLoadedMode = initialMode;
       await renderScore({ skipCache: true });
       els.scoreStatus.style.display = 'none';
+      if (Number.isFinite(initialBeat) && initialBeat > 0) {
+        seekToSeconds(initialBeat * (60 / BASE_BPM), true);
+      }
     } else {
       els.scoreStatus.textContent = 'OpenSheetMusicDisplay CDN unavailable (offline?). Audio playback and MusicXML/MIDI downloads still work!';
     }
