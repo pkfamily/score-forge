@@ -5,6 +5,9 @@ output/stems/
 # Reference sheet-music images (not required by web app)
 reference/
 
+# Build output (Cloudflare Pages)
+dist/
+
 # Stray / OS / Node files
 scripts/output/
 node_modules/

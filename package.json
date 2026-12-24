@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-score.mjs",
+    "build:pages": "node scripts/build-dist.mjs",
     "start": "node server.mjs"
   }
 }
