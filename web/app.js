@@ -49,7 +49,11 @@ const state = {
   rafId: null,
   theme: 'dark',
   scoreMode: 'full',
+  osmdLoadedMode: 'full',
   xmlCache: {},
+  renderCache: new Map(),
+  activeCacheKey: null,
+  filterRenderTimer: null,
   followScore: true,
   showTimeMarkers: true,
   measureBoxes: new Map(),
@@ -82,6 +86,7 @@ const els = {
   mixerChannels: document.getElementById('mixer-channels'),
   instrumentFilterPills: document.getElementById('instrument-filter-pills'),
   btnFilterAll: document.getElementById('btn-filter-all'),
+  filterStatus: document.getElementById('filter-status'),
   infoMeasures: document.getElementById('info-measures'),
   infoParts: document.getElementById('info-parts'),
   scoreStatus: document.getElementById('score-status'),
@@ -208,14 +213,18 @@ function styleRenderedSvgForTheme() {
         t.style.fontWeight = '600';
       }
     }
-    // Style rehearsal mark boxes (rectangles framing rehearsal text) and TAB fret masks
-    const rects = svg.querySelectorAll('rect');
-    for (const r of rects) {
-      if (r.closest('.vf-tabnote')) {
+    // Style TAB fret masks directly in Tab mode (avoids r.closest() on thousands of rects)
+    if (state.scoreMode === 'tab') {
+      const tabRects = svg.querySelectorAll('.vf-tabnote rect');
+      for (const r of tabRects) {
         r.style.fill = '#151827';
         r.style.stroke = 'none';
-        continue;
       }
+    }
+    // Style rehearsal mark boxes (rectangles framing rehearsal text)
+    const rects = svg.querySelectorAll('rect');
+    for (const r of rects) {
+      if (state.scoreMode === 'tab' && r.style.stroke === 'none') continue;
       const fill = (r.getAttribute('fill') || '').toLowerCase();
       const stroke = (r.getAttribute('stroke') || '').toLowerCase();
       if ((fill === 'none' || fill === 'transparent') && (stroke === '#000000' || stroke === 'black' || stroke === '#e6e9f4')) {
@@ -688,11 +697,105 @@ function syncInstrumentVisibilityUI() {
   updateInfoParts();
 }
 
-function commitVisibilityChange() {
+const MAX_RENDER_CACHE = 12;
+
+function getVisibilityMask() {
+  return INSTRUMENTS.map((i) => (state.visibleParts[i.key] ? '1' : '0')).join('');
+}
+
+function getRenderCacheKey() {
+  const zoomPct = Math.round((state.osmd?.zoom || 0.85) * 100);
+  const width = Math.round(els.osmdContainer?.clientWidth || 0);
+  return `${state.scoreMode}|${state.theme}|${zoomPct}|${width}|${getVisibilityMask()}`;
+}
+
+function saveToRenderCache(key) {
+  // Clone rendered DOM so OSMD's backend.clear() cannot wipe cached <svg> nodes on subsequent cold renders
+  const nodes = Array.from(els.osmdContainer.children, (el) => el.cloneNode(true));
+  if (state.renderCache.has(key)) {
+    state.renderCache.delete(key);
+  }
+  state.renderCache.set(key, {
+    nodes,
+    measureBoxes: new Map(state.measureBoxes),
+  });
+  state.activeCacheKey = key;
+
+  while (state.renderCache.size > MAX_RENDER_CACHE) {
+    const oldestKey = state.renderCache.keys().next().value;
+    if (oldestKey === state.activeCacheKey) break;
+    state.renderCache.delete(oldestKey);
+  }
+}
+
+function restoreFromRenderCache(key) {
+  const entry = state.renderCache.get(key);
+  if (!entry) return false;
+
+  if (state.activeCacheKey !== key) {
+    els.osmdContainer.replaceChildren(...entry.nodes.map((el) => el.cloneNode(true)));
+    state.activeCacheKey = key;
+  }
+
+  // Refresh LRU recency
+  state.renderCache.delete(key);
+  state.renderCache.set(key, entry);
+
+  state.measureBoxes = new Map(entry.measureBoxes);
+  buildTimeMarkers();
+  updateUI();
+  return true;
+}
+
+function setFilterRenderingState(isRendering, label = 'Updating score...') {
+  if (els.filterStatus) {
+    els.filterStatus.textContent = isRendering ? label : '';
+  }
+  if (els.scoreStage) {
+    els.scoreStage.classList.toggle('is-rendering', isRendering);
+  }
+}
+
+function commitVisibilityChange({ immediate = false } = {}) {
   syncInstrumentVisibilityUI();
   state.lastScrolledSystemY = null;
   state.lastHighlightedMeasure = null;
-  renderScore({ updateGraphic: true });
+
+  if (state.filterRenderTimer) {
+    clearTimeout(state.filterRenderTimer);
+    state.filterRenderTimer = null;
+  }
+
+  const runRender = () => {
+    state.filterRenderTimer = null;
+    const cacheKey = getRenderCacheKey();
+    if (state.renderCache.has(cacheKey)) {
+      restoreFromRenderCache(cacheKey);
+      setFilterRenderingState(false);
+      return;
+    }
+
+    setFilterRenderingState(true);
+    // Yield a frame so pill state and indicator paint before OSMD blocks main thread
+    requestAnimationFrame(() => {
+      setTimeout(async () => {
+        try {
+          await renderScore({ updateGraphic: true });
+        } finally {
+          setFilterRenderingState(false);
+        }
+      }, 0);
+    });
+  };
+
+  if (immediate) {
+    runRender();
+  } else {
+    // Coalesce rapid multi-instrument toggles and prevent dblclick from triggering 3 renders
+    const delay = state.renderCache.has(getRenderCacheKey()) ? 160 : 200;
+    setFilterRenderingState(true, 'Updating...');
+    state.filterRenderTimer = setTimeout(runRender, delay);
+  }
 }
 
 function toggleInstrumentVisibility(key) {
@@ -701,7 +804,7 @@ function toggleInstrumentVisibility(key) {
     return;
   }
   state.visibleParts[key] = !currentlyVisible;
-  commitVisibilityChange();
+  commitVisibilityChange({ immediate: false });
 }
 
 function isolateInstrument(key) {
@@ -713,14 +816,14 @@ function isolateInstrument(key) {
   for (const inst of INSTRUMENTS) {
     state.visibleParts[inst.key] = inst.key === key;
   }
-  commitVisibilityChange();
+  commitVisibilityChange({ immediate: true });
 }
 
 function showAllInstruments() {
   for (const inst of INSTRUMENTS) {
     state.visibleParts[inst.key] = true;
   }
-  commitVisibilityChange();
+  commitVisibilityChange({ immediate: true });
 }
 
 function buildInstrumentFilterUI() {
@@ -824,8 +927,22 @@ function buildSectionPills() {
   }
 }
 
-function renderScore({ updateGraphic = false } = {}) {
+async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
   if (!state.osmd) return;
+
+  const cacheKey = getRenderCacheKey();
+  if (!skipCache && state.renderCache.has(cacheKey)) {
+    restoreFromRenderCache(cacheKey);
+    return;
+  }
+
+  state.activeCacheKey = null;
+
+  if (state.osmdLoadedMode !== state.scoreMode && state.xmlCache[state.scoreMode]) {
+    await state.osmd.load(state.xmlCache[state.scoreMode]);
+    state.osmdLoadedMode = state.scoreMode;
+  }
+
   applyThemeToOSMD();
   const visibilityChanged = applyVisiblePartsToOSMD();
   if ((updateGraphic || visibilityChanged) && typeof state.osmd.updateGraphic === 'function') {
@@ -833,11 +950,10 @@ function renderScore({ updateGraphic = false } = {}) {
   }
   state.osmd.render();
   styleRenderedSvgForTheme();
-  requestAnimationFrame(() => {
-    computeMeasureBoxes();
-    buildTimeMarkers();
-    updateUI();
-  });
+  computeMeasureBoxes();
+  saveToRenderCache(getRenderCacheKey());
+  buildTimeMarkers();
+  updateUI();
 }
 
 function setTheme(theme) {
@@ -859,6 +975,15 @@ async function switchScoreMode(mode) {
   updateInfoParts();
   if (!state.osmd) return;
 
+  // Fast path: restore immediately from render cache if already rendered at this zoom/theme/filter
+  const cacheKey = getRenderCacheKey();
+  if (state.renderCache.has(cacheKey)) {
+    state.lastScrolledSystemY = null;
+    state.lastHighlightedMeasure = null;
+    restoreFromRenderCache(cacheKey);
+    return;
+  }
+
   try {
     els.scoreStatus.textContent = mode === 'tab' ? 'Loading Guitar Tab score...' : 'Loading Full Score...';
     els.scoreStatus.style.display = 'block';
@@ -869,8 +994,10 @@ async function switchScoreMode(mode) {
     }
     state.lastScrolledSystemY = null;
     state.lastHighlightedMeasure = null;
+    state.activeCacheKey = null;
     await state.osmd.load(state.xmlCache[mode]);
-    renderScore();
+    state.osmdLoadedMode = mode;
+    await renderScore({ skipCache: true });
     els.scoreStatus.style.display = 'none';
   } catch (err) {
     els.scoreStatus.textContent = `Error loading ${mode === 'tab' ? 'Guitar Tab' : 'Full Score'}: ${err.message}`;
@@ -1021,8 +1148,11 @@ async function init() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (state.osmd) {
+        state.renderCache.clear();
+        state.activeCacheKey = null;
         styleRenderedSvgForTheme();
         computeMeasureBoxes();
+        saveToRenderCache(getRenderCacheKey());
         buildTimeMarkers();
         updateUI();
       }
@@ -1055,7 +1185,8 @@ async function init() {
       });
       state.osmd.zoom = 0.85;
       await state.osmd.load(xmlText);
-      renderScore();
+      state.osmdLoadedMode = 'full';
+      await renderScore({ skipCache: true });
       els.scoreStatus.style.display = 'none';
     } else {
       els.scoreStatus.textContent = 'OpenSheetMusicDisplay CDN unavailable (offline?). Audio playback and MusicXML/MIDI downloads still work!';

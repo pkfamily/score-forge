@@ -403,6 +403,24 @@ body {
   opacity: 0.8;
 }
 
+.filter-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+}
+
+.filter-status:empty {
+  display: none;
+}
+
+.score-stage.is-rendering {
+  opacity: 0.65;
+}
+
 .score-stage {
   position: relative;
   border-radius: 12px;
