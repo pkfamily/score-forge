@@ -92,6 +92,11 @@ const els = {
   btnTestAudio: document.getElementById('btn-test-audio'),
   btnModeFull: document.getElementById('btn-mode-full'),
   btnModeTab: document.getElementById('btn-mode-tab'),
+  btnMobileMixer: document.getElementById('btn-mobile-mixer'),
+  btnMobileOptions: document.getElementById('btn-mobile-options'),
+  btnCloseMixer: document.getElementById('btn-close-mixer'),
+  drawerBackdrop: document.getElementById('drawer-backdrop'),
+  mixerPanel: document.getElementById('mixer-panel'),
   tabTuningSelect: document.getElementById('tab-tuning-select'),
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
@@ -1813,6 +1818,56 @@ async function init() {
     });
   }
 
+  const setMobileMixerOpen = (open) => {
+    document.body.classList.toggle('mobile-mixer-open', open);
+    if (els.btnMobileMixer) {
+      els.btnMobileMixer.setAttribute('aria-expanded', String(open));
+      els.btnMobileMixer.classList.toggle('active', open);
+    }
+    if (open) setMobileOptionsOpen(false);
+  };
+
+  const setMobileOptionsOpen = (open) => {
+    document.body.classList.toggle('mobile-options-open', open);
+    if (els.btnMobileOptions) {
+      els.btnMobileOptions.setAttribute('aria-expanded', String(open));
+      els.btnMobileOptions.classList.toggle('active', open);
+    }
+    if (open && document.body.classList.contains('mobile-mixer-open')) {
+      document.body.classList.remove('mobile-mixer-open');
+      if (els.btnMobileMixer) {
+        els.btnMobileMixer.setAttribute('aria-expanded', 'false');
+        els.btnMobileMixer.classList.remove('active');
+      }
+    }
+  };
+
+  if (els.btnMobileMixer) {
+    els.btnMobileMixer.addEventListener('click', () => {
+      setMobileMixerOpen(!document.body.classList.contains('mobile-mixer-open'));
+    });
+  }
+  if (els.btnMobileOptions) {
+    els.btnMobileOptions.addEventListener('click', () => {
+      setMobileOptionsOpen(!document.body.classList.contains('mobile-options-open'));
+    });
+  }
+  if (els.btnCloseMixer) {
+    els.btnCloseMixer.addEventListener('click', () => setMobileMixerOpen(false));
+  }
+  if (els.drawerBackdrop) {
+    els.drawerBackdrop.addEventListener('click', () => {
+      setMobileMixerOpen(false);
+      setMobileOptionsOpen(false);
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setMobileMixerOpen(false);
+      setMobileOptionsOpen(false);
+    }
+  });
+
   els.osmdContainer.addEventListener('click', handleScoreClick);
 
   els.tempoSlider.addEventListener('input', (e) => {
@@ -1845,6 +1900,12 @@ async function init() {
   let resizeTimer = null;
   let lastContainerWidth = Math.round(els.osmdContainer?.clientWidth || 0);
   window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024) {
+      setMobileMixerOpen(false);
+      setMobileOptionsOpen(false);
+    } else if (window.innerWidth > 768) {
+      setMobileOptionsOpen(false);
+    }
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (!state.osmd) return;
@@ -1902,18 +1963,28 @@ async function init() {
     const xmlText = await xmlRes.text();
     state.xmlCache[initialScoreKey] = xmlText;
     if (window.opensheetmusicdisplay) {
+      const isMobile = window.innerWidth <= 640;
       state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
         autoResize: false,
         autoGenerateMultipleRestMeasuresFromRestMeasures: false,
-        drawTitle: true,
-        drawSubtitle: true,
-        drawComposer: true,
-        drawCredits: true,
-        drawPartNames: true,
+        drawTitle: !isMobile,
+        drawSubtitle: !isMobile,
+        drawComposer: !isMobile,
+        drawCredits: !isMobile,
+        drawPartNames: !isMobile,
         drawMeasureNumbers: true,
         ...OSMD_BASE_COLORS,
       });
-      state.osmd.zoom = 0.85;
+      if (isMobile && state.osmd.EngravingRules) {
+        state.osmd.EngravingRules.PageLeftMargin = 1.0;
+        state.osmd.EngravingRules.PageRightMargin = 1.0;
+        state.osmd.EngravingRules.PageTopMargin = 1.5;
+      }
+      const initialZoom = isMobile ? 0.5 : window.innerWidth <= 900 ? 0.72 : 0.85;
+      state.osmd.zoom = initialZoom;
+      const initialZoomPct = Math.round(initialZoom * 100);
+      if (els.zoomSlider) els.zoomSlider.value = String(initialZoomPct);
+      if (els.zoomVal) els.zoomVal.textContent = `${initialZoomPct}%`;
       await state.osmd.load(xmlText);
       state.osmdLoadedMode = initialScoreKey;
       els.scoreStatus.style.display = 'none';

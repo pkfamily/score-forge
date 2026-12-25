@@ -22,7 +22,11 @@
         <span class="subtitle" id="studio-subtitle">Rock Band Cover · The Midnight · arr. Felix Parker (CC BY-NC 4.0)</span>
       </div>
     </div>
-    <div class="downloads">
+    <div class="mobile-topbar-actions">
+      <button id="btn-mobile-mixer" class="btn btn-secondary btn-mobile-mixer" type="button" aria-expanded="false" aria-controls="mixer-panel" title="Open Band Mixer & Score Info">🎚 Mixer</button>
+      <button id="btn-mobile-options" class="btn btn-secondary btn-mobile-options" type="button" aria-expanded="false" aria-controls="view-controls" title="Open Tempo, Zoom, View & Downloads">⚙ Options</button>
+    </div>
+    <div class="downloads" id="topbar-downloads">
       <label class="track-switcher-wrap" for="track-select" title="Switch Track">
         <span class="track-switcher-label">Track</span>
         <select id="track-select" class="track-select" aria-label="Select track"></select>
@@ -48,7 +52,7 @@
       </div>
     </div>
 
-    <div class="view-controls">
+    <div class="view-controls" id="view-controls">
       <div class="tempo-control">
         <label for="tempo-slider">Tempo: <strong id="tempo-val">135</strong> BPM</label>
         <input id="tempo-slider" type="range" min="70" max="180" value="135" />
@@ -56,7 +60,7 @@
 
       <div class="zoom-control">
         <label for="zoom-slider">Zoom: <strong id="zoom-val">85%</strong></label>
-        <input id="zoom-slider" type="range" min="50" max="140" value="85" />
+        <input id="zoom-slider" type="range" min="40" max="140" value="85" />
       </div>
 
       <div class="toggle-group">
@@ -79,7 +83,12 @@
   </section>
 
   <main class="workspace">
-    <aside class="mixer-panel">
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="mixer-panel" id="mixer-panel">
+      <div class="drawer-mobile-head">
+        <span>Mixer &amp; Score Info</span>
+        <button id="btn-close-mixer" class="btn-drawer-close" type="button" aria-label="Close mixer">✕</button>
+      </div>
       <a class="sidebar-cover-card" id="sidebar-cover-link" href="/" title="View Cover & Song Overview">
         <img class="sidebar-cover-img" id="sidebar-cover-img" src="/assets/river-of-darkness-cover.jpg" alt="Track artwork" decoding="async" />
         <div class="sidebar-cover-meta">
