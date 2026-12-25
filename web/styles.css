@@ -262,8 +262,66 @@ body {
   color: var(--text);
 }
 
-.tab-tuning-select.hidden {
+.tab-tuning-select.hidden,
+.tab-octave-control.hidden {
   display: none;
+}
+
+.tab-octave-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.tab-octave-control.active {
+  border-color: rgba(94, 234, 212, 0.55);
+  background: rgba(94, 234, 212, 0.08);
+}
+
+.tab-octave-label {
+  padding: 0 7px 0 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+
+.tab-oct-btn,
+.tab-oct-val {
+  appearance: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 9px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tab-oct-val {
+  min-width: 34px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tab-octave-control.active .tab-oct-val {
+  color: var(--accent-2);
+}
+
+.tab-oct-btn:hover:not(:disabled),
+.tab-oct-val:hover:not(:disabled) {
+  background: rgba(94, 234, 212, 0.14);
+  color: var(--accent-2);
+}
+
+.tab-oct-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .btn-toggle {
@@ -1387,6 +1445,16 @@ body.theme-light-mode .chord-next-bar {
     font-size: 0.78rem;
     padding: 6px 10px;
     min-height: 34px;
+  }
+
+  .tab-octave-control {
+    min-height: 34px;
+  }
+
+  .tab-oct-btn,
+  .tab-oct-val {
+    min-height: 32px;
+    padding: 6px 10px;
   }
 
   .scrubber-row {

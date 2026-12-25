@@ -831,6 +831,7 @@ function buildTimeline(track, measures, helpers) {
       desc: p.desc || '',
       synth: p.synth,
       defaultVol: p.defaultVol ?? 0.9,
+      homeFret: p.homeFret ?? 9,
       isPercussion: !!p.isPercussion,
     })),
     tempoEvents,
@@ -1021,9 +1022,12 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers, { i
     }
     const parsed = pitches.map(helpers.parsePitch);
 
+    const partTabOct = part.tabOctaveShift || 0;
+
     // Preserve exact GP fret/string coordinates when present and compatible with the track's primary TAB tuning
     if (
       !ignoreSourceTab &&
+      partTabOct === 0 &&
       Array.isArray(ev.tab) &&
       ev.tab.length === parsed.length &&
       part.key !== 'bass' &&
@@ -1033,7 +1037,7 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers, { i
       continue;
     }
 
-    const octOffset = ((part.octaveShiftSound || 0) + (ev.tabOct || 0)) * 12;
+    const octOffset = ((part.octaveShiftSound || 0) + partTabOct + (ev.tabOct || 0)) * 12;
     const rawSounding = parsed.map((p) => p.midi + octOffset);
     const minSounding = Math.min(...rawSounding);
     const chordOctShift = minSounding < lowestOpen ? Math.ceil((lowestOpen - minSounding) / 12) : 0;
@@ -1128,7 +1132,7 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
       parsed.forEach((p, idx) => {
         lines.push(`      <note>`);
         if (idx > 0) lines.push(`        <chord/>`);
-        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave + (ev.tabOct || 0) + (ev.tabChordOctShift || 0)}</octave></pitch>`);
+        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave + (part.tabOctaveShift || 0) + (ev.tabOct || 0) + (ev.tabChordOctShift || 0)}</octave></pitch>`);
         lines.push(`        <duration>${ticks}</duration>`);
         if (ev.tie === 'stop' || ev.tie === 'continue') lines.push(`        <tie type="stop"/>`);
         if (ev.tie === 'start' || ev.tie === 'continue') lines.push(`        <tie type="start"/>`);

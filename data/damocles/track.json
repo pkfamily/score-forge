@@ -60,7 +60,8 @@
       "midiProgram": 54,
       "synth": "voice",
       "defaultVol": 0.9,
-      "homeFret": 9
+      "homeFret": 9,
+      "tabOctaveShift": 1
     },
     {
       "id": "P2",

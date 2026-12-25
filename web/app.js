@@ -34,6 +34,7 @@ const state = {
   theme: 'dark',
   scoreMode: 'full',
   tabTuningId: 'default',
+  tabOctaveShift: 0,
   osmdLoadedMode: 'full',
   xmlCache: {},
   renderCache: new Map(),
@@ -98,6 +99,10 @@ const els = {
   drawerBackdrop: document.getElementById('drawer-backdrop'),
   mixerPanel: document.getElementById('mixer-panel'),
   tabTuningSelect: document.getElementById('tab-tuning-select'),
+  tabOctaveControl: document.getElementById('tab-octave-control'),
+  btnTabOctDown: document.getElementById('btn-tab-oct-down'),
+  btnTabOctReset: document.getElementById('btn-tab-oct-reset'),
+  btnTabOctUp: document.getElementById('btn-tab-oct-up'),
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
   btnChordHud: document.getElementById('btn-chord-hud'),
@@ -1109,8 +1114,273 @@ function getActiveTabTuning() {
   };
 }
 
-function getScoreKey(mode = state.scoreMode, tuningId = state.tabTuningId) {
-  return mode === 'tab' ? `tab:${tuningId || 'default'}` : 'full';
+const TAB_OCTAVE_MIN = -2;
+const TAB_OCTAVE_MAX = 2;
+const TAB_MAX_FRET = 24;
+const TAB_NOTE_SEMITONES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+function getRawTabCacheKey(tuningId = state.tabTuningId) {
+  return `rawTab:${tuningId || 'default'}`;
+}
+
+function getScoreKey(mode = state.scoreMode, tuningId = state.tabTuningId, tabOct = state.tabOctaveShift) {
+  if (mode !== 'tab') return 'full';
+  const oct = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Number(tabOct) || 0));
+  return `tab:${tuningId || 'default'}:oct${oct}`;
+}
+
+function solveTabChordFingering(midiNotes, anchorFret, homeFret, tuning) {
+  const numStrings = tuning.length;
+  const sorted = midiNotes.map((midi, origIdx) => ({ midi, origIdx })).sort((a, b) => a.midi - b.midi);
+  const k = sorted.length;
+  let best = null;
+  let bestCost = Infinity;
+
+  function dfs(idx, maxAllowedString, chosen) {
+    if (idx === k) {
+      const frets = chosen.map((c) => c.fret);
+      const nonOpen = frets.filter((f) => f > 0);
+      const minF = nonOpen.length ? Math.min(...nonOpen) : 0;
+      const maxF = nonOpen.length ? Math.max(...nonOpen) : 0;
+      const span = maxF - minF;
+      const avgF = frets.reduce((a, b) => a + b, 0) / frets.length;
+      let gapPenalty = 0;
+      for (let i = 0; i < chosen.length - 1; i++) {
+        gapPenalty += Math.max(0, chosen[i].string - chosen[i + 1].string - 1) * 1.4;
+      }
+      const spanPenalty = span > 4 ? span * 6 : span * 2.5;
+      const anchorPenalty = Math.abs(avgF - anchorFret) * 0.55 + Math.abs(avgF - homeFret) * 0.25;
+      const stringPenalty = chosen.reduce((a, c) => a + (c.string - 1) * 0.15, 0);
+      const cost = spanPenalty + gapPenalty + anchorPenalty + stringPenalty;
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = chosen.slice();
+      }
+      return;
+    }
+
+    const { midi, origIdx } = sorted[idx];
+    const minStringNeeded = k - idx;
+    for (let s = maxAllowedString; s >= minStringNeeded; s--) {
+      const fret = midi - tuning[s - 1].midi;
+      if (fret < 0 || fret > TAB_MAX_FRET) continue;
+      chosen.push({ string: s, fret, midi, origIdx });
+      dfs(idx + 1, s - 1, chosen);
+      chosen.pop();
+    }
+  }
+
+  if (k <= numStrings) dfs(0, numStrings, []);
+  if (!best) {
+    return midiNotes.map((midi) => {
+      let pick = { string: 1, fret: Math.max(0, Math.min(TAB_MAX_FRET, midi - tuning[0].midi)) };
+      for (const st of tuning) {
+        const f = midi - st.midi;
+        if (f >= 0 && f <= TAB_MAX_FRET) {
+          pick = { string: st.string, fret: f };
+          break;
+        }
+      }
+      return pick;
+    });
+  }
+
+  const result = new Array(k);
+  for (const c of best) {
+    result[c.origIdx] = { string: c.string, fret: c.fret };
+  }
+  return result;
+}
+
+function solveTabSingleNoteFingering(midi, prevFret, prevString, homeFret, tuning) {
+  let best = null;
+  let bestCost = Infinity;
+  for (const st of tuning) {
+    const fret = midi - st.midi;
+    if (fret < 0 || fret > TAB_MAX_FRET) continue;
+    const distHome = Math.abs(fret - homeFret);
+    const distPrev = prevFret != null ? Math.abs(fret - prevFret) : distHome;
+    const stringChange = prevString != null && prevString !== st.string ? 0.4 : 0;
+    const highFretPenalty = fret > 18 ? (fret - 18) * 1.5 : 0;
+    const lowStringPenalty = (st.string - 1) * 0.2;
+    const cost = distHome * 1.05 + distPrev * 0.55 + stringChange + highFretPenalty + lowStringPenalty;
+    if (cost < bestCost) {
+      bestCost = cost;
+      best = { string: st.string, fret };
+    }
+  }
+  if (!best) {
+    return { string: 1, fret: Math.max(0, Math.min(TAB_MAX_FRET, midi - tuning[0].midi)) };
+  }
+  return best;
+}
+
+function transposeTabMusicXml(xmlText, deltaOctaves) {
+  const shift = Number(deltaOctaves) || 0;
+  if (!shift || !xmlText) return xmlText;
+
+  const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+  if (doc.querySelector('parsererror')) return xmlText;
+
+  const parts = doc.querySelectorAll('score-partwise > part');
+  for (const partEl of parts) {
+    const tuningEls = Array.from(partEl.querySelectorAll('staff-details > staff-tuning'));
+    if (!tuningEls.length) continue;
+
+    tuningEls.sort((a, b) => Number(b.getAttribute('line') || 0) - Number(a.getAttribute('line') || 0));
+    const tuning = tuningEls.map((el, idx) => {
+      const step = (el.querySelector('tuning-step')?.textContent || 'E').trim().toUpperCase();
+      const alter = parseInt(el.querySelector('tuning-alter')?.textContent || '0', 10) || 0;
+      const octave = parseInt(el.querySelector('tuning-octave')?.textContent || '2', 10);
+      const midi = (octave + 1) * 12 + (TAB_NOTE_SEMITONES[step] ?? 0) + alter;
+      return { string: idx + 1, midi };
+    });
+
+    const lowestOpen = tuning[tuning.length - 1].midi;
+    const highestPlayable = tuning[0].midi + TAB_MAX_FRET;
+    const partId = partEl.getAttribute('id') || '';
+    const partKey = PART_ID_TO_KEY[partId];
+    const inst = INSTRUMENTS.find((i) => i.key === partKey);
+    const homeFret = inst?.homeFret ?? 9;
+    const tabState = { prevFret: homeFret, prevString: partKey === 'bass' ? tuning.length - 1 : 1 };
+
+    const flushGroup = (group) => {
+      if (!group.length) return;
+      const rawMidis = group.map((n) => {
+        const st = tuning[n.string - 1] || tuning[0];
+        return st.midi + n.fret + shift * 12;
+      });
+      const minM = Math.min(...rawMidis);
+      const maxM = Math.max(...rawMidis);
+      let clampOct = 0;
+      if (minM < lowestOpen) {
+        clampOct = Math.ceil((lowestOpen - minM) / 12);
+      } else if (maxM > highestPlayable) {
+        clampOct = -Math.ceil((maxM - highestPlayable) / 12);
+      }
+      const midis = rawMidis.map((m) => m + clampOct * 12);
+      let picks;
+      if (midis.length === 1) {
+        const pick = solveTabSingleNoteFingering(midis[0], tabState.prevFret, tabState.prevString, homeFret, tuning);
+        picks = [pick];
+        tabState.prevFret = pick.fret * 0.6 + homeFret * 0.4;
+        tabState.prevString = pick.string;
+      } else {
+        picks = solveTabChordFingering(midis, tabState.prevFret, homeFret, tuning);
+        const avgF = picks.reduce((a, t) => a + t.fret, 0) / picks.length;
+        tabState.prevFret = avgF * 0.65 + homeFret * 0.35;
+        tabState.prevString = picks[picks.length - 1].string;
+      }
+
+      const appliedOctDelta = shift + clampOct;
+      group.forEach((n, idx) => {
+        const pick = picks[idx];
+        if (!pick) return;
+        n.strEl.textContent = String(pick.string);
+        n.fretEl.textContent = String(pick.fret);
+        if (n.octEl && appliedOctDelta !== 0) {
+          const prevOct = parseInt(n.octEl.textContent || '4', 10);
+          if (Number.isFinite(prevOct)) {
+            n.octEl.textContent = String(prevOct + appliedOctDelta);
+          }
+        }
+      });
+    };
+
+    const measures = partEl.querySelectorAll('measure');
+    for (const measureEl of measures) {
+      let group = [];
+      for (const child of measureEl.children) {
+        const tag = child.tagName;
+        if (tag === 'backup' || tag === 'forward') {
+          flushGroup(group);
+          group = [];
+          continue;
+        }
+        if (tag !== 'note') continue;
+        if (child.getAttribute('print-object') === 'no' || child.querySelector('rest')) {
+          flushGroup(group);
+          group = [];
+          continue;
+        }
+        const strEl = child.querySelector('notations > technical > string');
+        const fretEl = child.querySelector('notations > technical > fret');
+        if (!strEl || !fretEl) {
+          flushGroup(group);
+          group = [];
+          continue;
+        }
+        const isChord = Boolean(child.querySelector('chord'));
+        if (!isChord && group.length) {
+          flushGroup(group);
+          group = [];
+        }
+        const strNum = parseInt(strEl.textContent || '1', 10);
+        const fretNum = parseInt(fretEl.textContent || '0', 10);
+        if (!Number.isFinite(strNum) || !Number.isFinite(fretNum)) continue;
+        group.push({
+          strEl,
+          fretEl,
+          octEl: child.querySelector('pitch > octave'),
+          string: strNum,
+          fret: fretNum,
+        });
+      }
+      flushGroup(group);
+    }
+  }
+
+  return new XMLSerializer().serializeToString(doc);
+}
+
+function syncTabOctaveUI() {
+  if (!els.tabOctaveControl) return;
+  const isTab = state.scoreMode === 'tab';
+  els.tabOctaveControl.classList.toggle('hidden', !isTab);
+  const oct = state.tabOctaveShift || 0;
+  els.tabOctaveControl.classList.toggle('active', oct !== 0);
+  if (els.btnTabOctReset) {
+    els.btnTabOctReset.textContent = oct > 0 ? `+${oct}` : String(oct);
+    els.btnTabOctReset.title = oct === 0 ? 'Guitar Tab octave shift: 0' : 'Click to reset Guitar Tab octave shift to 0';
+  }
+  if (els.btnTabOctDown) els.btnTabOctDown.disabled = oct <= TAB_OCTAVE_MIN;
+  if (els.btnTabOctUp) els.btnTabOctUp.disabled = oct >= TAB_OCTAVE_MAX;
+}
+
+function setTabOctaveShift(nextOct) {
+  const clamped = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Number(nextOct) || 0));
+  if (clamped === state.tabOctaveShift) return;
+  state.tabOctaveShift = clamped;
+  syncTabOctaveUI();
+  updateInfoParts();
+  if (state.scoreMode === 'tab') {
+    switchScoreMode('tab');
+  }
+}
+
+async function getXmlForScoreMode(mode, tuningId = state.tabTuningId, tabOct = state.tabOctaveShift) {
+  const targetKey = getScoreKey(mode, tuningId, tabOct);
+  if (state.xmlCache[targetKey]) return state.xmlCache[targetKey];
+
+  if (mode !== 'tab') {
+    const res = await fetch(SCORE_URLS.full);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    state.xmlCache[targetKey] = text;
+    return text;
+  }
+
+  const rawKey = getRawTabCacheKey(tuningId);
+  if (!state.xmlCache[rawKey]) {
+    const res = await fetch(SCORE_URLS.tab);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.xmlCache[rawKey] = await res.text();
+  }
+
+  const oct = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Number(tabOct) || 0));
+  const xml = oct === 0 ? state.xmlCache[rawKey] : transposeTabMusicXml(state.xmlCache[rawKey], oct);
+  state.xmlCache[targetKey] = xml;
+  return xml;
 }
 
 function applyTabTuningSelection(tuningId) {
@@ -1138,7 +1408,8 @@ function updateInfoParts() {
     const activeTuning = getActiveTabTuning();
     const strMatch = (activeTuning?.label || '').match(/(\d)-String/i);
     const numStr = activeTuning?.strings || (strMatch ? Number(strMatch[1]) : 6);
-    const tabLabel = `${numStr}-String TAB`;
+    const octSuffix = state.tabOctaveShift ? `, Oct ${state.tabOctaveShift > 0 ? '+' : ''}${state.tabOctaveShift}` : '';
+    const tabLabel = `${numStr}-String TAB${octSuffix}`;
     if (tabParts.length) segments.push(`${tabParts.join(', ')} (${tabLabel})`);
     if (hasDrums) segments.push('Drums');
     els.infoParts.textContent = segments.join(' + ') || 'None';
@@ -1523,12 +1794,13 @@ let modeSwitchSeq = 0;
 
 async function switchScoreMode(mode) {
   if (mode !== 'full' && mode !== 'tab') return;
-  const targetScoreKey = getScoreKey(mode, state.tabTuningId);
+  const targetScoreKey = getScoreKey(mode, state.tabTuningId, state.tabOctaveShift);
   if (state.scoreMode === mode && state.osmd && state.osmd.Sheet && state.osmdLoadedMode === targetScoreKey) return;
   const seq = ++modeSwitchSeq;
   state.scoreMode = mode;
   if (els.btnModeFull) els.btnModeFull.classList.toggle('active', mode === 'full');
   if (els.btnModeTab) els.btnModeTab.classList.toggle('active', mode === 'tab');
+  syncTabOctaveUI();
   updateInfoParts();
   if (!state.osmd) return;
 
@@ -1543,20 +1815,17 @@ async function switchScoreMode(mode) {
 
   try {
     const activeTuning = getActiveTabTuning();
+    const octLabel = state.tabOctaveShift ? `, Oct ${state.tabOctaveShift > 0 ? '+' : ''}${state.tabOctaveShift}` : '';
     els.scoreStatus.textContent =
-      mode === 'tab' ? `Loading Guitar Tab (${activeTuning.shortLabel})...` : 'Loading Full Score...';
+      mode === 'tab' ? `Loading Guitar Tab (${activeTuning.shortLabel}${octLabel})...` : 'Loading Full Score...';
     els.scoreStatus.style.display = 'block';
-    if (!state.xmlCache[targetScoreKey]) {
-      const res = await fetch(SCORE_URLS[mode]);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.xmlCache[targetScoreKey] = await res.text();
-    }
+    const xmlText = await getXmlForScoreMode(mode, state.tabTuningId, state.tabOctaveShift);
     if (seq !== modeSwitchSeq) return;
     state.lastScrolledSystemY = null;
     state.lastHighlightedMeasure = null;
     state.activeCacheKey = null;
     createOSMDInstance();
-    await state.osmd.load(state.xmlCache[targetScoreKey]);
+    await state.osmd.load(xmlText);
     if (seq !== modeSwitchSeq) return;
     state.osmdLoadedMode = targetScoreKey;
     els.scoreStatus.style.display = 'none';
@@ -1615,6 +1884,7 @@ function applyTrackMetadataToDOM(track, catalogTracks) {
     shortLabel: p.shortLabel,
     partId: p.id,
     vol: p.defaultVol ?? 0.9,
+    homeFret: p.homeFret ?? 9,
   }));
   PART_ID_TO_KEY = Object.fromEntries(INSTRUMENTS.map((i) => [i.partId, i.key]));
   BASE_BPM = track.defaultBpm || 135;
@@ -1766,6 +2036,15 @@ async function init() {
   }
   if (els.btnModeTab) {
     els.btnModeTab.addEventListener('click', () => switchScoreMode('tab'));
+  }
+  if (els.btnTabOctDown) {
+    els.btnTabOctDown.addEventListener('click', () => setTabOctaveShift(state.tabOctaveShift - 1));
+  }
+  if (els.btnTabOctReset) {
+    els.btnTabOctReset.addEventListener('click', () => setTabOctaveShift(0));
+  }
+  if (els.btnTabOctUp) {
+    els.btnTabOctUp.addEventListener('click', () => setTabOctaveShift(state.tabOctaveShift + 1));
   }
 
   if (els.btnFollow) {
@@ -1924,7 +2203,12 @@ async function init() {
     applyTabTuningSelection(requestedTuning);
   }
 
-  const initialMode = params.get('mode') === 'tab' || requestedTuning ? 'tab' : 'full';
+  const requestedTabOct = params.get('tabOct');
+  if (requestedTabOct !== null && Number.isFinite(Number(requestedTabOct))) {
+    state.tabOctaveShift = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Math.round(Number(requestedTabOct))));
+  }
+
+  const initialMode = params.get('mode') === 'tab' || requestedTuning || requestedTabOct !== null ? 'tab' : 'full';
   const isolateKey = params.get('isolate');
   const initialBeatParam = params.get('beat');
   const initialBeat = initialBeatParam !== null ? Number(initialBeatParam) : null;
@@ -1942,8 +2226,9 @@ async function init() {
     if (els.btnModeTab) els.btnModeTab.classList.add('active');
     updateInfoParts();
   }
+  syncTabOctaveUI();
 
-  const initialScoreKey = getScoreKey(initialMode, state.tabTuningId);
+  const initialScoreKey = getScoreKey(initialMode, state.tabTuningId, state.tabOctaveShift);
 
   try {
     const [tlRes, xmlRes] = await Promise.all([
@@ -1960,7 +2245,14 @@ async function init() {
     buildChordTimeline();
     updateUI();
 
-    const xmlText = await xmlRes.text();
+    const rawXmlText = await xmlRes.text();
+    let xmlText = rawXmlText;
+    if (initialMode === 'tab') {
+      state.xmlCache[getRawTabCacheKey(state.tabTuningId)] = rawXmlText;
+      if (state.tabOctaveShift !== 0) {
+        xmlText = transposeTabMusicXml(rawXmlText, state.tabOctaveShift);
+      }
+    }
     state.xmlCache[initialScoreKey] = xmlText;
     if (window.opensheetmusicdisplay) {
       const isMobile = window.innerWidth <= 640;

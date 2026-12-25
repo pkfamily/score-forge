@@ -44,6 +44,7 @@
           "desc": "Synth-voice lead melody carrying the vocal hooks and chorus lines.",
           "synth": "voice",
           "defaultVol": 0.9,
+          "homeFret": 11,
           "isPercussion": false
         },
         {
@@ -56,6 +57,7 @@
           "desc": "Expressive saxophone-voiced counter-melody and iconic synthwave solos.",
           "synth": "sax",
           "defaultVol": 0.9,
+          "homeFret": 14,
           "isPercussion": false
         },
         {
@@ -68,6 +70,7 @@
           "desc": "Standard-tuned clean guitar arpeggios, chords, and rhythmic drive.",
           "synth": "guitar-clean",
           "defaultVol": 0.9,
+          "homeFret": 14,
           "isPercussion": false
         },
         {
@@ -80,6 +83,7 @@
           "desc": "Driving 8th-note pick bass with punctuated thumb/pop slap passages.",
           "synth": "bass",
           "defaultVol": 0.95,
+          "homeFret": 5,
           "isPercussion": false
         },
         {
@@ -92,6 +96,7 @@
           "desc": "Four-on-the-floor synthwave rock groove, fills, and crash accents.",
           "synth": "drums",
           "defaultVol": 0.9,
+          "homeFret": 9,
           "isPercussion": true
         }
       ],
@@ -159,6 +164,7 @@
           "desc": "Vessel's lead vocal melody merged with Bridge backing harmonies (v1/v2).",
           "synth": "voice",
           "defaultVol": 0.9,
+          "homeFret": 9,
           "isPercussion": false
         },
         {
@@ -171,6 +177,7 @@
           "desc": "Vulnerable grand-staff piano voicings anchoring the verses, choruses, and outro.",
           "synth": "piano",
           "defaultVol": 0.95,
+          "homeFret": 7,
           "isPercussion": false
         },
         {
@@ -183,6 +190,7 @@
           "desc": "7-string Drop G♯ atmospheric clean textures through Post-Chorus & Verse 2.",
           "synth": "guitar-clean",
           "defaultVol": 0.85,
+          "homeFret": 7,
           "isPercussion": false
         },
         {
@@ -195,6 +203,7 @@
           "desc": "High-gain 7-string Drop G♯ power chords and palm-muted riffs from Chorus 2 onward.",
           "synth": "guitar-dist",
           "defaultVol": 0.88,
+          "homeFret": 5,
           "isPercussion": false
         },
         {
@@ -207,6 +216,7 @@
           "desc": "Deep B-standard pick bass locking in with the 7-string guitars and kick.",
           "synth": "bass-low",
           "defaultVol": 0.95,
+          "homeFret": 4,
           "isPercussion": false
         },
         {
@@ -219,6 +229,7 @@
           "desc": "II's dynamic groove, ghost notes, china/splash accents, and linear fills.",
           "synth": "drums",
           "defaultVol": 0.9,
+          "homeFret": 9,
           "isPercussion": true
         }
       ],
