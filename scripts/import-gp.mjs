@@ -338,7 +338,70 @@ function extractVoiceEvents(gp, barId, track, { isPercussion, preferFlats, keepT
   return events;
 }
 
+function inspectGp(gpPath) {
+  const xml = extractGpifFromZip(gpPath);
+  const gp = parseGpif(xml);
+
+  console.log(`Inspecting: ${gpPath}`);
+  console.log(`MasterBars: ${gp.masterBars.length}`);
+  console.log('\nTracks:');
+  for (const [id, t] of gp.tracks.entries()) {
+    const tuningStr = t.tuning.length
+      ? `tuning=[${t.tuning.map((m) => midiToPitchStr(m)).join(' ')}]`
+      : 'no tuning';
+    const artStr = t.arts.length ? `, articulations=${t.arts.length}` : '';
+    console.log(`  [${id}] ${t.name} (${tuningStr}${artStr})`);
+  }
+
+  const pcCounts = Array(12).fill(0);
+  for (const n of gp.notes.values()) {
+    if (n.midi != null) pcCounts[n.midi % 12]++;
+  }
+  console.log('\nPitch-class histogram (C..B):');
+  console.log('  ' + SHARP_SPELLING.map((name, i) => `${name}:${pcCounts[i]}`).join('  '));
+
+  for (const [id, t] of gp.tracks.entries()) {
+    if (t.arts.length <= 1) continue;
+    const used = new Map();
+    for (const mb of gp.masterBars) {
+      const bar = gp.bars.get(mb.barIds[id]);
+      if (!bar) continue;
+      for (const vId of bar.voiceIds) {
+        const v = gp.voices.get(vId);
+        if (!v) continue;
+        for (const bId of v.beatIds) {
+          const b = gp.beats.get(bId);
+          if (!b) continue;
+          for (const nId of b.noteIds) {
+            const n = gp.notes.get(nId);
+            if (!n || n.art == null) continue;
+            const art = t.arts[n.art] || { name: `art#${n.art}`, midi: 0 };
+            const key = `[${n.art}] ${art.name} (midi ${art.midi}) -> ${mapDrumArticulation(art.name, art.midi)}`;
+            used.set(key, (used.get(key) || 0) + 1);
+          }
+        }
+      }
+    }
+    if (used.size > 0) {
+      console.log(`\nDrum articulations used in Track ${id} (${t.name}):`);
+      for (const [k, v] of used.entries()) console.log(`  ${k}: ${v}`);
+    }
+  }
+}
+
 function main() {
+  const args = process.argv.slice(2);
+  const inspectIdx = args.indexOf('--inspect');
+  if (inspectIdx >= 0) {
+    const target = args[inspectIdx + 1];
+    if (!target) {
+      console.error('Usage: node scripts/import-gp.mjs --inspect <path-to-file.gp>');
+      process.exit(1);
+    }
+    inspectGp(path.resolve(process.cwd(), target));
+    return;
+  }
+
   const gpPath = path.join(ROOT_DIR, 'reference', 'damocles', 'damocles.gp');
   const outDir = path.join(ROOT_DIR, 'data', 'damocles');
   fs.mkdirSync(outDir, { recursive: true });

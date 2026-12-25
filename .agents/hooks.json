@@ -1,0 +1,16 @@
+{
+  "guard-generated-outputs": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/guard-generated.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

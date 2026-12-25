@@ -1,10 +1,11 @@
 {
   "name": "score-forge",
   "version": "1.0.0",
-  "description": "Local recreation of River of Darkness (Rock Band Cover, arr. Felix Parker) — MusicXML, MIDI, and interactive web score viewer/player",
+  "description": "Zero-dependency multi-track score compiler (MusicXML, Guitar TAB, MIDI, M4A/WAV stems) and interactive web studio",
   "type": "module",
   "scripts": {
     "build": "node scripts/build-score.mjs",
+    "render": "node scripts/render-wav.mjs",
     "build:pages": "node scripts/build-dist.mjs",
     "start": "node server.mjs"
   }
