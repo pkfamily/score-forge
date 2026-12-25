@@ -233,6 +233,38 @@ body {
   color: #fff;
 }
 
+.tab-tuning-select {
+  appearance: none;
+  background: var(--bg);
+  color: var(--accent-2);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  border-radius: 7px;
+  padding: 6px 24px 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent-2) 50%),
+    linear-gradient(135deg, var(--accent-2) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.tab-tuning-select:hover,
+.tab-tuning-select:focus {
+  border-color: var(--accent-2);
+  outline: none;
+}
+
+.tab-tuning-select option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.tab-tuning-select.hidden {
+  display: none;
+}
+
 .btn-toggle {
   padding: 6px 11px;
   font-size: 0.8rem;

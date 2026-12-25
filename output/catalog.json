@@ -18,6 +18,16 @@
       "timeSig": "4/4",
       "keyLabel": "E♭ minor / G♭ major (6♭)",
       "tabTuningLabel": "E A D G B E (Standard)",
+      "tabTunings": [
+        {
+          "id": "default",
+          "shortLabel": "6-Str Original",
+          "label": "E A D G B E (Standard)",
+          "strings": 6,
+          "tabXml": "/output/river-of-darkness/river-of-darkness-tab.musicxml",
+          "tabTxt": "/output/river-of-darkness/river-of-darkness-tab.txt"
+        }
+      ],
       "totalMeasures": 140,
       "playbackMeasures": 180,
       "totalBeats": 720,
@@ -115,6 +125,24 @@
       "timeSig": "4/4",
       "keyLabel": "F♯ major / D♯ minor (6♯)",
       "tabTuningLabel": "G♯ D♯ G♯ C♯ F♯ A♯ D♯ (7-String Drop G♯)",
+      "tabTunings": [
+        {
+          "id": "default",
+          "shortLabel": "7-Str Drop G♯",
+          "label": "G♯ D♯ G♯ C♯ F♯ A♯ D♯ (7-String Drop G♯)",
+          "strings": 7,
+          "tabXml": "/output/damocles/damocles-tab.musicxml",
+          "tabTxt": "/output/damocles/damocles-tab.txt"
+        },
+        {
+          "id": "e-standard",
+          "shortLabel": "6-Str E Std",
+          "label": "E A D G B E (6-String Standard)",
+          "strings": 6,
+          "tabXml": "/output/damocles/damocles-tab-e-standard.musicxml",
+          "tabTxt": "/output/damocles/damocles-tab-e-standard.txt"
+        }
+      ],
       "totalMeasures": 172,
       "playbackMeasures": 172,
       "totalBeats": 688,

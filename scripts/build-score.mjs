@@ -1009,9 +1009,10 @@ function solveSingleNoteFingering(midi, prevFret, prevString, homeFret, tuning) 
   return best;
 }
 
-function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
+function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers, { ignoreSourceTab = false } = {}) {
   const mapped = [];
   const numStrings = tuning.length;
+  const lowestOpen = tuning[numStrings - 1].midi;
   for (const ev of events) {
     const pitches = ev.p == null ? [] : Array.isArray(ev.p) ? ev.p : [ev.p];
     if (pitches.length === 0) {
@@ -1020,8 +1021,9 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
     }
     const parsed = pitches.map(helpers.parsePitch);
 
-    // Preserve exact GP fret/string coordinates when present and compatible with the track's TAB tuning
+    // Preserve exact GP fret/string coordinates when present and compatible with the track's primary TAB tuning
     if (
+      !ignoreSourceTab &&
       Array.isArray(ev.tab) &&
       ev.tab.length === parsed.length &&
       part.key !== 'bass' &&
@@ -1032,12 +1034,10 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
     }
 
     const octOffset = ((part.octaveShiftSound || 0) + (ev.tabOct || 0)) * 12;
-    const midis = parsed.map((p) => {
-      // Map guitar/bass written pitch to sounding pitch if it's in the tuning range, else keep written pitch
-      const sounding = p.midi + octOffset;
-      const lowestOpen = tuning[numStrings - 1].midi;
-      return sounding >= lowestOpen ? sounding : p.midi;
-    });
+    const rawSounding = parsed.map((p) => p.midi + octOffset);
+    const minSounding = Math.min(...rawSounding);
+    const chordOctShift = minSounding < lowestOpen ? Math.ceil((lowestOpen - minSounding) / 12) : 0;
+    const midis = rawSounding.map((m) => m + chordOctShift * 12);
 
     let tabNotes;
     if (midis.length === 1) {
@@ -1051,14 +1051,15 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
       state.prevFret = avgF * 0.65 + homeFret * 0.35;
       state.prevString = tabNotes[tabNotes.length - 1].string;
     }
-    mapped.push({ ...ev, parsed, tab: tabNotes });
+    mapped.push({ ...ev, parsed, tab: tabNotes, tabChordOctShift: chordOctShift });
   }
   return mapped;
 }
 
-function assignAllTabData(track, measures, helpers) {
+function assignAllTabData(track, measures, helpers, tuningOverride = null) {
   const tabByPart = {};
-  const tuning = track.tabTuning;
+  const tuning = tuningOverride?.tuning || track.tabTuning;
+  const ignoreSourceTab = Boolean(tuningOverride);
   for (const part of track.parts) {
     if (part.isPercussion) continue;
     const homeFret = part.homeFret ?? 9;
@@ -1072,10 +1073,13 @@ function assignAllTabData(track, measures, helpers) {
         continue;
       }
       if (Array.isArray(pdata)) {
-        byMeasure.set(m.number, { v1: mapVoiceEventsToTab(pdata, state, homeFret, tuning, part, helpers), v2: null });
+        byMeasure.set(
+          m.number,
+          { v1: mapVoiceEventsToTab(pdata, state, homeFret, tuning, part, helpers, { ignoreSourceTab }), v2: null }
+        );
       } else {
-        const v1 = pdata.v1 ? mapVoiceEventsToTab(pdata.v1, state, homeFret, tuning, part, helpers) : null;
-        const v2 = pdata.v2 ? mapVoiceEventsToTab(pdata.v2, state, homeFret, tuning, part, helpers) : null;
+        const v1 = pdata.v1 ? mapVoiceEventsToTab(pdata.v1, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
+        const v2 = pdata.v2 ? mapVoiceEventsToTab(pdata.v2, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
         byMeasure.set(m.number, { v1, v2 });
       }
     }
@@ -1124,7 +1128,7 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
       parsed.forEach((p, idx) => {
         lines.push(`      <note>`);
         if (idx > 0) lines.push(`        <chord/>`);
-        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave + (ev.tabOct || 0)}</octave></pitch>`);
+        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave + (ev.tabOct || 0) + (ev.tabChordOctShift || 0)}</octave></pitch>`);
         lines.push(`        <duration>${ticks}</duration>`);
         if (ev.tie === 'stop' || ev.tie === 'continue') lines.push(`        <tie type="stop"/>`);
         if (ev.tie === 'start' || ev.tie === 'continue') lines.push(`        <tie type="start"/>`);
@@ -1169,15 +1173,16 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
   return lines;
 }
 
-function buildGuitarTabMusicXML(track, measures, tabByPart, helpers) {
-  const tuning = track.tabTuning;
+function buildGuitarTabMusicXML(track, measures, tabByPart, helpers, tuningOverride = null) {
+  const tuning = tuningOverride?.tuning || track.tabTuning;
+  const tuningLabel = tuningOverride?.label || track.tabTuningLabel;
   const numStrings = tuning.length;
   const out = [];
   out.push(`<?xml version="1.0" encoding="UTF-8"?>`);
   out.push(`<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">`);
   out.push(`<score-partwise version="4.0">`);
   out.push(`  <work><work-title>${escapeXml(track.title)} — Guitar Tab (All Voicings)</work-title></work>`);
-  out.push(`  <movement-title>${escapeXml(track.subtitle)} · Tuning: ${escapeXml(track.tabTuningLabel)}</movement-title>`);
+  out.push(`  <movement-title>${escapeXml(track.subtitle)} · Tuning: ${escapeXml(tuningLabel)}</movement-title>`);
   out.push(`  <identification>`);
   out.push(`    <creator type="composer">${escapeXml(track.artist)}</creator>`);
   out.push(`    <creator type="arranger">${escapeXml(track.arranger)} (Tab by Score Forge)</creator>`);
@@ -1370,8 +1375,9 @@ function buildGuitarTabMusicXML(track, measures, tabByPart, helpers) {
   return out.join('\n') + '\n';
 }
 
-function buildGuitarTabText(track, measures, tabByPart, helpers) {
-  const tuning = track.tabTuning;
+function buildGuitarTabText(track, measures, tabByPart, helpers, tuningOverride = null) {
+  const tuning = tuningOverride?.tuning || track.tabTuning;
+  const tuningLabel = tuningOverride?.label || track.tabTuningLabel;
   const numStrings = tuning.length;
   const pitchedParts = track.parts.filter((p) => !p.isPercussion);
   const lines = [];
@@ -1380,7 +1386,7 @@ function buildGuitarTabText(track, measures, tabByPart, helpers) {
   lines.push(`  ${track.artist} · ${track.subtitle} (${track.arranger})`);
   lines.push(`  Voicings: ${pitchedParts.map((p) => p.label).join(', ')}`);
   lines.push(`  Tempo: ${track.defaultBpm} BPM | Time: ${track.timeSig || '4/4'} | Key: ${track.keyLabel}`);
-  lines.push(`  Tuning: ${track.tabTuningLabel}`);
+  lines.push(`  Tuning: ${tuningLabel}`);
   lines.push('==============================================================================');
   lines.push('');
 
@@ -1536,6 +1542,39 @@ function buildTrack(slug) {
   writeIfChanged(tabTxtPath, tabTxt);
   console.log(`Wrote ${path.relative(ROOT_DIR, tabTxtPath)} (${(tabTxt.length / 1024).toFixed(1)} KB)`);
 
+  const tabTunings = [
+    {
+      id: 'default',
+      shortLabel: track.tabTuningShortLabel || `${track.tabTuning.length}-Str Original`,
+      label: track.tabTuningLabel,
+      strings: track.tabTuning.length,
+      tabXml: `/output/${slug}/${slug}-tab.musicxml`,
+      tabTxt: `/output/${slug}/${slug}-tab.txt`,
+    },
+  ];
+
+  for (const alt of track.altTabTunings || []) {
+    const altTabByPart = assignAllTabData(track, measures, helpers, alt);
+    const altTabXml = buildGuitarTabMusicXML(track, measures, altTabByPart, helpers, alt);
+    const altTabXmlPath = path.join(trackOutDir, `${slug}-tab-${alt.id}.musicxml`);
+    writeIfChanged(altTabXmlPath, altTabXml);
+    console.log(`Wrote ${path.relative(ROOT_DIR, altTabXmlPath)} (${(altTabXml.length / 1024).toFixed(1)} KB)`);
+
+    const altTabTxt = buildGuitarTabText(track, measures, altTabByPart, helpers, alt);
+    const altTabTxtPath = path.join(trackOutDir, `${slug}-tab-${alt.id}.txt`);
+    writeIfChanged(altTabTxtPath, altTabTxt);
+    console.log(`Wrote ${path.relative(ROOT_DIR, altTabTxtPath)} (${(altTabTxt.length / 1024).toFixed(1)} KB)`);
+
+    tabTunings.push({
+      id: alt.id,
+      shortLabel: alt.shortLabel || alt.id,
+      label: alt.label,
+      strings: alt.tuning.length,
+      tabXml: `/output/${slug}/${slug}-tab-${alt.id}.musicxml`,
+      tabTxt: `/output/${slug}/${slug}-tab-${alt.id}.txt`,
+    });
+  }
+
   const timeline = buildTimeline(track, measures, helpers);
   const timelinePath = path.join(trackOutDir, 'timeline.json');
   writeIfChanged(timelinePath, JSON.stringify(timeline));
@@ -1570,6 +1609,7 @@ function buildTrack(slug) {
     timeSig: track.timeSig || '4/4',
     keyLabel: track.keyLabel,
     tabTuningLabel: track.tabTuningLabel,
+    tabTunings,
     totalMeasures: timeline.totalMeasures,
     playbackMeasures: timeline.playbackMeasures,
     totalBeats: timeline.totalBeats,

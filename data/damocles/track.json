@@ -28,6 +28,22 @@
     { "string": 6, "label": "D#", "step": "D", "alter": 1, "octave": 2, "midi": 39 },
     { "string": 7, "label": "G#", "step": "G", "alter": 1, "octave": 1, "midi": 32 }
   ],
+  "tabTuningShortLabel": "7-Str Drop G♯",
+  "altTabTunings": [
+    {
+      "id": "e-standard",
+      "shortLabel": "6-Str E Std",
+      "label": "E A D G B E (6-String Standard)",
+      "tuning": [
+        { "string": 1, "label": "E", "step": "E", "alter": 0, "octave": 4, "midi": 64 },
+        { "string": 2, "label": "B", "step": "B", "alter": 0, "octave": 3, "midi": 59 },
+        { "string": 3, "label": "G", "step": "G", "alter": 0, "octave": 3, "midi": 55 },
+        { "string": 4, "label": "D", "step": "D", "alter": 0, "octave": 3, "midi": 50 },
+        { "string": 5, "label": "A", "step": "A", "alter": 0, "octave": 2, "midi": 45 },
+        { "string": 6, "label": "E", "step": "E", "alter": 0, "octave": 2, "midi": 40 }
+      ]
+    }
+  ],
   "parts": [
     {
       "id": "P1",

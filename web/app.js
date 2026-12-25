@@ -33,6 +33,7 @@ const state = {
   rafId: null,
   theme: 'dark',
   scoreMode: 'full',
+  tabTuningId: 'default',
   osmdLoadedMode: 'full',
   xmlCache: {},
   renderCache: new Map(),
@@ -91,6 +92,7 @@ const els = {
   btnTestAudio: document.getElementById('btn-test-audio'),
   btnModeFull: document.getElementById('btn-mode-full'),
   btnModeTab: document.getElementById('btn-mode-tab'),
+  tabTuningSelect: document.getElementById('tab-tuning-select'),
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
   btnChordHud: document.getElementById('btn-chord-hud'),
@@ -1087,6 +1089,40 @@ function getVisibleInstrumentKeys() {
   return INSTRUMENTS.filter((i) => state.visibleParts[i.key]).map((i) => i.key);
 }
 
+function getActiveTabTuning() {
+  const list = CURRENT_TRACK?.tabTunings;
+  if (Array.isArray(list) && list.length) {
+    return list.find((t) => t.id === state.tabTuningId) || list[0];
+  }
+  return {
+    id: 'default',
+    shortLabel: CURRENT_TRACK?.tabTuningLabel || '6-Str Standard',
+    label: CURRENT_TRACK?.tabTuningLabel || 'E A D G B E (Standard)',
+    strings: 6,
+    tabXml: CURRENT_TRACK?.files?.tabXml || SCORE_URLS.tab,
+    tabTxt: CURRENT_TRACK?.files?.tabTxt || '',
+  };
+}
+
+function getScoreKey(mode = state.scoreMode, tuningId = state.tabTuningId) {
+  return mode === 'tab' ? `tab:${tuningId || 'default'}` : 'full';
+}
+
+function applyTabTuningSelection(tuningId) {
+  const list = CURRENT_TRACK?.tabTunings || [];
+  const chosen = list.find((t) => t.id === tuningId) || list[0];
+  if (!chosen) return;
+  state.tabTuningId = chosen.id;
+  SCORE_URLS.tab = chosen.tabXml;
+  if (els.dlTabxml) els.dlTabxml.href = chosen.tabXml;
+  if (els.dlTabtxt) els.dlTabtxt.href = chosen.tabTxt;
+  if (els.infoTuning) els.infoTuning.textContent = chosen.label;
+  if (els.tabTuningSelect && els.tabTuningSelect.value !== chosen.id) {
+    els.tabTuningSelect.value = chosen.id;
+  }
+  updateInfoParts();
+}
+
 function updateInfoParts() {
   if (!els.infoParts) return;
   const visible = INSTRUMENTS.filter((i) => state.visibleParts[i.key]);
@@ -1094,8 +1130,10 @@ function updateInfoParts() {
     const tabParts = visible.filter((i) => i.key !== 'drums').map((i) => i.shortLabel);
     const hasDrums = visible.some((i) => i.key === 'drums');
     const segments = [];
-    const strMatch = (CURRENT_TRACK?.tabTuningLabel || '').match(/(\d)-String/i);
-    const tabLabel = strMatch ? `${strMatch[1]}-String TAB` : '6-String TAB';
+    const activeTuning = getActiveTabTuning();
+    const strMatch = (activeTuning?.label || '').match(/(\d)-String/i);
+    const numStr = activeTuning?.strings || (strMatch ? Number(strMatch[1]) : 6);
+    const tabLabel = `${numStr}-String TAB`;
     if (tabParts.length) segments.push(`${tabParts.join(', ')} (${tabLabel})`);
     if (hasDrums) segments.push('Drums');
     els.infoParts.textContent = segments.join(' + ') || 'None';
@@ -1175,7 +1213,7 @@ function getVisibilityMask() {
 function getRenderCacheKey() {
   const zoomPct = Math.round((state.osmd?.zoom || 0.85) * 100);
   const width = Math.round(els.osmdContainer?.clientWidth || 0);
-  return `${state.scoreMode}|${zoomPct}|${width}|${getVisibilityMask()}`;
+  return `${getScoreKey()}|${zoomPct}|${width}|${getVisibilityMask()}`;
 }
 
 function saveToRenderCache(key) {
@@ -1440,15 +1478,16 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
     state.activeCacheKey = null;
   }
 
+  const scoreKey = getScoreKey();
   const needsReload =
-    state.osmdLoadedMode !== state.scoreMode ||
+    state.osmdLoadedMode !== scoreKey ||
     !state.osmd.Sheet ||
     !isOsmdAttachedToContainer();
 
-  if (needsReload && state.xmlCache[state.scoreMode]) {
+  if (needsReload && state.xmlCache[scoreKey]) {
     createOSMDInstance();
-    await state.osmd.load(state.xmlCache[state.scoreMode]);
-    state.osmdLoadedMode = state.scoreMode;
+    await state.osmd.load(state.xmlCache[scoreKey]);
+    state.osmdLoadedMode = scoreKey;
   }
 
   applyBaseRulesToOSMD();
@@ -1479,7 +1518,8 @@ let modeSwitchSeq = 0;
 
 async function switchScoreMode(mode) {
   if (mode !== 'full' && mode !== 'tab') return;
-  if (state.scoreMode === mode && state.osmd && state.osmd.Sheet && state.osmdLoadedMode === mode) return;
+  const targetScoreKey = getScoreKey(mode, state.tabTuningId);
+  if (state.scoreMode === mode && state.osmd && state.osmd.Sheet && state.osmdLoadedMode === targetScoreKey) return;
   const seq = ++modeSwitchSeq;
   state.scoreMode = mode;
   if (els.btnModeFull) els.btnModeFull.classList.toggle('active', mode === 'full');
@@ -1497,21 +1537,23 @@ async function switchScoreMode(mode) {
   }
 
   try {
-    els.scoreStatus.textContent = mode === 'tab' ? 'Loading Guitar Tab score...' : 'Loading Full Score...';
+    const activeTuning = getActiveTabTuning();
+    els.scoreStatus.textContent =
+      mode === 'tab' ? `Loading Guitar Tab (${activeTuning.shortLabel})...` : 'Loading Full Score...';
     els.scoreStatus.style.display = 'block';
-    if (!state.xmlCache[mode]) {
+    if (!state.xmlCache[targetScoreKey]) {
       const res = await fetch(SCORE_URLS[mode]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.xmlCache[mode] = await res.text();
+      state.xmlCache[targetScoreKey] = await res.text();
     }
     if (seq !== modeSwitchSeq) return;
     state.lastScrolledSystemY = null;
     state.lastHighlightedMeasure = null;
     state.activeCacheKey = null;
     createOSMDInstance();
-    await state.osmd.load(state.xmlCache[mode]);
+    await state.osmd.load(state.xmlCache[targetScoreKey]);
     if (seq !== modeSwitchSeq) return;
-    state.osmdLoadedMode = mode;
+    state.osmdLoadedMode = targetScoreKey;
     els.scoreStatus.style.display = 'none';
     await renderScore({ skipCache: true });
   } catch (err) {
@@ -1611,6 +1653,29 @@ function applyTrackMetadataToDOM(track, catalogTracks) {
   if (els.infoTime) els.infoTime.textContent = track.timeSig || '4/4';
   if (els.infoTempo) els.infoTempo.textContent = `${BASE_BPM} BPM`;
   if (els.infoTuning) els.infoTuning.textContent = track.tabTuningLabel;
+
+  const tunings = Array.isArray(track.tabTunings) && track.tabTunings.length ? track.tabTunings : [];
+  state.tabTuningId = tunings[0]?.id || 'default';
+  if (els.tabTuningSelect) {
+    els.tabTuningSelect.innerHTML = '';
+    if (tunings.length > 1) {
+      for (const tn of tunings) {
+        const opt = document.createElement('option');
+        opt.value = tn.id;
+        opt.textContent = `Tab: ${tn.shortLabel}`;
+        els.tabTuningSelect.appendChild(opt);
+      }
+      els.tabTuningSelect.value = state.tabTuningId;
+      els.tabTuningSelect.classList.remove('hidden');
+      els.tabTuningSelect.onchange = () => {
+        applyTabTuningSelection(els.tabTuningSelect.value);
+        switchScoreMode('tab');
+      };
+    } else {
+      els.tabTuningSelect.classList.add('hidden');
+      els.tabTuningSelect.onchange = null;
+    }
+  }
 
   const [minBpm, maxBpm] = track.bpmRange || [70, 180];
   if (els.tempoSlider) {
@@ -1793,7 +1858,12 @@ async function init() {
     }, 250);
   });
 
-  const initialMode = params.get('mode') === 'tab' ? 'tab' : 'full';
+  const requestedTuning = params.get('tuning');
+  if (requestedTuning && CURRENT_TRACK?.tabTunings?.some((t) => t.id === requestedTuning)) {
+    applyTabTuningSelection(requestedTuning);
+  }
+
+  const initialMode = params.get('mode') === 'tab' || requestedTuning ? 'tab' : 'full';
   const isolateKey = params.get('isolate');
   const initialBeatParam = params.get('beat');
   const initialBeat = initialBeatParam !== null ? Number(initialBeatParam) : null;
@@ -1812,6 +1882,8 @@ async function init() {
     updateInfoParts();
   }
 
+  const initialScoreKey = getScoreKey(initialMode, state.tabTuningId);
+
   try {
     const [tlRes, xmlRes] = await Promise.all([
       fetch(track.files.timeline),
@@ -1828,7 +1900,7 @@ async function init() {
     updateUI();
 
     const xmlText = await xmlRes.text();
-    state.xmlCache[initialMode] = xmlText;
+    state.xmlCache[initialScoreKey] = xmlText;
     if (window.opensheetmusicdisplay) {
       state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
         autoResize: false,
@@ -1843,7 +1915,7 @@ async function init() {
       });
       state.osmd.zoom = 0.85;
       await state.osmd.load(xmlText);
-      state.osmdLoadedMode = initialMode;
+      state.osmdLoadedMode = initialScoreKey;
       els.scoreStatus.style.display = 'none';
       await renderScore({ skipCache: true });
       if (Number.isFinite(initialBeat) && initialBeat > 0) {
