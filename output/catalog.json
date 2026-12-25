@@ -244,6 +244,79 @@
         "timeline": "/output/damocles/timeline.json",
         "stemsDir": "/output/damocles/stems"
       }
+    },
+    {
+      "slug": "sui-yue-ru-ge",
+      "title": "Life is Like a Song",
+      "titleCn": "歲月如歌",
+      "subtitle": "Vocal & Piano Accompaniment",
+      "artist": "陳奕迅 (Eason Chan)",
+      "creditLine": "Vocal & Piano Accompaniment · 陳奕迅 (Eason Chan) · 衝上雲霄 (2003)",
+      "description": "Eason Chan's timeless Cantopop ballad arranged for lead vocal (with Chinese lyrics) and dedicated grand piano accompaniment — preserving the full 3:22 intro, interlude, bridge, and outro from E♭ major through the soaring E major modulation.",
+      "cover": "/assets/sui-yue-ru-ge-cover.jpg",
+      "coverAlt": "Life is Like a Song (歲月如歌) Chinese ink-wash watercolor album artwork showing a lone traveler walking along a curved path of weathered stepping-stones and glowing floating lanterns across a misty twilight bay beneath golden-amber and indigo clouds",
+      "defaultBpm": 70,
+      "bpmRange": [
+        45,
+        110
+      ],
+      "timeSig": "4/4",
+      "keyLabel": "E♭ major → E major (3♭ → 4♯)",
+      "tabTuningLabel": "E A D G B E (Standard)",
+      "tabTunings": [
+        {
+          "id": "default",
+          "shortLabel": "6-Str Original",
+          "label": "E A D G B E (Standard)",
+          "strings": 6,
+          "tabXml": "/output/sui-yue-ru-ge/sui-yue-ru-ge-tab.musicxml",
+          "tabTxt": "/output/sui-yue-ru-ge/sui-yue-ru-ge-tab.txt"
+        }
+      ],
+      "totalMeasures": 59,
+      "playbackMeasures": 59,
+      "totalBeats": 236,
+      "durationSec": 202,
+      "partCount": 2,
+      "parts": [
+        {
+          "id": "P1",
+          "key": "vocal",
+          "name": "Lead Vocal",
+          "label": "Lead Vocal (Lyrics)",
+          "shortLabel": "Vocal",
+          "role": "Lead Vocal Melody & Lyrics",
+          "desc": "Lead vocal melody with full Chinese lyrics — mute in the mixer to sing along with pure piano accompaniment.",
+          "synth": "voice",
+          "defaultVol": 0.88,
+          "homeFret": 9,
+          "isPercussion": false
+        },
+        {
+          "id": "P2",
+          "key": "piano",
+          "name": "Acoustic Grand Piano",
+          "label": "Grand Piano (Accompaniment)",
+          "shortLabel": "Piano",
+          "role": "Grand Staff Piano Accompaniment",
+          "desc": "Dedicated grand-staff piano accompaniment during vocal sections, retaining the full solo piano intro, interlude, bridge, and outro.",
+          "synth": "piano",
+          "defaultVol": 0.95,
+          "homeFret": 7,
+          "isPercussion": false
+        }
+      ],
+      "files": {
+        "musicxml": "/output/sui-yue-ru-ge/sui-yue-ru-ge.musicxml",
+        "tabXml": "/output/sui-yue-ru-ge/sui-yue-ru-ge-tab.musicxml",
+        "tabTxt": "/output/sui-yue-ru-ge/sui-yue-ru-ge-tab.txt",
+        "midi": "/output/sui-yue-ru-ge/sui-yue-ru-ge.mid",
+        "audio": "/output/sui-yue-ru-ge/sui-yue-ru-ge.m4a",
+        "audioExt": "m4a",
+        "wav": "/output/sui-yue-ru-ge/sui-yue-ru-ge.m4a",
+        "timeline": "/output/sui-yue-ru-ge/timeline.json",
+        "stemsDir": "/output/sui-yue-ru-ge/stems"
+      }
     }
   ]
 }

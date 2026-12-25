@@ -39,7 +39,8 @@ Authoritative reference for `data/<slug>/track.json` and `data/<slug>/measures.j
 | `synth` | `string` | Synth engine preset (see below) |
 | `defaultVol` | `number` | Mixer default volume (`0.0..1.0`, default `0.9`) |
 | `homeFret` | `number` | Target fret position for auto-tab fingering solver (default `9`) |
-| `showChords` | `boolean` | Render measure `chords` symbols above this part |
+| `showChords` | `boolean` | Render measure `chords` symbols above this part in Full Score |
+| `showChordsInTab` | `boolean` | Optional override for rendering `chords` above this part in TAB edition (defaults to `showChords`) |
 | `isPercussion` | `boolean` | Set `true` for drumkit part |
 
 ## Valid `synth` Presets (`scripts/render-wav.mjs`)
@@ -109,3 +110,17 @@ Authoritative reference for `data/<slug>/track.json` and `data/<slug>/measures.j
 | `tom-high` | 50 | High Tom |
 | `tom-mid` | 47 | Low-Mid Tom |
 | `tom-low` | 43 | High Floor Tom |
+
+## Supported Chord Symbols (Play-Along Chord HUD & Mini Piano Keyboard)
+
+Adding `chords: [{ beat, symbol }]` to measures automatically enables MusicXML
+`<harmony>` symbols and Studio's Play-Along Chord HUD + 2-octave mini piano
+keyboard (`C3`–`B4`, MIDI `48..71`, `web/app.js` `CHORD_INTERVALS`).
+
+- **Format**: `<Root>[#|b]<Quality>[/<Bass>[#|b]]` using ASCII `#`/`b` (rendered as `♯`/`♭` in the UI).
+- **Valid `<Quality>` suffixes**:
+  - Triads & Power: `""` (major), `m` / `min`, `5`, `dim`, `aug`
+  - Sevenths: `7`, `maj7` / `M7`, `m7` / `min7`, `dim7`, `m7b5`, `m(maj7)` / `mmaj7`
+  - Ninths & Added: `9`, `maj9` / `M9`, `m9` / `min9`, `add9`, `add2` / `2`, `m(add9)` / `madd9`
+  - Sixths & Suspensions: `6`, `m6`, `sus2`, `sus4` / `sus`, `7sus4`
+  - Slash chords / inversions: append `/<Bass>` (e.g., `Eb/G`, `F#maj7/C#`, `B5/F#`)

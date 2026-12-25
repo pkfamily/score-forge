@@ -60,12 +60,28 @@ Create `data/<slug>/track.json` using an existing track
 - Add `"grandStaff": true` + `"splitMidi": 60` for piano grand staff, and
   `"isPercussion": true` for drums.
 
-## 4. Add Cover Artwork
+## 4. Add Play-Along Chord HUD & Chord Symbols
 
-- Save optimized cover art to `web/assets/<slug>-cover.jpg` and set
-  `"cover": "/assets/<slug>-cover.jpg"` and `"coverAlt"` in `track.json`.
+Populate `chords: [{ beat, symbol }]` on measures in `data/<slug>/measures.json`
+(or in the track's importer script) and set `"showChords": true` on the primary
+part in `track.json`. This automatically enables both MusicXML `<harmony>`
+chord symbols and Score Forge Studio's **Play-Along Chord HUD & 2-octave Mini
+Piano Keyboard**.
+- Follow [add-chord-hud](../add-chord-hud/SKILL.md) for the harmony-analysis
+  script and verification steps.
+- Use only chord qualities supported by both `scripts/build-score.mjs` and
+  `web/app.js` (listed in [references/schema.md](./references/schema.md)).
 
-## 5. Build, Render, and Verify
+## 5. Add Cover Artwork
+
+- **Always ask the user before generating cover art**: propose the image
+  generation prompt (scene, mood, style, aspect ratio) and wait for the user to
+  approve or revise it before invoking the image generator.
+- Once approved and generated, optimize the image (e.g., 800×800 JPEG ~100–150 KB),
+  save it to `web/assets/<slug>-cover.jpg`, and set `"cover": "/assets/<slug>-cover.jpg"`
+  and `"coverAlt"` in `track.json`.
+
+## 6. Build, Render, and Verify
 
 Run the full pipeline from the repository root (PowerShell):
 

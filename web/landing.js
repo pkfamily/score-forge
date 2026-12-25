@@ -225,7 +225,10 @@ function buildSectionCards(track) {
 function buildStemCards(track) {
   const audioExt = track.files.audioExt || 'mp3';
   const audioLabel = audioExt.toUpperCase();
-  els.stemsHeading.textContent = `${track.partCount} Synchronized Instrument Stems`;
+  els.stemsHeading.textContent =
+    track.partCount === 1
+      ? '1 Synchronized Instrument Stem'
+      : `${track.partCount} Synchronized Instrument Stems`;
   els.stemsGrid.innerHTML = '';
   for (const part of track.parts) {
     const card = document.createElement('article');
@@ -304,7 +307,7 @@ function buildTrackSwitcher() {
       <img class="track-card-thumb" src="${track.cover}" alt="${track.title} cover" />
       <span class="track-card-meta">
         <strong>${track.title} <span class="track-card-cn">${track.titleCn || ''}</span></strong>
-        <span>${track.artist} · ${track.defaultBpm} BPM · ${track.partCount} Stems</span>
+        <span>${track.artist} · ${track.defaultBpm} BPM · ${track.partCount} ${track.partCount === 1 ? 'Stem' : 'Stems'}</span>
       </span>
     `;
     btn.addEventListener('click', () => selectTrack(track.slug, true));

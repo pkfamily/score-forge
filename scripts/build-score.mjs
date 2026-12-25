@@ -230,6 +230,15 @@ function makeTrackHelpers(track) {
   return { parsePitch, transposeChordSymbolString, parseChordSymbol };
 }
 
+function getPartVoices(pdata) {
+  if (!pdata || pdata === 'rest') return [];
+  if (Array.isArray(pdata)) return [pdata];
+  if (pdata.rh !== undefined || pdata.lh !== undefined) {
+    return [pdata.rh, pdata.rh2, pdata.lh].filter((v) => Array.isArray(v));
+  }
+  return [pdata.v1, pdata.v2].filter((v) => Array.isArray(v));
+}
+
 function loadTrackMeasures(trackDir, track) {
   const entries = fs.readdirSync(trackDir);
   let files = entries
@@ -263,7 +272,7 @@ function loadTrackMeasures(trackDir, track) {
     for (const part of track.parts) {
       const pdata = m.parts?.[part.key];
       if (!pdata || pdata === 'rest') continue;
-      const voices = Array.isArray(pdata) ? [pdata] : [pdata.v1, pdata.v2].filter(Boolean);
+      const voices = getPartVoices(pdata);
       voices.forEach((v, vi) => {
         const sum = v.reduce((acc, ev) => acc + (Number(ev.d) || 0), 0);
         if (Math.abs(sum - targetBeats) > 0.05) {
@@ -536,15 +545,19 @@ function buildMusicXML(track, measures, helpers) {
         out.push(`      </barline>`);
       }
 
-      if (mIdx === 0 || m.timeSig) {
+      const hasKeyChange = m.keyFifths !== undefined && !part.isPercussion;
+      if (mIdx === 0 || m.timeSig || hasKeyChange) {
         const beats = m.timeSig?.beats || 4;
         const beatType = m.timeSig?.beatType || 4;
         out.push(`      <attributes>`);
         if (mIdx === 0) out.push(`        <divisions>${DIVISIONS}</divisions>`);
-        if (mIdx === 0 && !part.isPercussion) {
-          out.push(`        <key><fifths>${track.keyFifths ?? 0}</fifths></key>`);
+        if ((mIdx === 0 || hasKeyChange) && !part.isPercussion) {
+          const fifths = hasKeyChange ? m.keyFifths : (track.keyFifths ?? 0);
+          out.push(`        <key><fifths>${fifths}</fifths></key>`);
         }
-        out.push(`        <time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time>`);
+        if (mIdx === 0 || m.timeSig) {
+          out.push(`        <time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time>`);
+        }
         if (mIdx === 0) {
           if (part.grandStaff) {
             out.push(`        <staves>2</staves>`);
@@ -596,6 +609,24 @@ function buildMusicXML(track, measures, helpers) {
           out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice><staff>1</staff></note>`);
           out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
           out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>2</voice><staff>2</staff></note>`);
+        } else if (!Array.isArray(pdata) && (pdata.rh !== undefined || pdata.lh !== undefined)) {
+          if (Array.isArray(pdata.rh) && pdata.rh.length > 0) {
+            out.push(...renderVoiceEvents(pdata.rh, part, 1, m.chords, true, octState, helpers, 1));
+          } else {
+            const restChords = buildChordMap(m.chords, Boolean(part.showChords));
+            emitChordsForSpan(out, restChords, 1, 1 + measureBeats, helpers);
+            out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice><staff>1</staff></note>`);
+          }
+          if (Array.isArray(pdata.rh2) && pdata.rh2.length > 0) {
+            out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
+            out.push(...renderVoiceEvents(pdata.rh2, part, 2, null, false, octState, helpers, 1));
+          }
+          out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
+          if (Array.isArray(pdata.lh) && pdata.lh.length > 0) {
+            out.push(...renderVoiceEvents(pdata.lh, part, 5, null, false, octState, helpers, 2));
+          } else {
+            out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>5</voice><staff>2</staff></note>`);
+          }
         } else {
           const evs = Array.isArray(pdata) ? pdata : pdata.v1 || [];
           const { treble, bass } = splitGrandStaffEvents(evs, part.splitMidi ?? 60, helpers);
@@ -741,7 +772,7 @@ function buildTimeline(track, measures, helpers) {
       const pdata = m.parts?.[part.key];
       if (!pdata || pdata === 'rest') continue;
 
-      const voices = Array.isArray(pdata) ? [pdata] : [pdata.v1, pdata.v2].filter(Boolean);
+      const voices = getPartVoices(pdata);
       for (const voice of voices) {
         let localBeat = cursorBeat;
         for (const ev of voice) {
@@ -1081,6 +1112,10 @@ function assignAllTabData(track, measures, helpers, tuningOverride = null) {
           m.number,
           { v1: mapVoiceEventsToTab(pdata, state, homeFret, tuning, part, helpers, { ignoreSourceTab }), v2: null }
         );
+      } else if (pdata.rh !== undefined || pdata.lh !== undefined) {
+        const v1 = Array.isArray(pdata.rh) ? mapVoiceEventsToTab(pdata.rh, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
+        const v2 = Array.isArray(pdata.lh) ? mapVoiceEventsToTab(pdata.lh, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
+        byMeasure.set(m.number, { v1, v2 });
       } else {
         const v1 = pdata.v1 ? mapVoiceEventsToTab(pdata.v1, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
         const v2 = pdata.v2 ? mapVoiceEventsToTab(pdata.v2, state, homeFret, tuning, part, helpers, { ignoreSourceTab }) : null;
