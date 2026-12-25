@@ -1,30 +1,40 @@
-# Score Forge — River of Darkness (Rock Band Cover)
+# Score Forge — Interactive Full-Band Scores
 
 **Live App:** https://score-forge.pages.dev
 
-Local and web recreation of **River of Darkness** (*The Midnight*, arr. Felix Parker, CC BY-NC 4.0) across all **6 pages / 140 measures** and all **5 parts**:
+Zero-dependency Node.js (ESM) score compiler and interactive multi-stem web studio. Compiles structured JSON transcriptions into **MusicXML 4.0** (full score + Guitar TAB), **ASCII Tab**, **Standard MIDI Type 1**, **playback timelines**, and **synchronized multi-stem audio** (`faststart` M4A/AAC via `ffmpeg`, with zero-dependency WAV fallback).
 
+## Included Scores
+
+### 1. River of Darkness (黑暗之河) — *The Midnight* (arr. Felix Parker, CC BY-NC 4.0)
+140 measures (180 playback measures with repeats & `D.S. al Coda`), 135 BPM, E♭ minor / G♭ major, **5 parts**:
 - **Voice (`V.`)** — treble clef, vocal melody + lyrics
-- **Flute (`Fl.`)** — treble clef + `8va` passages
-- **Electric Guitar (`G.`)** — treble-8vb clef, clean/distorted chords, arpeggios, ostinatos, chord symbols
+- **Flute / Sax Synth (`Fl.`)** — treble clef + `8va` passages
+- **Electric Guitar (`G.`)** — treble-8vb clef, chords, arpeggios, ostinatos, chord symbols
 - **Electric Bass (`B.`)** — bass-8vb clef, straight 8ths + `T`/`P` slap/pop grooves, chord symbols
 - **Drumset (`Dr.`)** — percussion clef, full rock kit notation
 
+### 2. Damocles — *Sleep Token*
+172 measures, 156 BPM, **6 parts**:
+- **Vocals**, **Piano (Grand Staff)**, **Clean Guitar**, **Distorted Guitar**, **Bass**, **Drums**
+
 ## Quick Start (PowerShell)
 
-On a fresh clone, generate the local WAV audio stems first (WAV files are gitignored):
+On a fresh clone, generate the local audio stems first (audio files are gitignored):
 
 ```powershell
 cd C:\Users\Victor\Projects\score-forge; node scripts/render-wav.mjs
 ```
 
-Start the local web score viewer and 5-stem audio player:
+> **Note:** If `ffmpeg` is installed (e.g. `winget install Gyan.FFmpeg`), `render-wav.mjs` automatically encodes sample-accurate **64 kbps `faststart` M4A (AAC-LC)** stems (~2 MiB each). Otherwise—or if you pass `--wav`—it falls back to 16 kHz 16-bit PCM WAV with zero external dependencies.
+
+Start the local web server:
 
 ```powershell
 cd C:\Users\Victor\Projects\score-forge; node server.mjs
 ```
 
-Then open **http://127.0.0.1:3456** in your browser (or launch it automatically):
+Then open **http://127.0.0.1:3456** (Landing Page) or **http://127.0.0.1:3456/studio** (Score Studio):
 
 ```powershell
 cd C:\Users\Victor\Projects\score-forge; Start-Process "http://127.0.0.1:3456"; node server.mjs
@@ -34,43 +44,49 @@ Press `Ctrl+C` to stop the server.
 
 ## Features
 
-- **Full Score & Guitar Tab Views**: Renders both the standard 5-part score (`output/river-of-darkness.musicxml`) and a 6-string standard-tuning (`E A D G B E`) Guitar TAB edition (`output/river-of-darkness-tab.musicxml`) in the browser via OpenSheetMusicDisplay.
-- **Instrument Visibility Filter**: Toggle individual parts on or off in both Full Score and Guitar Tab views (click to toggle, double-click to isolate, or **Show All**), backed by debounced updates and an LRU SVG render cache.
+- **Landing Page & Track Library (`/`)**: Track switcher, quick-listen full-mix preview with live section badge, clickable song-map cards, stem cards, and direct downloads.
+- **Full Score & Guitar Tab Studio (`/studio`)**: Renders both the full band score and a Guitar TAB edition in the browser via OpenSheetMusicDisplay (deferred load so the UI paints immediately).
+- **Instrument Visibility Filter**: Toggle individual parts on or off in both Full Score and Guitar Tab views (click to toggle, double-click or Shift+click to isolate, or **Show All**), backed by a fast LRU SVG render cache.
 - **Interactive Score Display**:
   - Zoom control (50%–140%)
-  - Live playhead line, measure highlight, and **Auto-Follow** scrolling
+  - GPU-composited playhead line (`translate3d`), measure highlight, and **Auto-Follow** scrolling
   - Toggleable **Time Markers** showing song timestamps directly on the score
-  - **Midnight Dark** and **Classic Paper** sheet music themes
-- **5-Stem HTML5 Audio Player**: Synchronized WAV stems (`voice`, `flute`, `guitar`, `bass`, `drums`) with:
+  - Instant (CSS-only) **Midnight Dark** and **Classic Paper** sheet music themes
+- **Synchronized Multi-Stem HTML5 Audio Player**:
+  - Sample-accurate `faststart` M4A stems with synchronized start/seek buffering and periodic drift correction
+  - Playhead clock automatically follows the active audible (unmuted/soloed) stem
   - Play / Pause / Stop / Test controls (plus `Space` shortcut for Play/Pause)
-  - Tempo slider (70–180 BPM, pitch-preserving)
-  - Measure scrubber & section jump pills (`Prelude`, `Intro`, `Verse 1`, `Chorus 1+2`, `Verse 2+3`, `Chorus 3`, `Bridge`, `Duetto`, `Interlude`, `Postlude`, `Outro`)
-  - Per-instrument Band Mixer (Volume, Mute, Solo)
-- **Universal Exports**: Direct downloads from the top bar for MusicXML (`.musicxml`), Guitar Tab MusicXML (`-tab.musicxml`), ASCII Tab (`-tab.txt`), and Standard MIDI (`.mid`), plus local full-mix WAV synthesis (`output/river-of-darkness.wav`).
+  - Pitch-preserving Tempo slider, measure scrubber, and rehearsal section jump pills
+  - Per-instrument Band Mixer (Visibility, Volume, Mute, Solo)
+- **Universal Exports**: Direct downloads for MusicXML (`.musicxml`), Guitar Tab MusicXML (`-tab.musicxml`), ASCII Tab (`-tab.txt`), Standard MIDI (`.mid`), full-mix audio, and individual instrument stems.
 
 ## Project Structure
 
 ```text
 score-forge/
 ├── data/
-│   └── page1.json .. page6.json          # Source transcription (mm. 1–140)
+│   ├── river-of-darkness/                # track.json + page1.json .. page6.json (mm. 1–140)
+│   └── damocles/                         # track.json + measures.json (mm. 1–172)
 ├── output/
-│   ├── river-of-darkness.musicxml        # MusicXML 4.0 full score (opens in MuseScore, Guitar Pro, etc.)
-│   ├── river-of-darkness-tab.musicxml    # MusicXML 4.0 6-string Guitar TAB + Drums edition
-│   ├── river-of-darkness-tab.txt         # Plain-text ASCII tablature
-│   ├── river-of-darkness.mid             # Standard MIDI File Type 1 (6 tracks, repeats expanded)
-│   ├── river-of-darkness.wav             # Full-mix rendered WAV (gitignored; generated locally)
-│   ├── timeline.json                     # Expanded playback timeline (180 measures w/ repeats & D.S. al Coda)
-│   └── stems/                            # Individual instrument WAV stems (gitignored; generated locally)
+│   ├── catalog.json                      # Multi-track metadata & file manifest
+│   └── <slug>/
+│       ├── <slug>.musicxml               # MusicXML 4.0 full score
+│       ├── <slug>-tab.musicxml           # MusicXML 4.0 Guitar TAB + Drums edition
+│       ├── <slug>-tab.txt                # Plain-text ASCII tablature
+│       ├── <slug>.mid                    # Standard MIDI File Type 1 (repeats expanded)
+│       ├── <slug>.m4a                    # Full-mix audio (gitignored; generated locally)
+│       ├── timeline.json                 # Expanded playback timeline
+│       └── stems/                        # Individual instrument stems (gitignored; generated locally)
 ├── scripts/
-│   ├── build-score.mjs                   # Validates data/page*.json -> MusicXML, Tab XML/TXT, MIDI, timeline.json
-│   ├── render-wav.mjs                    # Synthesizes full mix + 5 WAV stems from timeline.json
-│   └── build-dist.mjs                    # Builds static dist/ bundle for Cloudflare Pages (with _headers)
+│   ├── build-score.mjs                   # Validates data/ -> MusicXML, Tab XML/TXT, MIDI, timeline.json, catalog.json
+│   ├── render-wav.mjs                    # Parallel LUT synth + SHA-256 cache -> faststart M4A (or --wav)
+│   ├── build-dist.mjs                    # Incremental static dist/ sync for Cloudflare Pages (with _headers)
+│   └── import-gp.mjs                     # Guitar Pro importer helper
 ├── web/
-│   ├── index.html                        # Score viewer & mixer UI
-│   ├── styles.css                        # Midnight Dark & Classic Paper themes
-│   └── app.js                            # OSMD renderer, instrument filter, playhead, & 5-stem audio engine
-├── server.mjs                            # Zero-dependency local HTTP server (with Range request support)
+│   ├── landing.html / landing.css / landing.js   # Track library & quick-preview landing page
+│   ├── index.html / styles.css / app.js          # OSMD Studio, mixer, filter, playhead, & synced audio engine
+│   └── assets/                                   # Optimized cover artwork
+├── server.mjs                            # Zero-dependency local HTTP server (Brotli/Gzip, ETag/304, 206 Range)
 ├── package.json
 ├── README.md
 └── AGENTS.md
@@ -78,23 +94,22 @@ score-forge/
 
 ## Rebuilding & Deployment
 
-If you edit any measure in `data/page1.json`–`data/page6.json`:
+All build scripts are incremental—unchanged score files aren't rewritten, unchanged tracks skip audio rendering via SHA-256 caching, and `build-dist.mjs` only copies modified files into `dist/` (~0.4s cached):
 
 ```powershell
-# 1. Validate beat counts and regenerate MusicXML, Tab XML/TXT, MIDI, and timeline.json
+# 1. Validate beat counts and regenerate MusicXML, Tab XML/TXT, MIDI, timeline.json, catalog.json
 node scripts/build-score.mjs
 
-# 2. Re-render the full WAV mix and 5 instrument stems
+# 2. Render full mix and instrument stems (cached; pass --force to re-render or --wav for PCM WAV)
 node scripts/render-wav.mjs
-```
 
-To build a static bundle in `dist/` for **Cloudflare Pages** (runs both build scripts, copies `web/` and `output/` assets excluding the unused full-mix WAV, and generates `_headers` for MusicXML/MIDI/WAV MIME types):
-
-```powershell
+# 3. Build/sync static dist/ bundle for Cloudflare Pages (~25 MiB total with M4A)
 node scripts/build-dist.mjs
 ```
 
+You can also target a single track with `--track <slug>` (e.g. `node scripts/render-wav.mjs --track river-of-darkness --force`).
+
 ## Credits & License
 
-- Original song: *River of Darkness* by **The Midnight** (ft. Timecop1983)
-- Arrangement: **Felix Parker** (`felixhousemus` on MuseScore), licensed under **CC BY-NC 4.0**
+- *River of Darkness* by **The Midnight** (ft. Timecop1983); arrangement by **Felix Parker** (`felixhousemus` on MuseScore), licensed under **CC BY-NC 4.0**.
+- *Damocles* by **Sleep Token**.
