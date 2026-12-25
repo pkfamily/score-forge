@@ -62,7 +62,7 @@ const SHARP_SPELLING = [
   { step: 'B', alter: 0, octaveDelta: 0 },
 ];
 
-const CHORD_ROOT_SPELLING = [
+const CHORD_ROOT_SPELLING_FLATS = [
   { step: 'C', alter: 0 },
   { step: 'D', alter: -1 },
   { step: 'D', alter: 0 },
@@ -74,6 +74,21 @@ const CHORD_ROOT_SPELLING = [
   { step: 'A', alter: -1 },
   { step: 'A', alter: 0 },
   { step: 'B', alter: -1 },
+  { step: 'B', alter: 0 },
+];
+
+const CHORD_ROOT_SPELLING_SHARPS = [
+  { step: 'C', alter: 0 },
+  { step: 'C', alter: 1 },
+  { step: 'D', alter: 0 },
+  { step: 'D', alter: 1 },
+  { step: 'E', alter: 0 },
+  { step: 'F', alter: 0 },
+  { step: 'F', alter: 1 },
+  { step: 'G', alter: 0 },
+  { step: 'G', alter: 1 },
+  { step: 'A', alter: 0 },
+  { step: 'A', alter: 1 },
   { step: 'B', alter: 0 },
 ];
 
@@ -139,10 +154,12 @@ function makeTrackHelpers(track) {
     return transposePitch({ step, alter, octave, midi });
   }
 
+  const chordRootTable = track.spellingMode === 'sharps' ? CHORD_ROOT_SPELLING_SHARPS : CHORD_ROOT_SPELLING_FLATS;
+
   function transposeChordRoot(step, alter) {
     if (transposeSemitones === 0) return { step, alter };
     const pc = (((NOTE_SEMITONES[step] + alter + transposeSemitones) % 12) + 12) % 12;
-    return CHORD_ROOT_SPELLING[pc];
+    return chordRootTable[pc];
   }
 
   function formatChordRoot(step, alter) {
@@ -189,13 +206,23 @@ function makeTrackHelpers(track) {
     let kind = 'major';
     let text = rest;
     if (rest === 'm' || rest === 'min') kind = 'minor';
-    else if (rest === 'm7') kind = 'minor-seventh';
-    else if (rest === 'maj7') kind = 'major-seventh';
+    else if (rest === 'm7' || rest === 'min7') kind = 'minor-seventh';
+    else if (rest === 'maj7' || rest === 'M7') kind = 'major-seventh';
+    else if (rest === 'maj9' || rest === 'M9') kind = 'major-ninth';
+    else if (rest === 'm9' || rest === 'min9') kind = 'minor-ninth';
+    else if (rest === '9') kind = 'dominant-ninth';
     else if (rest === '7') kind = 'dominant';
+    else if (rest === 'add9' || rest === 'add2' || rest === '2') kind = 'major';
+    else if (rest === 'm(add9)' || rest === 'madd9') kind = 'minor';
+    else if (rest === '6') kind = 'major-sixth';
+    else if (rest === 'm6') kind = 'minor-sixth';
     else if (rest === 'sus2') kind = 'suspended-second';
-    else if (rest === 'sus4') kind = 'suspended-fourth';
+    else if (rest === 'sus4' || rest === 'sus' || rest === '7sus4') kind = 'suspended-fourth';
     else if (rest === 'dim') kind = 'diminished';
-    else if (rest === 'aug') kind = 'augmented';
+    else if (rest === 'dim7') kind = 'diminished-seventh';
+    else if (rest === 'm7b5') kind = 'half-diminished';
+    else if (rest === 'aug' || rest === '+') kind = 'augmented';
+    else if (rest === 'm(maj7)' || rest === 'mmaj7') kind = 'major-minor';
     else if (rest === '5') kind = 'power';
     return { rootStep, rootAlter, kind, text, bassStep, bassAlter };
   }
@@ -248,38 +275,57 @@ function loadTrackMeasures(trackDir, track) {
   return { measures, warnings, files };
 }
 
-function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, octState, helpers, staffNum = null) {
-  const lines = [];
-  let currentBeat = 1;
+function pushHarmonyXml(lines, parsed, offsetTicks = 0) {
+  if (!parsed) return;
+  lines.push(`      <harmony>`);
+  lines.push(`        <root>`);
+  lines.push(`          <root-step>${parsed.rootStep}</root-step>`);
+  if (parsed.rootAlter !== 0) lines.push(`          <root-alter>${parsed.rootAlter}</root-alter>`);
+  lines.push(`        </root>`);
+  lines.push(`        <kind text="${escapeXml(parsed.text)}">${parsed.kind}</kind>`);
+  if (parsed.bassStep) {
+    lines.push(`        <bass><bass-step>${parsed.bassStep}</bass-step>${parsed.bassAlter ? `<bass-alter>${parsed.bassAlter}</bass-alter>` : ''}</bass>`);
+  }
+  if (offsetTicks > 0) {
+    lines.push(`        <offset>${offsetTicks}</offset>`);
+  }
+  lines.push(`      </harmony>`);
+}
+
+function buildChordMap(measureChords, enabled) {
   const chordMap = new Map();
-  if (isFirstVoice && measureChords && part.showChords) {
+  if (enabled && measureChords && measureChords.length) {
     for (const c of measureChords) {
       chordMap.set(Number(c.beat), c.symbol);
     }
   }
+  return chordMap;
+}
+
+function emitChordsForSpan(lines, chordMap, spanStartBeat, spanEndBeat, helpers) {
+  if (!chordMap || chordMap.size === 0) return;
+  const due = [...chordMap.entries()]
+    .filter(([cBeat]) => cBeat >= spanStartBeat - 0.06 && cBeat < spanEndBeat - 0.06)
+    .sort((a, b) => a[0] - b[0]);
+  for (const [cBeat, cSym] of due) {
+    const parsed = helpers.parseChordSymbol(cSym);
+    const offsetTicks = Math.max(0, Math.round((cBeat - spanStartBeat) * DIVISIONS));
+    pushHarmonyXml(lines, parsed, offsetTicks);
+    chordMap.delete(cBeat);
+  }
+}
+
+function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, octState, helpers, staffNum = null) {
+  const lines = [];
+  let currentBeat = 1;
+  const chordMap = buildChordMap(measureChords, isFirstVoice && Boolean(part.showChords));
 
   const stemDir = staffNum == null ? (voiceNum === 1 ? 'up' : voiceNum === 2 ? 'down' : null) : null;
   let lyricState = 'none';
 
   for (const ev of events) {
-    for (const [cBeat, cSym] of [...chordMap.entries()]) {
-      if (Math.abs(cBeat - currentBeat) < 0.06) {
-        const parsed = helpers.parseChordSymbol(cSym);
-        if (parsed) {
-          lines.push(`      <harmony>`);
-          lines.push(`        <root>`);
-          lines.push(`          <root-step>${parsed.rootStep}</root-step>`);
-          if (parsed.rootAlter !== 0) lines.push(`          <root-alter>${parsed.rootAlter}</root-alter>`);
-          lines.push(`        </root>`);
-          lines.push(`        <kind text="${escapeXml(parsed.text)}">${parsed.kind}</kind>`);
-          if (parsed.bassStep) {
-            lines.push(`        <bass><bass-step>${parsed.bassStep}</bass-step>${parsed.bassAlter ? `<bass-alter>${parsed.bassAlter}</bass-alter>` : ''}</bass>`);
-          }
-          lines.push(`      </harmony>`);
-        }
-        chordMap.delete(cBeat);
-      }
-    }
+    const evDur = Number(ev.d) || 0;
+    emitChordsForSpan(lines, chordMap, currentBeat, currentBeat + Math.max(evDur, 0.1), helpers);
 
     if (ev.dyn && (staffNum == null || staffNum === 1)) {
       lines.push(`      <direction placement="below"><direction-type><dynamics><${ev.dyn}/></dynamics></direction-type></direction>`);
@@ -545,6 +591,8 @@ function buildMusicXML(track, measures, helpers) {
 
       if (part.grandStaff) {
         if (!pdata || pdata === 'rest') {
+          const restChords = buildChordMap(m.chords, Boolean(part.showChords));
+          emitChordsForSpan(out, restChords, 1, 1 + measureBeats, helpers);
           out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice><staff>1</staff></note>`);
           out.push(`      <backup><duration>${measureTicks}</duration></backup>`);
           out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>2</voice><staff>2</staff></note>`);
@@ -556,6 +604,8 @@ function buildMusicXML(track, measures, helpers) {
           out.push(...renderVoiceEvents(bass, part, 2, null, false, octState, helpers, 2));
         }
       } else if (!pdata || pdata === 'rest') {
+        const restChords = buildChordMap(m.chords, Boolean(part.showChords));
+        emitChordsForSpan(out, restChords, 1, 1 + measureBeats, helpers);
         out.push(`      <note><rest measure="yes"/><duration>${measureTicks}</duration><voice>1</voice></note>`);
       } else if (Array.isArray(pdata)) {
         out.push(...renderVoiceEvents(pdata, part, 1, m.chords, true, octState, helpers));
@@ -1034,31 +1084,19 @@ function assignAllTabData(track, measures, helpers) {
   return tabByPart;
 }
 
+function shouldShowTabChords(part) {
+  return part.showChordsInTab !== undefined ? Boolean(part.showChordsInTab) : Boolean(part.showChords);
+}
+
 function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFirstVoice, helpers) {
   const lines = [];
   let currentBeat = 1;
-  const chordMap = new Map();
-  if (isFirstVoice && measureChords && part.showChords) {
-    for (const c of measureChords) chordMap.set(Number(c.beat), c.symbol);
-  }
+  const chordMap = buildChordMap(measureChords, isFirstVoice && shouldShowTabChords(part));
   let lyricState = 'none';
 
   for (const ev of mappedEvents) {
-    for (const [cBeat, cSym] of [...chordMap.entries()]) {
-      if (Math.abs(cBeat - currentBeat) < 0.06) {
-        const parsed = helpers.parseChordSymbol(cSym);
-        if (parsed) {
-          lines.push(`      <harmony>`);
-          lines.push(`        <root><root-step>${parsed.rootStep}</root-step>${parsed.rootAlter !== 0 ? `<root-alter>${parsed.rootAlter}</root-alter>` : ''}</root>`);
-          lines.push(`        <kind text="${escapeXml(parsed.text)}">${parsed.kind}</kind>`);
-          if (parsed.bassStep) {
-            lines.push(`        <bass><bass-step>${parsed.bassStep}</bass-step>${parsed.bassAlter ? `<bass-alter>${parsed.bassAlter}</bass-alter>` : ''}</bass>`);
-          }
-          lines.push(`      </harmony>`);
-        }
-        chordMap.delete(cBeat);
-      }
-    }
+    const evDur = Number(ev.d) || 0;
+    emitChordsForSpan(lines, chordMap, currentBeat, currentBeat + Math.max(evDur, 0.1), helpers);
 
     if (ev.dyn) {
       lines.push(`      <direction placement="below"><direction-type><dynamics><${ev.dyn}/></dynamics></direction-type></direction>`);
@@ -1264,6 +1302,8 @@ function buildGuitarTabMusicXML(track, measures, tabByPart, helpers) {
       } else {
         const mapped = tabByPart[part.key].get(m.number);
         if (!mapped || (!mapped.v1 && !mapped.v2)) {
+          const restChords = buildChordMap(m.chords, shouldShowTabChords(part));
+          emitChordsForSpan(out, restChords, 1, 1 + measureBeats, helpers);
           const { ticks: restTicks, type: restType, dots: restDots } = durationToTypeAndDots(measureBeats);
           if (pIdx === 0) {
             const topSt = tuning[0];

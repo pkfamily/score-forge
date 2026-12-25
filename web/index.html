@@ -66,6 +66,7 @@
         </div>
         <button id="btn-follow" class="btn btn-toggle active" title="Auto-scroll score to follow playback">Auto-Follow</button>
         <button id="btn-time-markers" class="btn btn-toggle active" title="Show or hide song timestamps on the score">Time Markers</button>
+        <button id="btn-chord-hud" class="btn btn-toggle active" title="Show or hide the Play-Along Chord HUD & piano keyboard">🎹 Chords</button>
         <button id="btn-theme" class="btn btn-toggle" title="Switch sheet music between Midnight Dark and Classic Paper">Theme: Midnight</button>
       </div>
     </div>
@@ -108,6 +109,30 @@
         <span id="filter-status" class="filter-status" aria-live="polite"></span>
         <span class="filter-hint">Click to toggle · Double-click to isolate</span>
       </div>
+      <section class="chord-hud" id="chord-hud" aria-label="Play-Along Chord Guide">
+        <div class="chord-hud-now">
+          <span class="chord-hud-kicker">Now Playing</span>
+          <div class="chord-hud-main">
+            <span class="chord-now-symbol" id="chord-now-symbol">—</span>
+            <span class="chord-now-notes" id="chord-now-notes">Press Play to track chords</span>
+          </div>
+        </div>
+        <div class="chord-hud-piano-wrap" aria-label="Piano chord voicing">
+          <div id="chord-piano-svg" class="chord-piano-svg"></div>
+          <div class="chord-piano-legend">
+            <span class="legend-dot legend-root"></span><span>Bass / Root</span>
+            <span class="legend-dot legend-tone"></span><span>Chord Tones</span>
+          </div>
+        </div>
+        <button class="chord-hud-next" id="chord-hud-next" type="button" title="Jump to next chord change">
+          <div class="chord-hud-next-head">
+            <span class="chord-hud-kicker">Next Chord</span>
+            <span class="chord-next-countdown" id="chord-next-countdown">—</span>
+          </div>
+          <div class="chord-next-symbol" id="chord-next-symbol">—</div>
+          <div class="chord-next-bar"><div class="chord-next-fill" id="chord-next-fill"></div></div>
+        </button>
+      </section>
       <section class="score-viewport" id="score-viewport">
         <div id="score-status" class="score-status">Loading MusicXML score...</div>
         <div id="score-stage" class="score-stage theme-dark">

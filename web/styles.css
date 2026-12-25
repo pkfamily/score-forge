@@ -560,6 +560,224 @@ body.theme-light-mode .score-pane::before {
   opacity: 0.8;
 }
 
+/* Live Play-Along Chord HUD & Mini Piano Keyboard */
+.chord-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 9px 20px;
+  background: linear-gradient(90deg, rgba(22, 26, 40, 0.96), rgba(18, 22, 35, 0.96));
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.chord-hud.hidden {
+  display: none;
+}
+
+.chord-hud-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.chord-hud-now {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 175px;
+}
+
+.chord-hud-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chord-now-symbol {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent-2);
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(94, 234, 212, 0.25);
+}
+
+.chord-now-notes {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chord-hud-piano-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.chord-piano-svg svg {
+  display: block;
+  width: 266px;
+  height: 56px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.chord-piano-svg .pk-white {
+  fill: #eef2fa;
+  stroke: #1b2235;
+  stroke-width: 1;
+  transition: fill 0.1s ease;
+}
+
+.chord-piano-svg .pk-black {
+  fill: #171c2b;
+  stroke: #0b0e17;
+  stroke-width: 1;
+  transition: fill 0.1s ease;
+}
+
+.chord-piano-svg .pk-white.key-root {
+  fill: #ff4d8d;
+}
+
+.chord-piano-svg .pk-black.key-root {
+  fill: #ff2f7a;
+}
+
+.chord-piano-svg .pk-white.key-tone {
+  fill: #5eead4;
+}
+
+.chord-piano-svg .pk-black.key-tone {
+  fill: #14b8a6;
+}
+
+.chord-piano-svg .pk-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  fill: rgba(23, 28, 43, 0.52);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chord-piano-svg .pk-label.active-key {
+  fill: #0b0f19;
+}
+
+.chord-piano-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.legend-dot.legend-root {
+  background: #ff4d8d;
+}
+
+.legend-dot.legend-tone {
+  background: #5eead4;
+  margin-left: 6px;
+}
+
+.chord-hud-next {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 155px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 18, 28, 0.72);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.chord-hud-next:hover:not(:disabled) {
+  border-color: rgba(255, 77, 141, 0.55);
+  background: rgba(255, 77, 141, 0.08);
+}
+
+.chord-hud-next:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.chord-hud-next-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chord-next-countdown {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.chord-next-symbol {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.chord-next-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.chord-next-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+body.theme-light-mode .chord-hud {
+  background: linear-gradient(90deg, #f3f5fa, #eef2f9);
+}
+
+body.theme-light-mode .chord-now-symbol {
+  color: #0d9488;
+  text-shadow: none;
+}
+
+body.theme-light-mode .chord-hud-next {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+body.theme-light-mode .chord-next-bar {
+  background: rgba(15, 23, 42, 0.1);
+}
+
 .filter-status {
   font-size: 0.75rem;
   font-weight: 600;

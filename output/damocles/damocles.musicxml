@@ -6333,6 +6333,13 @@
       <note><rest measure="yes"/><duration>96</duration><voice>2</voice><staff>2</staff></note>
     </measure>
     <measure number="2">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -6451,6 +6458,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -6754,6 +6767,13 @@
       </note>
     </measure>
     <measure number="6">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -6872,6 +6892,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -7175,6 +7201,13 @@
       </note>
     </measure>
     <measure number="10">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -7293,6 +7326,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -7596,6 +7635,13 @@
       </note>
     </measure>
     <measure number="14">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -7714,6 +7760,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -7985,6 +8037,13 @@
       </note>
     </measure>
     <measure number="18">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -8106,6 +8165,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -8487,6 +8552,13 @@
       </note>
     </measure>
     <measure number="22">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -8579,6 +8651,12 @@
         <type>half</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -8966,6 +9044,13 @@
       </note>
     </measure>
     <measure number="26">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m9">minor-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -9077,6 +9162,13 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m7">minor-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -9484,6 +9576,13 @@
       </note>
     </measure>
     <measure number="30">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="6">major-sixth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -9595,6 +9694,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -9894,6 +9999,12 @@
       </note>
     </measure>
     <measure number="34">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="add9">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -10804,6 +10915,14 @@
       </note>
     </measure>
     <measure number="36">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <bass><bass-step>G</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -11704,6 +11823,14 @@
       </note>
     </measure>
     <measure number="38">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m7">minor-seventh</kind>
+        <bass><bass-step>A</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -13556,6 +13683,12 @@
       </note>
     </measure>
     <measure number="42">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="add9">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -14466,6 +14599,14 @@
       </note>
     </measure>
     <measure number="44">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+        <bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -15382,6 +15523,14 @@
       </note>
     </measure>
     <measure number="46">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <bass><bass-step>G</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -17210,6 +17359,13 @@
       </note>
     </measure>
     <measure number="50">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -17239,6 +17395,12 @@
       </note>
     </measure>
     <measure number="51">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="sus2">suspended-second</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -17332,6 +17494,13 @@
       </note>
     </measure>
     <measure number="54">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -17363,6 +17532,12 @@
       </note>
     </measure>
     <measure number="55">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="sus2">suspended-second</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -17454,6 +17629,13 @@
       </note>
     </measure>
     <measure number="58">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -17572,6 +17754,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -17875,6 +18063,13 @@
       </note>
     </measure>
     <measure number="62">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -17993,6 +18188,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -18296,6 +18497,13 @@
       </note>
     </measure>
     <measure number="66">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -18414,6 +18622,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -18717,6 +18931,13 @@
       </note>
     </measure>
     <measure number="70">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>48</duration>
@@ -18835,6 +19056,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -19106,6 +19333,13 @@
       </note>
     </measure>
     <measure number="74">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -19227,6 +19461,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -19608,6 +19848,13 @@
       </note>
     </measure>
     <measure number="78">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -19700,6 +19947,12 @@
         <type>half</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -20087,6 +20340,13 @@
       </note>
     </measure>
     <measure number="82">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m9">minor-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -20198,6 +20458,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -20635,6 +20901,14 @@
       </note>
     </measure>
     <measure number="86">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <bass><bass-step>D</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -20723,6 +20997,12 @@
         <type>half</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -20944,6 +21224,12 @@
       </note>
     </measure>
     <measure number="90">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -21854,6 +22140,13 @@
       </note>
     </measure>
     <measure number="92">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -22754,6 +23047,13 @@
       </note>
     </measure>
     <measure number="94">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -24606,6 +24906,12 @@
       </note>
     </measure>
     <measure number="98">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -25516,6 +25822,13 @@
       </note>
     </measure>
     <measure number="100">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -26432,6 +26745,13 @@
       </note>
     </measure>
     <measure number="102">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -28260,6 +28580,12 @@
       </note>
     </measure>
     <measure number="106">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -28361,6 +28687,13 @@
       </note>
     </measure>
     <measure number="107">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="6">major-sixth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -28456,6 +28789,13 @@
       </note>
     </measure>
     <measure number="108">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="add9">major</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>12</duration>
@@ -28607,6 +28947,13 @@
       </note>
     </measure>
     <measure number="109">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -28715,6 +29062,12 @@
       </note>
     </measure>
     <measure number="110">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -28821,6 +29174,13 @@
       </note>
     </measure>
     <measure number="111">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="6">major-sixth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -28946,6 +29306,13 @@
       </note>
     </measure>
     <measure number="112">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="sus2">suspended-second</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -29017,6 +29384,13 @@
       </note>
     </measure>
     <measure number="113">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+        <bass><bass-step>D</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <rest/>
         <duration>24</duration>
@@ -29035,6 +29409,14 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+        <bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -29096,6 +29478,13 @@
       </note>
     </measure>
     <measure number="114">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -29116,6 +29505,13 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -29293,6 +29689,13 @@
       </note>
     </measure>
     <measure number="116">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <rest/>
         <duration>12</duration>
@@ -29333,6 +29736,13 @@
         <type>eighth</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -29552,6 +29962,12 @@
       </note>
     </measure>
     <measure number="118">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -29585,6 +30001,13 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -29791,6 +30214,13 @@
       </note>
     </measure>
     <measure number="120">
+      <harmony>
+        <root>
+          <root-step>G</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -29877,6 +30307,12 @@
       </note>
     </measure>
     <measure number="122">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -30309,6 +30745,13 @@
       </note>
     </measure>
     <measure number="124">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -30757,6 +31200,13 @@
       </note>
     </measure>
     <measure number="126">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m7">minor-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -31576,6 +32026,12 @@
       </note>
     </measure>
     <measure number="130">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -32486,6 +32942,13 @@
       </note>
     </measure>
     <measure number="132">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -33402,6 +33865,13 @@
       </note>
     </measure>
     <measure number="134">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -35230,6 +35700,13 @@
       </note>
     </measure>
     <measure number="138">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -35398,6 +35875,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -35647,6 +36130,13 @@
       </note>
     </measure>
     <measure number="142">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -35815,6 +36305,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36043,6 +36539,13 @@
       </note>
     </measure>
     <measure number="146">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m9">minor-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36187,6 +36690,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj9">major-ninth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36415,6 +36924,13 @@
       </note>
     </measure>
     <measure number="150">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="sus4">suspended-fourth</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36563,6 +37079,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="sus2">suspended-second</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36777,6 +37299,13 @@
       </note>
     </measure>
     <measure number="154">
+      <harmony>
+        <root>
+          <root-step>F</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -36925,6 +37454,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -37220,6 +37755,14 @@
       </note>
     </measure>
     <measure number="158">
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+        <bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -37407,6 +37950,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -37686,6 +38235,14 @@
       </note>
     </measure>
     <measure number="162">
+      <harmony>
+        <root>
+          <root-step>A</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+        <bass><bass-step>C</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -37815,6 +38372,12 @@
         <type>half</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="maj7">major-seventh</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -38085,6 +38648,14 @@
       </note>
     </measure>
     <measure number="166">
+      <harmony>
+        <root>
+          <root-step>C</root-step>
+          <root-alter>1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <bass><bass-step>G</bass-step><bass-alter>1</bass-alter></bass>
+      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -38229,6 +38800,12 @@
         <type>quarter</type>
         <staff>1</staff>
       </note>
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>

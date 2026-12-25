@@ -7520,27 +7520,87 @@
       </barline>
     </measure>
     <measure number="25">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="26">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="27">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="28">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="29">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="30">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="31">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="32">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <offset>48</offset>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="33">
@@ -9098,27 +9158,87 @@
       </note>
     </measure>
     <measure number="49">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="50">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="51">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="52">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="53">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="54">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="55">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="56">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <offset>48</offset>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="57">
@@ -10647,6 +10767,14 @@
         <voice>1</voice>
         <type>eighth</type>
       </note>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <offset>12</offset>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -15412,24 +15540,70 @@
       </note>
     </measure>
     <measure number="134">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="135">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="136">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="137">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="138">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="139">
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="140">
+      <harmony>
+        <root>
+          <root-step>E</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -19052,6 +19226,20 @@
       </note>
     </measure>
     <measure number="40">
+      <harmony>
+        <root>
+          <root-step>B</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <harmony>
+        <root>
+          <root-step>D</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+        <offset>48</offset>
+      </harmony>
       <note><rest measure="yes"/><duration>96</duration><voice>1</voice></note>
     </measure>
     <measure number="41">

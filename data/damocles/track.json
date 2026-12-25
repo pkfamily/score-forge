@@ -63,7 +63,9 @@
       "midiProgram": 1,
       "synth": "piano",
       "defaultVol": 0.95,
-      "homeFret": 7
+      "homeFret": 7,
+      "showChords": true,
+      "showChordsInTab": false
     },
     {
       "id": "P3",
@@ -97,7 +99,8 @@
       "midiProgram": 31,
       "synth": "guitar-dist",
       "defaultVol": 0.88,
-      "homeFret": 5
+      "homeFret": 5,
+      "showChordsInTab": true
     },
     {
       "id": "P5",

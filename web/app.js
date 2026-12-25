@@ -40,8 +40,12 @@ const state = {
   filterRenderTimer: null,
   followScore: true,
   showTimeMarkers: true,
+  showChordHud: true,
   measureBoxes: new Map(),
   timeMarkerEntries: [],
+  chordEvents: [],
+  pianoKeyEls: new Map(),
+  nextChordBeat: null,
   lastHighlightedMeasure: null,
   lastScrolledSystemY: null,
   sectionPillEntries: [],
@@ -55,6 +59,9 @@ const state = {
     playheadHeight: -1,
     activeMarkerStep: -1,
     activeSectionIdx: -1,
+    activeChordIdx: -2,
+    nextCountdown: '',
+    nextProgressPct: -1,
   },
 };
 
@@ -86,7 +93,16 @@ const els = {
   btnModeTab: document.getElementById('btn-mode-tab'),
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
+  btnChordHud: document.getElementById('btn-chord-hud'),
   btnTheme: document.getElementById('btn-theme'),
+  chordHud: document.getElementById('chord-hud'),
+  chordNowSymbol: document.getElementById('chord-now-symbol'),
+  chordNowNotes: document.getElementById('chord-now-notes'),
+  chordPianoSvg: document.getElementById('chord-piano-svg'),
+  chordHudNext: document.getElementById('chord-hud-next'),
+  chordNextCountdown: document.getElementById('chord-next-countdown'),
+  chordNextSymbol: document.getElementById('chord-next-symbol'),
+  chordNextFill: document.getElementById('chord-next-fill'),
   timeCurrent: document.getElementById('time-current'),
   timeTotal: document.getElementById('time-total'),
   measureBadge: document.getElementById('measure-badge'),
@@ -292,7 +308,7 @@ function hideTabAnchorNotes() {
   }
 }
 
-const CHORD_TEXT_RE = /^(Ebm|Eb|Db|B|Cb|Gb|Abm|Ab|Bbm|Bb|Dm|C|F|Gm|Am|A7|G|Em|E♭m|E♭|D♭|C♭|G♭|A♭m|A♭|B♭m|B♭)(\/.*)?$/;
+const CHORD_TEXT_RE = /^[A-G][#♯b♭]?(?:maj9|maj7|M9|M7|m\(maj7\)|m\(add9\)|madd9|m9|m7b5|m7|m6|min7|min|m|dim7|dim|aug|7sus4|sus2|sus4|sus|add9|add2|9|7|6|5|2)?(?:\/[A-G][#♯b♭]?)?$/;
 
 function annotateRenderedSvg() {
   hideTabAnchorNotes();
@@ -638,6 +654,293 @@ function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentT
   }
 }
 
+const NOTE_PC_MAP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const PC_SHARP_LABELS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const PC_FLAT_LABELS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+
+const CHORD_INTERVALS = {
+  '': [0, 4, 7],
+  m: [0, 3, 7],
+  min: [0, 3, 7],
+  '5': [0, 7],
+  '7': [0, 4, 7, 10],
+  maj7: [0, 4, 7, 11],
+  M7: [0, 4, 7, 11],
+  m7: [0, 3, 7, 10],
+  min7: [0, 3, 7, 10],
+  maj9: [0, 4, 7, 11, 14],
+  M9: [0, 4, 7, 11, 14],
+  m9: [0, 3, 7, 10, 14],
+  min9: [0, 3, 7, 10, 14],
+  '9': [0, 4, 7, 10, 14],
+  add9: [0, 4, 7, 14],
+  add2: [0, 2, 4, 7],
+  '2': [0, 2, 4, 7],
+  'm(add9)': [0, 3, 7, 14],
+  madd9: [0, 3, 7, 14],
+  '6': [0, 4, 7, 9],
+  m6: [0, 3, 7, 9],
+  sus2: [0, 2, 7],
+  sus4: [0, 5, 7],
+  sus: [0, 5, 7],
+  '7sus4': [0, 5, 7, 10],
+  dim: [0, 3, 6],
+  dim7: [0, 3, 6, 9],
+  m7b5: [0, 3, 6, 10],
+  aug: [0, 4, 8],
+  'm(maj7)': [0, 3, 7, 11],
+  mmaj7: [0, 3, 7, 11],
+};
+
+function formatPrettyChordSymbol(sym) {
+  return String(sym || '')
+    .replace(/#/g, '♯')
+    .replace(/(?<=^[A-G]|\/[A-G])b/g, '♭');
+}
+
+function parseChordForPiano(sym, useSharps = false) {
+  const raw = String(sym || '').trim();
+  const m = raw.match(/^([A-G])([#♯b♭]?)(.*)$/);
+  if (!m) return null;
+  const rootAlter = m[2] === '#' || m[2] === '♯' ? 1 : m[2] === 'b' || m[2] === '♭' ? -1 : 0;
+  const rootPc = (((NOTE_PC_MAP[m[1]] + rootAlter) % 12) + 12) % 12;
+
+  let rest = m[3] || '';
+  let bassPc = rootPc;
+  const slashIdx = rest.indexOf('/');
+  if (slashIdx >= 0) {
+    const bassStr = rest.slice(slashIdx + 1);
+    rest = rest.slice(0, slashIdx);
+    const bm = bassStr.match(/^([A-G])([#♯b♭]?)$/);
+    if (bm) {
+      const bAlt = bm[2] === '#' || bm[2] === '♯' ? 1 : bm[2] === 'b' || bm[2] === '♭' ? -1 : 0;
+      bassPc = (((NOTE_PC_MAP[bm[1]] + bAlt) % 12) + 12) % 12;
+    }
+  }
+
+  const intervals = CHORD_INTERVALS[rest] || CHORD_INTERVALS[''];
+  const labels = useSharps ? PC_SHARP_LABELS : PC_FLAT_LABELS;
+
+  // Build ergonomic 2-octave keyboard voicing within MIDI 48 (C3) .. 71 (B4)
+  const bassMidi = 48 + bassPc;
+  const toneMidis = new Set();
+  const rootStart = 48 + rootPc;
+  for (const iv of intervals) {
+    let midi = rootStart + iv;
+    while (midi > 71) midi -= 12;
+    while (midi < 48) midi += 12;
+    // Keep upper chord tones above the bass when inverted so it reads cleanly left-to-right
+    if (bassPc !== rootPc && midi <= bassMidi && midi + 12 <= 71) {
+      midi += 12;
+    }
+    toneMidis.add(midi);
+  }
+
+  const uniquePcs = [];
+  if (bassPc !== rootPc) uniquePcs.push(bassPc);
+  for (const iv of intervals) {
+    const pc = (rootPc + iv) % 12;
+    if (!uniquePcs.includes(pc)) uniquePcs.push(pc);
+  }
+
+  return {
+    raw,
+    display: formatPrettyChordSymbol(raw),
+    rootPc,
+    bassPc,
+    bassMidi,
+    toneMidis: [...toneMidis],
+    noteNames: uniquePcs.map((pc) => labels[pc]).join(' · '),
+  };
+}
+
+function initMiniPianoSvg() {
+  if (!els.chordPianoSvg) return;
+  const whitePcs = new Set([0, 2, 4, 5, 7, 9, 11]);
+  const whiteNames = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  const whiteW = 19;
+  const whiteH = 56;
+  const blackW = 12;
+  const blackH = 34;
+  const totalW = whiteW * 14;
+
+  const whiteNodes = [];
+  const blackNodes = [];
+  let whiteIdx = 0;
+
+  for (let midi = 48; midi <= 71; midi++) {
+    const pc = midi % 12;
+    if (whitePcs.has(pc)) {
+      const x = whiteIdx * whiteW;
+      const lbl = whiteNames[whiteIdx % 7];
+      whiteNodes.push(
+        `<rect class="pk-white" data-midi="${midi}" x="${x}" y="0" width="${whiteW}" height="${whiteH}" rx="1.5" />` +
+          `<text class="pk-label" data-midi-lbl="${midi}" x="${x + whiteW / 2}" y="${whiteH - 5}" text-anchor="middle">${lbl}</text>`
+      );
+      whiteIdx++;
+    } else {
+      const x = whiteIdx * whiteW - blackW / 2;
+      blackNodes.push(
+        `<rect class="pk-black" data-midi="${midi}" x="${x}" y="0" width="${blackW}" height="${blackH}" rx="1.5" />`
+      );
+    }
+  }
+
+  els.chordPianoSvg.innerHTML = `<svg viewBox="0 0 ${totalW} ${whiteH}" width="${totalW}" height="${whiteH}" role="img" aria-label="2-octave piano chord diagram">${whiteNodes.join('')}${blackNodes.join('')}</svg>`;
+
+  state.pianoKeyEls.clear();
+  for (const rect of els.chordPianoSvg.querySelectorAll('rect[data-midi]')) {
+    const midi = Number(rect.dataset.midi);
+    const lbl = els.chordPianoSvg.querySelector(`text[data-midi-lbl="${midi}"]`);
+    state.pianoKeyEls.set(midi, { rect, lbl });
+  }
+}
+
+function renderPianoVoicing(parsed) {
+  for (const { rect, lbl } of state.pianoKeyEls.values()) {
+    rect.classList.remove('key-root', 'key-tone');
+    if (lbl) lbl.classList.remove('active-key');
+  }
+  if (!parsed) return;
+  for (const midi of parsed.toneMidis) {
+    const entry = state.pianoKeyEls.get(midi);
+    if (!entry) continue;
+    entry.rect.classList.add('key-tone');
+    if (entry.lbl) entry.lbl.classList.add('active-key');
+  }
+  const bassEntry = state.pianoKeyEls.get(parsed.bassMidi);
+  if (bassEntry) {
+    bassEntry.rect.classList.remove('key-tone');
+    bassEntry.rect.classList.add('key-root');
+    if (bassEntry.lbl) bassEntry.lbl.classList.add('active-key');
+  }
+}
+
+function buildChordTimeline() {
+  state.chordEvents = [];
+  state.nextChordBeat = null;
+  state.uiCache.activeChordIdx = -2;
+  state.uiCache.nextCountdown = '';
+  state.uiCache.nextProgressPct = -1;
+
+  if (!state.timeline || !state.timeline.measureTimeline) return;
+  const useSharps = CURRENT_TRACK?.spellingMode === 'sharps';
+  const rawEvents = [];
+
+  for (const mt of state.timeline.measureTimeline) {
+    if (!mt.chords || !mt.chords.length) continue;
+    for (const c of mt.chords) {
+      const beatOffset = Math.max(0, (Number(c.beat) || 1) - 1);
+      const startBeat = mt.startBeat + beatOffset;
+      const parsed = parseChordForPiano(c.symbol, useSharps);
+      if (!parsed) continue;
+      rawEvents.push({
+        startBeat,
+        measureNumber: mt.measureNumber,
+        beat: Number(c.beat) || 1,
+        symbol: c.symbol,
+        parsed,
+      });
+    }
+  }
+
+  rawEvents.sort((a, b) => a.startBeat - b.startBeat);
+  // Deduplicate consecutive identical chords so Next Chord always previews the next harmonic change
+  for (const ev of rawEvents) {
+    const prev = state.chordEvents[state.chordEvents.length - 1];
+    if (prev && prev.parsed.display === ev.parsed.display) continue;
+    state.chordEvents.push(ev);
+  }
+
+  const hasChords = state.chordEvents.length > 0;
+  if (els.chordHud) {
+    els.chordHud.classList.toggle('hidden', !hasChords || !state.showChordHud);
+  }
+  if (els.btnChordHud) {
+    els.btnChordHud.disabled = !hasChords;
+    els.btnChordHud.classList.toggle('active', hasChords && state.showChordHud);
+  }
+}
+
+function findChordIndexAtBeat(events, beat) {
+  if (!events.length || beat + 0.02 < events[0].startBeat) return -1;
+  let lo = 0;
+  let hi = events.length - 1;
+  let ans = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (events[mid].startBeat <= beat + 0.02) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return ans;
+}
+
+function updateChordHud(currentBeat) {
+  if (!els.chordHud || !state.chordEvents.length || !state.showChordHud) return;
+  const idx = findChordIndexAtBeat(state.chordEvents, currentBeat);
+  const cur = idx >= 0 ? state.chordEvents[idx] : null;
+  const next = idx + 1 < state.chordEvents.length ? state.chordEvents[idx + 1] : null;
+
+  if (state.uiCache.activeChordIdx !== idx) {
+    state.uiCache.activeChordIdx = idx;
+    if (cur) {
+      els.chordNowSymbol.textContent = cur.parsed.display;
+      els.chordNowNotes.textContent = cur.parsed.noteNames;
+      renderPianoVoicing(cur.parsed);
+    } else {
+      els.chordNowSymbol.textContent = 'Intro';
+      els.chordNowNotes.textContent = next ? `First chord: ${next.parsed.display}` : '—';
+      renderPianoVoicing(null);
+    }
+
+    if (next) {
+      els.chordNextSymbol.textContent = next.parsed.display;
+      state.nextChordBeat = next.startBeat;
+      els.chordHudNext.disabled = false;
+    } else {
+      els.chordNextSymbol.textContent = 'End';
+      state.nextChordBeat = null;
+      els.chordHudNext.disabled = true;
+    }
+  }
+
+  if (next) {
+    const beatsLeft = Math.max(0, next.startBeat - currentBeat);
+    const spanStart = cur ? cur.startBeat : 0;
+    const spanBeats = Math.max(0.25, next.startBeat - spanStart);
+    const pct = Math.max(0, Math.min(100, Math.round(((currentBeat - spanStart) / spanBeats) * 100)));
+    const roundedBeats = Math.ceil(beatsLeft);
+    const countdownText =
+      beatsLeft <= 0.6
+        ? 'NOW →'
+        : roundedBeats === 1
+          ? 'in 1 beat'
+          : `in ${roundedBeats} beats`;
+
+    if (state.uiCache.nextCountdown !== countdownText) {
+      state.uiCache.nextCountdown = countdownText;
+      els.chordNextCountdown.textContent = countdownText;
+    }
+    if (state.uiCache.nextProgressPct !== pct) {
+      state.uiCache.nextProgressPct = pct;
+      els.chordNextFill.style.width = `${pct}%`;
+    }
+  } else {
+    if (state.uiCache.nextCountdown !== '—') {
+      state.uiCache.nextCountdown = '—';
+      els.chordNextCountdown.textContent = '—';
+    }
+    if (state.uiCache.nextProgressPct !== 100) {
+      state.uiCache.nextProgressPct = 100;
+      els.chordNextFill.style.width = '100%';
+    }
+  }
+}
+
 function updateActiveSectionPill(currentBeat) {
   if (!state.sectionPillEntries.length) return;
   let activeIdx = 0;
@@ -693,6 +996,7 @@ function updateUI(options = {}) {
     updatePlayhead(currentM, beatInMeasure, { ...options, currentTimeText });
   }
   updateActiveSectionPill(currentBeat);
+  updateChordHud(currentBeat);
 }
 
 let lastDriftCheckMs = 0;
@@ -1415,6 +1719,29 @@ async function init() {
     });
   }
 
+  if (els.btnChordHud) {
+    els.btnChordHud.addEventListener('click', () => {
+      state.showChordHud = !state.showChordHud;
+      els.btnChordHud.classList.toggle('active', state.showChordHud);
+      if (els.chordHud) {
+        els.chordHud.classList.toggle('hidden', !state.showChordHud || !state.chordEvents.length);
+      }
+      if (state.showChordHud) {
+        state.uiCache.activeChordIdx = -2;
+        updateUI();
+      }
+    });
+  }
+
+  if (els.chordHudNext) {
+    els.chordHudNext.addEventListener('click', () => {
+      if (state.nextChordBeat == null) return;
+      seekToSeconds(state.nextChordBeat * (60 / BASE_BPM), true);
+    });
+  }
+
+  initMiniPianoSvg();
+
   if (els.btnTheme) {
     els.btnTheme.addEventListener('click', () => {
       setTheme(state.theme === 'dark' ? 'light' : 'dark');
@@ -1497,6 +1824,7 @@ async function init() {
         : '';
     els.infoMeasures.textContent = `${state.timeline.totalMeasures}${repeatSuffix}`;
     buildSectionPills();
+    buildChordTimeline();
     updateUI();
 
     const xmlText = await xmlRes.text();
