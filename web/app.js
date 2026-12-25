@@ -6,27 +6,18 @@ let SCORE_URLS = {
   tab: '/output/river-of-darkness/river-of-darkness-tab.musicxml',
 };
 let STEMS_DIR = '/output/river-of-darkness/stems';
+let AUDIO_EXT = 'm4a';
 let CURRENT_TRACK = null;
 
-const THEME_OSMD_COLORS = {
-  dark: {
-    defaultColorMusic: '#e6e9f4',
-    defaultColorTitle: '#ffffff',
-    defaultColorLabel: '#98a1be',
-    defaultColorRest: '#b4bedb',
-    defaultColorStem: '#cfd7f2',
-    defaultColorNotehead: '#edf0fa',
-    pageBackgroundColor: 'transparent',
-  },
-  light: {
-    defaultColorMusic: '#000000',
-    defaultColorTitle: '#000000',
-    defaultColorLabel: '#000000',
-    defaultColorRest: '#000000',
-    defaultColorStem: '#000000',
-    defaultColorNotehead: '#000000',
-    pageBackgroundColor: '#ffffff',
-  },
+// Render OSMD once with neutral black-on-transparent colors; Midnight Dark theme is applied via pure CSS
+const OSMD_BASE_COLORS = {
+  defaultColorMusic: '#000000',
+  defaultColorTitle: '#000000',
+  defaultColorLabel: '#000000',
+  defaultColorRest: '#000000',
+  defaultColorStem: '#000000',
+  defaultColorNotehead: '#000000',
+  pageBackgroundColor: 'transparent',
 };
 
 const state = {
@@ -54,6 +45,17 @@ const state = {
   lastHighlightedMeasure: null,
   lastScrolledSystemY: null,
   sectionPillEntries: [],
+  stemsWarmed: false,
+  uiCache: {
+    timeCurrent: '',
+    timeTotal: '',
+    progressVal: -1,
+    measureBadge: '',
+    playheadTag: '',
+    playheadHeight: -1,
+    activeMarkerStep: -1,
+    activeSectionIdx: -1,
+  },
 };
 
 const els = {
@@ -119,21 +121,80 @@ function formatTime(sec) {
 }
 
 function getMasterStem() {
-  return INSTRUMENTS.length ? state.stems[INSTRUMENTS[0].key] : null;
+  if (!INSTRUMENTS.length) return null;
+  const anySolo = Object.values(state.soloed).some(Boolean);
+  for (const inst of INSTRUMENTS) {
+    const active = anySolo ? Boolean(state.soloed[inst.key]) : !state.muted[inst.key];
+    if (active && state.stems[inst.key]) return state.stems[inst.key];
+  }
+  return state.stems[INSTRUMENTS[0].key] || null;
 }
 
 function initStems() {
+  state.stemsWarmed = false;
   for (const inst of INSTRUMENTS) {
-    const audio = new Audio(`${STEMS_DIR}/${inst.key}.wav`);
-    audio.preload = 'auto';
+    const audio = new Audio(`${STEMS_DIR}/${inst.key}.${AUDIO_EXT}`);
+    audio.preload = 'metadata';
     audio.volume = state.volumes[inst.key];
     audio.playbackRate = state.bpm / BASE_BPM;
     if ('preservesPitch' in audio) audio.preservesPitch = true;
     state.stems[inst.key] = audio;
   }
-  const master = getMasterStem();
-  if (master) master.addEventListener('ended', stopPlayback);
+  const first = INSTRUMENTS.length ? state.stems[INSTRUMENTS[0].key] : null;
+  if (first) first.addEventListener('ended', stopPlayback);
   updateAudioBadge('HTML5 Audio ready');
+}
+
+function waitForStemReady(audio, timeoutMs = 1500) {
+  if (!audio) return Promise.resolve();
+  if (!audio.seeking && audio.readyState >= 3) return Promise.resolve();
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      audio.removeEventListener('seeked', onEvent);
+      audio.removeEventListener('canplay', onEvent);
+      audio.removeEventListener('error', done);
+      resolve();
+    };
+    const onEvent = () => {
+      if (!audio.seeking && audio.readyState >= 3) done();
+    };
+    const timer = setTimeout(done, timeoutMs);
+    audio.addEventListener('seeked', onEvent);
+    audio.addEventListener('canplay', onEvent);
+    audio.addEventListener('error', done);
+  });
+}
+
+async function syncAllStemsTo(targetTime) {
+  const clamped = Math.max(0, targetTime);
+  const waits = [];
+  for (const inst of INSTRUMENTS) {
+    const a = state.stems[inst.key];
+    if (!a) continue;
+    if (a.preload !== 'auto') a.preload = 'auto';
+    if (Math.abs(a.currentTime - clamped) > 0.02 || a.readyState < 3) {
+      a.currentTime = clamped;
+    }
+    waits.push(waitForStemReady(a));
+  }
+  await Promise.all(waits);
+}
+
+let seekSeq = 0;
+
+function warmStems() {
+  if (state.stemsWarmed) return;
+  state.stemsWarmed = true;
+  for (const inst of INSTRUMENTS) {
+    const audio = state.stems[inst.key];
+    if (audio && audio.preload !== 'auto') {
+      audio.preload = 'auto';
+    }
+  }
 }
 
 function updateAudioBadge(text) {
@@ -159,8 +220,17 @@ function applyTempo() {
   }
 }
 
-function seekToSeconds(sec, forceScroll = true) {
+async function seekToSeconds(sec, forceScroll = true) {
   const clamped = Math.max(0, sec);
+  const seq = ++seekSeq;
+  const wasPlaying = state.isPlaying;
+
+  if (wasPlaying) {
+    for (const inst of INSTRUMENTS) {
+      if (state.stems[inst.key]) state.stems[inst.key].pause();
+    }
+  }
+
   for (const inst of INSTRUMENTS) {
     const audio = state.stems[inst.key];
     if (audio) audio.currentTime = clamped;
@@ -169,6 +239,16 @@ function seekToSeconds(sec, forceScroll = true) {
     state.lastScrolledSystemY = null;
   }
   updateUI({ forceScroll });
+
+  if (wasPlaying) {
+    await syncAllStemsTo(clamped);
+    if (seq !== seekSeq || !state.isPlaying) return;
+    try {
+      await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
+    } catch (err) {
+      console.error('Resume after seek failed:', err);
+    }
+  }
 }
 
 function getCurrentSeconds() {
@@ -176,18 +256,17 @@ function getCurrentSeconds() {
   return master ? master.currentTime : 0;
 }
 
-function applyThemeToOSMD() {
+function applyBaseRulesToOSMD() {
   if (!state.osmd) return;
-  const palette = THEME_OSMD_COLORS[state.theme];
-  state.osmd.setOptions(palette);
+  state.osmd.setOptions(OSMD_BASE_COLORS);
   if (state.osmd.EngravingRules) {
-    state.osmd.EngravingRules.DefaultColorMusic = palette.defaultColorMusic;
-    state.osmd.EngravingRules.DefaultColorTitle = palette.defaultColorTitle;
-    state.osmd.EngravingRules.DefaultColorLabel = palette.defaultColorLabel;
-    state.osmd.EngravingRules.DefaultColorRest = palette.defaultColorRest;
-    state.osmd.EngravingRules.DefaultColorStem = palette.defaultColorStem;
-    state.osmd.EngravingRules.DefaultColorNotehead = palette.defaultColorNotehead;
-    state.osmd.EngravingRules.PageBackgroundColor = palette.pageBackgroundColor;
+    state.osmd.EngravingRules.DefaultColorMusic = OSMD_BASE_COLORS.defaultColorMusic;
+    state.osmd.EngravingRules.DefaultColorTitle = OSMD_BASE_COLORS.defaultColorTitle;
+    state.osmd.EngravingRules.DefaultColorLabel = OSMD_BASE_COLORS.defaultColorLabel;
+    state.osmd.EngravingRules.DefaultColorRest = OSMD_BASE_COLORS.defaultColorRest;
+    state.osmd.EngravingRules.DefaultColorStem = OSMD_BASE_COLORS.defaultColorStem;
+    state.osmd.EngravingRules.DefaultColorNotehead = OSMD_BASE_COLORS.defaultColorNotehead;
+    state.osmd.EngravingRules.PageBackgroundColor = OSMD_BASE_COLORS.pageBackgroundColor;
     state.osmd.EngravingRules.RenderMultipleRestMeasures = false;
   }
 }
@@ -213,42 +292,36 @@ function hideTabAnchorNotes() {
   }
 }
 
-function styleRenderedSvgForTheme() {
+const CHORD_TEXT_RE = /^(Ebm|Eb|Db|B|Cb|Gb|Abm|Ab|Bbm|Bb|Dm|C|F|Gm|Am|A7|G|Em|E♭m|E♭|D♭|C♭|G♭|A♭m|A♭|B♭m|B♭)(\/.*)?$/;
+
+function annotateRenderedSvg() {
   hideTabAnchorNotes();
-  if (state.theme !== 'dark') return;
   const svgs = els.osmdContainer.querySelectorAll('svg');
   for (const svg of svgs) {
-    // Style title & subtitle with crisp bright accents
     const texts = svg.querySelectorAll('text');
     for (const t of texts) {
-      const textContent = (t.textContent || '').trim();
       const fontSize = parseFloat(t.getAttribute('font-size') || '0');
       if (fontSize >= 26) {
-        t.style.fill = '#ffffff';
-      } else if (/^(Ebm|Eb|Db|B|Cb|Gb|Abm|Ab|Bbm|Bb|Dm|C|F|Gm|Am|A7|G|Em|E♭m|E♭|D♭|C♭|G♭|A♭m|A♭|B♭m|B♭)(\/.*)?$/.test(textContent)) {
-        t.style.fill = '#5eead4';
-        t.style.fontWeight = '600';
+        t.classList.add('sf-title');
+      } else if (CHORD_TEXT_RE.test((t.textContent || '').trim())) {
+        t.classList.add('sf-chord');
       }
     }
-    // Style TAB fret masks directly in Tab mode (avoids r.closest() on thousands of rects)
     if (state.scoreMode === 'tab') {
       const tabRects = svg.querySelectorAll('.vf-tabnote rect');
       for (const r of tabRects) {
-        r.style.fill = '#151827';
-        r.style.stroke = 'none';
+        r.classList.add('sf-tab-mask');
       }
     }
-    // Style rehearsal mark boxes (rectangles framing rehearsal text)
     const rects = svg.querySelectorAll('rect');
     for (const r of rects) {
-      if (state.scoreMode === 'tab' && r.style.stroke === 'none') continue;
+      if (r.classList.contains('sf-tab-mask')) continue;
       const fill = (r.getAttribute('fill') || '').toLowerCase();
       const stroke = (r.getAttribute('stroke') || '').toLowerCase();
-      if ((fill === 'none' || fill === 'transparent') && (stroke === '#000000' || stroke === 'black' || stroke === '#e6e9f4')) {
-        r.style.stroke = '#ff4d8d';
-        r.style.fill = 'rgba(255, 77, 141, 0.12)';
+      if ((fill === 'none' || fill === 'transparent') && (stroke === '#000000' || stroke === 'black')) {
+        r.classList.add('sf-rehearsal-box');
       } else if (fill === '#ffffff' || fill === '#fff' || fill === 'white' || fill === 'rgb(255,255,255)') {
-        r.style.fill = '#151827';
+        r.classList.add('sf-white-mask');
       }
     }
   }
@@ -494,6 +567,30 @@ function scrollScoreToBox(box, force = false) {
   }
 }
 
+function resetUiDirtyCache() {
+  state.lastHighlightedMeasure = null;
+  state.uiCache.playheadHeight = -1;
+  state.uiCache.activeMarkerStep = -1;
+  state.uiCache.activeSectionIdx = -1;
+}
+
+function findMeasureAtBeat(mt, beat) {
+  let lo = 0;
+  let hi = mt.length - 1;
+  let ans = 0;
+  const target = beat + 0.005;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (mt[mid].startBeat <= target) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return mt[ans];
+}
+
 function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentTimeText = '' } = {}) {
   if (!currentM || !state.measureBoxes.size) return;
   const box = state.measureBoxes.get(currentM.measureNumber);
@@ -506,24 +603,36 @@ function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentT
   const top = Math.max(24, box.y - padY);
   const height = box.height + padY * 2;
 
-  els.measureHighlight.style.left = `${box.x}px`;
-  els.measureHighlight.style.top = `${top}px`;
-  els.measureHighlight.style.width = `${box.width}px`;
-  els.measureHighlight.style.height = `${height}px`;
-  els.measureHighlight.classList.add('visible');
+  const measureChanged = state.lastHighlightedMeasure !== currentM.measureNumber;
+  if (measureChanged || forceScroll) {
+    els.measureHighlight.style.left = `${box.x}px`;
+    els.measureHighlight.style.top = `${top}px`;
+    els.measureHighlight.style.width = `${box.width}px`;
+    els.measureHighlight.style.height = `${height}px`;
+    els.measureHighlight.classList.add('visible');
+  }
 
   const timePrefix = currentTimeText ? `${currentTimeText} · ` : '';
   const sectionLabel = currentM.rehearsal ? `${currentM.rehearsal} · ` : '';
-  els.playheadTag.textContent = `${timePrefix}${sectionLabel}m. ${currentM.measureNumber}`;
+  const tagText = `${timePrefix}${sectionLabel}m. ${currentM.measureNumber}`;
+  if (state.uiCache.playheadTag !== tagText) {
+    state.uiCache.playheadTag = tagText;
+    els.playheadTag.textContent = tagText;
+  }
 
-  els.playheadLine.style.left = `${playheadX}px`;
-  els.playheadLine.style.top = `${top}px`;
-  els.playheadLine.style.height = `${height}px`;
+  els.playheadLine.style.transform = `translate3d(${playheadX}px, ${top}px, 0)`;
+  if (state.uiCache.playheadHeight !== height) {
+    state.uiCache.playheadHeight = height;
+    els.playheadLine.style.height = `${height}px`;
+  }
   els.playheadLine.classList.add('visible');
 
-  updateActiveTimeMarker(currentM);
+  if (state.uiCache.activeMarkerStep !== currentM.step) {
+    state.uiCache.activeMarkerStep = currentM.step;
+    updateActiveTimeMarker(currentM);
+  }
 
-  if (state.lastHighlightedMeasure !== currentM.measureNumber || forceScroll) {
+  if (measureChanged || forceScroll) {
     state.lastHighlightedMeasure = currentM.measureNumber;
     scrollScoreToBox(box, forceScroll);
   }
@@ -539,6 +648,8 @@ function updateActiveSectionPill(currentBeat) {
       break;
     }
   }
+  if (state.uiCache.activeSectionIdx === activeIdx) return;
+  state.uiCache.activeSectionIdx = activeIdx;
   for (let i = 0; i < state.sectionPillEntries.length; i++) {
     state.sectionPillEntries[i].el.classList.toggle('active', i === activeIdx);
   }
@@ -553,41 +664,74 @@ function updateUI(options = {}) {
 
   const rate = state.bpm / BASE_BPM;
   const currentTimeText = formatTime(curBaseSec / rate);
-  els.timeCurrent.textContent = currentTimeText;
-  els.timeTotal.textContent = formatTime(totalBaseSec / rate);
-  els.progressSlider.value = Math.min(1000, Math.round((curBaseSec / totalBaseSec) * 1000));
+  if (state.uiCache.timeCurrent !== currentTimeText) {
+    state.uiCache.timeCurrent = currentTimeText;
+    els.timeCurrent.textContent = currentTimeText;
+  }
+
+  const totalTimeText = formatTime(totalBaseSec / rate);
+  if (state.uiCache.timeTotal !== totalTimeText) {
+    state.uiCache.timeTotal = totalTimeText;
+    els.timeTotal.textContent = totalTimeText;
+  }
+
+  const progressVal = Math.min(1000, Math.round((curBaseSec / totalBaseSec) * 1000));
+  if (state.uiCache.progressVal !== progressVal) {
+    state.uiCache.progressVal = progressVal;
+    els.progressSlider.value = progressVal;
+  }
 
   const mt = state.timeline.measureTimeline;
-  let currentM = mt[0];
-  for (let i = 0; i < mt.length; i++) {
-    if (mt[i].startBeat <= currentBeat + 0.005) currentM = mt[i];
-    else break;
-  }
+  const currentM = mt.length ? findMeasureAtBeat(mt, currentBeat) : null;
   if (currentM) {
-    els.measureBadge.textContent = `m. ${currentM.measureNumber}`;
+    const badgeText = `m. ${currentM.measureNumber}`;
+    if (state.uiCache.measureBadge !== badgeText) {
+      state.uiCache.measureBadge = badgeText;
+      els.measureBadge.textContent = badgeText;
+    }
     const beatInMeasure = Math.max(0, currentBeat - currentM.startBeat);
     updatePlayhead(currentM, beatInMeasure, { ...options, currentTimeText });
   }
   updateActiveSectionPill(currentBeat);
 }
 
-function uiLoop() {
+let lastDriftCheckMs = 0;
+
+function syncStemDrift(nowMs) {
+  if (nowMs - lastDriftCheckMs < 400) return;
+  lastDriftCheckMs = nowMs;
+  const master = getMasterStem();
+  if (!master || master.paused || master.seeking) return;
+  const target = master.currentTime;
+  for (const inst of INSTRUMENTS) {
+    const a = state.stems[inst.key];
+    if (!a || a === master || a.paused || a.seeking) continue;
+    if (Math.abs(a.currentTime - target) > 0.055) {
+      a.currentTime = target;
+    }
+  }
+}
+
+function uiLoop(nowMs) {
   if (!state.isPlaying) return;
+  syncStemDrift(nowMs || performance.now());
   updateUI();
   state.rafId = requestAnimationFrame(uiLoop);
 }
 
 async function startPlayback() {
+  const seq = ++seekSeq;
+  warmStems();
   applyMixer();
   applyTempo();
   const t = getCurrentSeconds();
-  for (const inst of INSTRUMENTS) {
-    const a = state.stems[inst.key];
-    if (a && Math.abs(a.currentTime - t) > 0.04) a.currentTime = t;
-  }
+  updateAudioBadge('Audio: syncing...');
+  await syncAllStemsTo(t);
+  if (seq !== seekSeq) return;
   try {
     await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
     state.isPlaying = true;
+    lastDriftCheckMs = performance.now();
     document.body.classList.add('is-playing');
     els.btnPlay.disabled = true;
     els.btnPause.disabled = false;
@@ -727,11 +871,12 @@ function getVisibilityMask() {
 function getRenderCacheKey() {
   const zoomPct = Math.round((state.osmd?.zoom || 0.85) * 100);
   const width = Math.round(els.osmdContainer?.clientWidth || 0);
-  return `${state.scoreMode}|${state.theme}|${zoomPct}|${width}|${getVisibilityMask()}`;
+  return `${state.scoreMode}|${zoomPct}|${width}|${getVisibilityMask()}`;
 }
 
 function saveToRenderCache(key) {
-  // Clone rendered DOM so OSMD's backend.clear() cannot wipe cached <svg> nodes on subsequent cold renders
+  // Clone once on save so OSMD's internal backend references can never clear cached nodes;
+  // restoreFromRenderCache() swaps these detached clones directly with zero cloning on cache hits.
   const nodes = Array.from(els.osmdContainer.children, (el) => el.cloneNode(true));
   if (state.renderCache.has(key)) {
     state.renderCache.delete(key);
@@ -740,7 +885,7 @@ function saveToRenderCache(key) {
     nodes,
     measureBoxes: new Map(state.measureBoxes),
   });
-  state.activeCacheKey = key;
+  state.activeCacheKey = null;
 
   while (state.renderCache.size > MAX_RENDER_CACHE) {
     const oldestKey = state.renderCache.keys().next().value;
@@ -754,7 +899,7 @@ function restoreFromRenderCache(key) {
   if (!entry) return false;
 
   if (state.activeCacheKey !== key) {
-    els.osmdContainer.replaceChildren(...entry.nodes.map((el) => el.cloneNode(true)));
+    els.osmdContainer.replaceChildren(...entry.nodes);
     state.activeCacheKey = key;
   }
 
@@ -763,6 +908,7 @@ function restoreFromRenderCache(key) {
   state.renderCache.set(key, entry);
 
   state.measureBoxes = new Map(entry.measureBoxes);
+  resetUiDirtyCache();
   buildTimeMarkers();
   updateUI();
   return true;
@@ -950,9 +1096,9 @@ function buildSectionPills() {
 
 function createOSMDInstance() {
   const currentZoom = state.osmd?.zoom || (Number(els.zoomSlider?.value) || 85) / 100;
-  els.osmdContainer.innerHTML = '';
+  els.osmdContainer.replaceChildren();
   state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
-    autoResize: true,
+    autoResize: false,
     autoGenerateMultipleRestMeasuresFromRestMeasures: false,
     drawTitle: true,
     drawSubtitle: true,
@@ -960,7 +1106,7 @@ function createOSMDInstance() {
     drawCredits: true,
     drawPartNames: true,
     drawMeasureNumbers: true,
-    ...THEME_OSMD_COLORS[state.theme],
+    ...OSMD_BASE_COLORS,
   });
   state.osmd.zoom = currentZoom;
   state.osmdLoadedMode = null;
@@ -969,7 +1115,8 @@ function createOSMDInstance() {
 
 function isOsmdAttachedToContainer() {
   const backends = state.osmd?.drawer?.Backends;
-  if (!backends || !backends.length) return false;
+  // Freshly loaded OSMD instance hasn't created backends yet; it's ready to render into the container
+  if (!backends || !backends.length) return Boolean(state.osmd?.Sheet);
   const inner = typeof backends[0].getInnerElement === 'function' ? backends[0].getInnerElement() : backends[0].inner;
   return Boolean(inner && els.osmdContainer.contains(inner));
 }
@@ -983,7 +1130,11 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
     return;
   }
 
-  state.activeCacheKey = null;
+  // Safely detach currently mounted cached nodes before OSMD touches the container
+  if (state.activeCacheKey !== null) {
+    els.osmdContainer.replaceChildren();
+    state.activeCacheKey = null;
+  }
 
   const needsReload =
     state.osmdLoadedMode !== state.scoreMode ||
@@ -996,15 +1147,16 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
     state.osmdLoadedMode = state.scoreMode;
   }
 
-  applyThemeToOSMD();
+  applyBaseRulesToOSMD();
   const visibilityChanged = applyVisiblePartsToOSMD();
   if ((updateGraphic || visibilityChanged) && typeof state.osmd.updateGraphic === 'function') {
     state.osmd.updateGraphic();
   }
   state.osmd.render();
-  styleRenderedSvgForTheme();
+  annotateRenderedSvg();
   computeMeasureBoxes();
   saveToRenderCache(getRenderCacheKey());
+  resetUiDirtyCache();
   buildTimeMarkers();
   updateUI();
 }
@@ -1017,7 +1169,6 @@ function setTheme(theme) {
   if (els.btnTheme) {
     els.btnTheme.textContent = theme === 'dark' ? 'Theme: Midnight' : 'Theme: Paper';
   }
-  renderScore();
 }
 
 let modeSwitchSeq = 0;
@@ -1057,8 +1208,8 @@ async function switchScoreMode(mode) {
     await state.osmd.load(state.xmlCache[mode]);
     if (seq !== modeSwitchSeq) return;
     state.osmdLoadedMode = mode;
-    await renderScore({ skipCache: true });
     els.scoreStatus.style.display = 'none';
+    await renderScore({ skipCache: true });
   } catch (err) {
     els.scoreStatus.textContent = `Error loading ${mode === 'tab' ? 'Guitar Tab' : 'Full Score'}: ${err.message}`;
     console.error(err);
@@ -1121,6 +1272,7 @@ function applyTrackMetadataToDOM(track, catalogTracks) {
     tab: track.files.tabXml,
   };
   STEMS_DIR = track.files.stemsDir;
+  AUDIO_EXT = track.files.audioExt || 'm4a';
 
   state.visibleParts = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true]));
   state.volumes = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol]));
@@ -1299,17 +1451,17 @@ async function init() {
   });
 
   let resizeTimer = null;
+  let lastContainerWidth = Math.round(els.osmdContainer?.clientWidth || 0);
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (state.osmd) {
+      if (!state.osmd) return;
+      const nextWidth = Math.round(els.osmdContainer?.clientWidth || 0);
+      if (nextWidth > 0 && Math.abs(nextWidth - lastContainerWidth) > 8) {
+        lastContainerWidth = nextWidth;
         state.renderCache.clear();
         state.activeCacheKey = null;
-        styleRenderedSvgForTheme();
-        computeMeasureBoxes();
-        saveToRenderCache(getRenderCacheKey());
-        buildTimeMarkers();
-        updateUI();
+        renderScore({ skipCache: true });
       }
     }, 250);
   });
@@ -1351,7 +1503,7 @@ async function init() {
     state.xmlCache[initialMode] = xmlText;
     if (window.opensheetmusicdisplay) {
       state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
-        autoResize: true,
+        autoResize: false,
         autoGenerateMultipleRestMeasuresFromRestMeasures: false,
         drawTitle: true,
         drawSubtitle: true,
@@ -1359,15 +1511,20 @@ async function init() {
         drawCredits: true,
         drawPartNames: true,
         drawMeasureNumbers: true,
-        ...THEME_OSMD_COLORS[state.theme],
+        ...OSMD_BASE_COLORS,
       });
       state.osmd.zoom = 0.85;
       await state.osmd.load(xmlText);
       state.osmdLoadedMode = initialMode;
-      await renderScore({ skipCache: true });
       els.scoreStatus.style.display = 'none';
+      await renderScore({ skipCache: true });
       if (Number.isFinite(initialBeat) && initialBeat > 0) {
         seekToSeconds(initialBeat * (60 / BASE_BPM), true);
+      }
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => warmStems(), { timeout: 2000 });
+      } else {
+        setTimeout(warmStems, 300);
       }
     } else {
       els.scoreStatus.textContent = 'OpenSheetMusicDisplay CDN unavailable (offline?). Audio playback and MusicXML/MIDI downloads still work!';

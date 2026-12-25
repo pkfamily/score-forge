@@ -14,7 +14,7 @@
 <body>
   <header class="site-nav">
     <a class="brand" href="/">
-      <img class="brand-thumb" id="nav-brand-thumb" src="/assets/river-of-darkness-cover.jpg" alt="Score Forge cover art" />
+      <img class="brand-thumb" id="nav-brand-thumb" src="/assets/river-of-darkness-cover.jpg" alt="Score Forge cover art" decoding="async" />
       <span class="brand-text">
         <strong>Score Forge</strong>
         <span class="brand-cn" id="nav-brand-cn">黑暗之河</span>
@@ -89,6 +89,8 @@
               id="hero-cover-img"
               src="/assets/river-of-darkness-cover.jpg"
               alt="Album artwork"
+              decoding="async"
+              fetchpriority="high"
             />
             <div class="cover-caption">
               <span id="hero-caption-title">黑暗之河 · River of Darkness</span>
@@ -121,7 +123,7 @@
           <h2 id="stems-heading">Synchronized Instrument Stems</h2>
         </div>
         <p class="section-desc">
-          Isolate any part in the studio to focus on its notation and mix, or download individual WAV stems.
+          Isolate any part in the studio to focus on its notation and mix, or download individual audio stems.
         </p>
       </div>
       <div class="stems-grid" id="stems-grid"></div>

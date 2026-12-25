@@ -424,15 +424,13 @@ body.is-playing .sidebar-cover-card {
 .score-pane::before {
   content: '';
   position: absolute;
-  inset: -24px;
-  background-image: url('/assets/river-of-darkness-cover.jpg');
-  background-size: cover;
-  background-position: center;
-  filter: blur(44px) saturate(1.1);
-  opacity: 0.11;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 77, 141, 0.09), transparent 52%),
+    radial-gradient(ellipse at 85% 100%, rgba(94, 234, 212, 0.07), transparent 50%);
   pointer-events: none;
   z-index: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
 
 body.theme-light-mode .score-pane::before {
@@ -651,10 +649,30 @@ body.theme-light-mode .score-pane::before {
   stroke: #6f7ca6;
 }
 
-/* Accent styling for chord symbols and rehearsal marks in dark theme */
+/* Accent styling for titles, chord symbols, TAB masks, and rehearsal marks in dark theme */
+.score-stage.theme-dark #osmd-container svg text.sf-title {
+  fill: #ffffff;
+}
+
 .score-stage.theme-dark #osmd-container svg g.vf-chord-symbol text,
-.score-stage.theme-dark #osmd-container svg text.chord-symbol {
+.score-stage.theme-dark #osmd-container svg text.chord-symbol,
+.score-stage.theme-dark #osmd-container svg text.sf-chord {
   fill: var(--accent-2);
+  font-weight: 600;
+}
+
+.score-stage.theme-dark #osmd-container svg rect.sf-tab-mask {
+  fill: #151827;
+  stroke: none;
+}
+
+.score-stage.theme-dark #osmd-container svg rect.sf-rehearsal-box {
+  stroke: #ff4d8d;
+  fill: rgba(255, 77, 141, 0.12);
+}
+
+.score-stage.theme-dark #osmd-container svg rect.sf-white-mask {
+  fill: #151827;
 }
 
 /* Song time markers overlay */
@@ -813,13 +831,14 @@ body.theme-light-mode .score-pane::before {
   left: 0;
   width: 3px;
   height: 0;
+  margin-left: -1.5px;
   opacity: 0;
   border-radius: 2px;
   background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 50%, var(--accent-2) 100%);
   box-shadow:
     0 0 10px rgba(255, 77, 141, 0.9),
     0 0 20px rgba(94, 234, 212, 0.45);
-  transform: translateX(-1.5px);
+  will-change: transform;
   transition: opacity 0.15s ease;
 }
 

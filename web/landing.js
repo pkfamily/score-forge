@@ -40,6 +40,29 @@ let activeTrack = null;
 let timeline = null;
 let sectionEntries = [];
 let rafId = null;
+const uiCache = {
+  timeCurrent: '',
+  timeTotal: '',
+  scrubberVal: -1,
+  sectionBadge: '',
+  activeSectionIdx: -1,
+};
+
+function findMeasureAtBeat(mt, beat) {
+  let lo = 0;
+  let hi = mt.length - 1;
+  let ans = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (mt[mid].startBeat <= beat) {
+      ans = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return mt[ans];
+}
 
 function getSecPerBeat() {
   const bpm = activeTrack?.defaultBpm || timeline?.defaultBpm || 135;
@@ -66,30 +89,51 @@ function getDurationSeconds() {
 function updatePlayerUI() {
   const cur = audio.currentTime || 0;
   const total = getDurationSeconds();
-  els.timeCurrent.textContent = formatTime(cur);
-  els.timeTotal.textContent = formatTime(total);
-  els.scrubber.value = total > 0 ? Math.round((cur / total) * 1000) : 0;
+
+  const curText = formatTime(cur);
+  if (uiCache.timeCurrent !== curText) {
+    uiCache.timeCurrent = curText;
+    els.timeCurrent.textContent = curText;
+  }
+
+  const totalText = formatTime(total);
+  if (uiCache.timeTotal !== totalText) {
+    uiCache.timeTotal = totalText;
+    els.timeTotal.textContent = totalText;
+  }
+
+  const scrubVal = total > 0 ? Math.round((cur / total) * 1000) : 0;
+  if (uiCache.scrubberVal !== scrubVal) {
+    uiCache.scrubberVal = scrubVal;
+    els.scrubber.value = scrubVal;
+  }
 
   if (timeline?.measureTimeline?.length) {
     const beat = cur / getSecPerBeat();
-    let currentMeasure = timeline.measureTimeline[0];
-    let activeSection = sectionEntries[0] || null;
+    const currentMeasure = findMeasureAtBeat(timeline.measureTimeline, beat);
 
-    for (const mt of timeline.measureTimeline) {
-      if (mt.startBeat <= beat) currentMeasure = mt;
+    let activeIdx = -1;
+    for (let i = 0; i < sectionEntries.length; i++) {
+      if (sectionEntries[i].startBeat <= beat) activeIdx = i;
       else break;
     }
 
-    for (const entry of sectionEntries) {
-      if (entry.startBeat <= beat) activeSection = entry;
-      else break;
+    const label = activeIdx >= 0 ? sectionEntries[activeIdx].label : 'Intro';
+    const badgeText = `${label} · m. ${currentMeasure.measureNumber}`;
+    if (uiCache.sectionBadge !== badgeText) {
+      uiCache.sectionBadge = badgeText;
+      els.sectionBadge.textContent = badgeText;
     }
 
-    const label = activeSection ? activeSection.label : 'Intro';
-    els.sectionBadge.textContent = `${label} · m. ${currentMeasure.measureNumber}`;
-
-    for (const entry of sectionEntries) {
-      entry.cardEl.classList.toggle('active', entry === activeSection && !audio.paused);
+    const highlightedIdx = !audio.paused ? activeIdx : -1;
+    if (uiCache.activeSectionIdx !== highlightedIdx) {
+      if (uiCache.activeSectionIdx >= 0 && sectionEntries[uiCache.activeSectionIdx]) {
+        sectionEntries[uiCache.activeSectionIdx].cardEl.classList.remove('active');
+      }
+      if (highlightedIdx >= 0 && sectionEntries[highlightedIdx]) {
+        sectionEntries[highlightedIdx].cardEl.classList.add('active');
+      }
+      uiCache.activeSectionIdx = highlightedIdx;
     }
   }
 }
@@ -141,6 +185,8 @@ function buildSectionCards(track) {
   if (!timeline?.measureTimeline) return;
   els.sectionsGrid.innerHTML = '';
   sectionEntries = [];
+  uiCache.activeSectionIdx = -1;
+  uiCache.sectionBadge = '';
 
   const secPerBeat = getSecPerBeat();
   const seen = new Set();
@@ -177,6 +223,8 @@ function buildSectionCards(track) {
 }
 
 function buildStemCards(track) {
+  const audioExt = track.files.audioExt || 'mp3';
+  const audioLabel = audioExt.toUpperCase();
   els.stemsHeading.textContent = `${track.partCount} Synchronized Instrument Stems`;
   els.stemsGrid.innerHTML = '';
   for (const part of track.parts) {
@@ -195,7 +243,7 @@ function buildStemCards(track) {
       <p>${part.desc || part.role || ''}</p>
       <div class="stem-actions">
         <a class="link-pill" href="${studioHref}">${linkLabel}</a>
-        <a class="link-subtle" href="${track.files.stemsDir}/${part.key}.wav" download>WAV Stem</a>
+        <a class="link-subtle" href="${track.files.stemsDir}/${part.key}.${audioExt}" download>${audioLabel} Stem</a>
       </div>
     `;
     els.stemsGrid.appendChild(card);
@@ -203,6 +251,14 @@ function buildStemCards(track) {
 }
 
 function buildDownloadCards(track) {
+  const audioUrl = track.files.audio || track.files.wav;
+  const audioExt = (track.files.audioExt || 'm4a').toUpperCase();
+  const audioDesc =
+    audioExt === 'M4A'
+      ? `Pre-rendered 64 kbps AAC mix of all ${track.partCount} synthesized stems.`
+      : audioExt === 'MP3'
+        ? `Pre-rendered 64 kbps MP3 mix of all ${track.partCount} synthesized stems.`
+        : `Pre-rendered 16-bit PCM mix of all ${track.partCount} synthesized stems.`;
   const repeatNote =
     track.playbackMeasures !== track.totalMeasures
       ? `All repeats and voltas expanded (${track.playbackMeasures} bars).`
@@ -229,10 +285,10 @@ function buildDownloadCards(track) {
       <strong>Type 1 Multi-Track MIDI</strong>
       <span>${repeatNote}</span>
     </a>
-    <a class="dl-card" href="${track.files.wav}" download>
-      <span class="dl-ext">WAV</span>
+    <a class="dl-card" href="${audioUrl}" download>
+      <span class="dl-ext">${audioExt}</span>
       <strong>Full Mix Audio</strong>
-      <span>Pre-rendered 16-bit PCM mix of all ${track.partCount} synthesized stems.</span>
+      <span>${audioDesc}</span>
     </a>
   `;
 }
@@ -267,7 +323,7 @@ async function selectTrack(slug, updateUrl = false) {
   }
 
   audio.pause();
-  audio.src = track.files.wav;
+  audio.src = track.files.audio || track.files.wav;
   audio.currentTime = 0;
   syncPlayState();
 

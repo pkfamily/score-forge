@@ -12,11 +12,11 @@
       "parts": {
         "voice": "rest",
         "flute": [
-          { "p": "E4", "d": 1 },
-          { "p": "F4", "d": 1 },
-          { "p": "C5", "d": 0.5 },
-          { "p": "G4", "d": 0.5 },
-          { "p": "A4", "d": 1 }
+          { "p": "E4", "d": 1, "tab": [{ "string": 2, "fret": 6 }] },
+          { "p": "F4", "d": 1, "tab": [{ "string": 2, "fret": 7 }] },
+          { "p": "C5", "d": 0.5, "tab": [{ "string": 1, "fret": 9 }] },
+          { "p": "G4", "d": 0.5, "tab": [{ "string": 2, "fret": 9 }] },
+          { "p": "A4", "d": 1, "tab": [{ "string": 1, "fret": 6 }] }
         ],
         "guitar": [
           { "p": "F5", "d": 1.5, "oct": "8va-start" },

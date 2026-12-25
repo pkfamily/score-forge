@@ -90,7 +90,9 @@
         "tabXml": "/output/river-of-darkness/river-of-darkness-tab.musicxml",
         "tabTxt": "/output/river-of-darkness/river-of-darkness-tab.txt",
         "midi": "/output/river-of-darkness/river-of-darkness.mid",
-        "wav": "/output/river-of-darkness/river-of-darkness.wav",
+        "audio": "/output/river-of-darkness/river-of-darkness.m4a",
+        "audioExt": "m4a",
+        "wav": "/output/river-of-darkness/river-of-darkness.m4a",
         "timeline": "/output/river-of-darkness/timeline.json",
         "stemsDir": "/output/river-of-darkness/stems"
       }
@@ -197,7 +199,9 @@
         "tabXml": "/output/damocles/damocles-tab.musicxml",
         "tabTxt": "/output/damocles/damocles-tab.txt",
         "midi": "/output/damocles/damocles.mid",
-        "wav": "/output/damocles/damocles.wav",
+        "audio": "/output/damocles/damocles.m4a",
+        "audioExt": "m4a",
+        "wav": "/output/damocles/damocles.m4a",
         "timeline": "/output/damocles/timeline.json",
         "stemsDir": "/output/damocles/stems"
       }

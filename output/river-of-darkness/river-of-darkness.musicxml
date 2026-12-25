@@ -5015,7 +5015,8 @@
       </note>
       <note>
         <pitch>
-          <step>F</step>
+          <step>G</step>
+          <alter>-1</alter>
           <octave>6</octave>
         </pitch>
         <duration>12</duration>
@@ -5028,7 +5029,8 @@
     <measure number="119">
       <note>
         <pitch>
-          <step>F</step>
+          <step>G</step>
+          <alter>-1</alter>
           <octave>6</octave>
         </pitch>
         <duration>12</duration>
@@ -5043,8 +5045,21 @@
           <octave>6</octave>
         </pitch>
         <duration>12</duration>
+        <tie type="start"/>
         <voice>1</voice>
         <type>eighth</type>
+        <notations><tied type="start"/></notations>
+      </note>
+      <note>
+        <pitch>
+          <step>F</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>12</duration>
+        <tie type="stop"/>
+        <voice>1</voice>
+        <type>eighth</type>
+        <notations><tied type="stop"/></notations>
       </note>
       <note>
         <pitch>
@@ -5053,9 +5068,10 @@
           <octave>6</octave>
         </pitch>
         <duration>12</duration>
+        <tie type="start"/>
         <voice>1</voice>
         <type>eighth</type>
-        <notations><slur type="start" number="1"/></notations>
+        <notations><tied type="start"/></notations>
       </note>
       <note>
         <pitch>
@@ -5064,14 +5080,16 @@
           <octave>6</octave>
         </pitch>
         <duration>12</duration>
+        <tie type="stop"/>
         <voice>1</voice>
         <type>eighth</type>
-        <notations><slur type="stop" number="1"/></notations>
+        <notations><tied type="stop"/></notations>
       </note>
       <direction placement="above"><direction-type><octave-shift type="stop" size="8" number="1"/></direction-type></direction>
       <note>
         <pitch>
-          <step>F</step>
+          <step>G</step>
+          <alter>-1</alter>
           <octave>5</octave>
         </pitch>
         <duration>24</duration>
@@ -5083,10 +5101,10 @@
           <step>F</step>
           <octave>5</octave>
         </pitch>
-        <duration>24</duration>
+        <duration>12</duration>
         <tie type="start"/>
         <voice>1</voice>
-        <type>quarter</type>
+        <type>eighth</type>
         <notations><tied type="start"/></notations>
       </note>
     </measure>
@@ -5138,7 +5156,8 @@
       </note>
       <note>
         <pitch>
-          <step>F</step>
+          <step>G</step>
+          <alter>-1</alter>
           <octave>5</octave>
         </pitch>
         <duration>24</duration>

@@ -1,6 +1,11 @@
 # Generated audio (regenerate locally with: node scripts/render-wav.mjs)
 output/*.wav
 output/**/*.wav
+output/*.mp3
+output/**/*.mp3
+output/*.m4a
+output/**/*.m4a
+output/**/.wav-cache.json
 output/stems/
 output/**/stems/
 

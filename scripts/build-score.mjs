@@ -981,7 +981,7 @@ function mapVoiceEventsToTab(events, state, homeFret, tuning, part, helpers) {
       continue;
     }
 
-    const octOffset = (part.octaveShiftSound || 0) * 12;
+    const octOffset = ((part.octaveShiftSound || 0) + (ev.tabOct || 0)) * 12;
     const midis = parsed.map((p) => {
       // Map guitar/bass written pitch to sounding pitch if it's in the tuning range, else keep written pitch
       const sounding = p.midi + octOffset;
@@ -1086,7 +1086,7 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
       parsed.forEach((p, idx) => {
         lines.push(`      <note>`);
         if (idx > 0) lines.push(`        <chord/>`);
-        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave}</octave></pitch>`);
+        lines.push(`        <pitch><step>${p.step}</step>${p.alter !== 0 ? `<alter>${p.alter}</alter>` : ''}<octave>${p.octave + (ev.tabOct || 0)}</octave></pitch>`);
         lines.push(`        <duration>${ticks}</duration>`);
         if (ev.tie === 'stop' || ev.tie === 'continue') lines.push(`        <tie type="stop"/>`);
         if (ev.tie === 'start' || ev.tie === 'continue') lines.push(`        <tie type="start"/>`);
@@ -1449,6 +1449,18 @@ function discoverTracks(filterSlug) {
   return dirs;
 }
 
+function writeIfChanged(filePath, content) {
+  const nextBuf = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
+  if (fs.existsSync(filePath)) {
+    const prevBuf = fs.readFileSync(filePath);
+    if (prevBuf.length === nextBuf.length && prevBuf.equals(nextBuf)) {
+      return false;
+    }
+  }
+  fs.writeFileSync(filePath, nextBuf);
+  return true;
+}
+
 function buildTrack(slug) {
   const trackDir = path.join(DATA_DIR, slug);
   const track = JSON.parse(fs.readFileSync(path.join(trackDir, 'track.json'), 'utf8'));
@@ -1470,23 +1482,23 @@ function buildTrack(slug) {
 
   const xml = buildMusicXML(track, measures, helpers);
   const xmlPath = path.join(trackOutDir, `${slug}.musicxml`);
-  fs.writeFileSync(xmlPath, xml, 'utf8');
+  writeIfChanged(xmlPath, xml);
   console.log(`Wrote ${path.relative(ROOT_DIR, xmlPath)} (${(xml.length / 1024).toFixed(1)} KB)`);
 
   const tabByPart = assignAllTabData(track, measures, helpers);
   const tabXml = buildGuitarTabMusicXML(track, measures, tabByPart, helpers);
   const tabXmlPath = path.join(trackOutDir, `${slug}-tab.musicxml`);
-  fs.writeFileSync(tabXmlPath, tabXml, 'utf8');
+  writeIfChanged(tabXmlPath, tabXml);
   console.log(`Wrote ${path.relative(ROOT_DIR, tabXmlPath)} (${(tabXml.length / 1024).toFixed(1)} KB)`);
 
   const tabTxt = buildGuitarTabText(track, measures, tabByPart, helpers);
   const tabTxtPath = path.join(trackOutDir, `${slug}-tab.txt`);
-  fs.writeFileSync(tabTxtPath, tabTxt, 'utf8');
+  writeIfChanged(tabTxtPath, tabTxt);
   console.log(`Wrote ${path.relative(ROOT_DIR, tabTxtPath)} (${(tabTxt.length / 1024).toFixed(1)} KB)`);
 
   const timeline = buildTimeline(track, measures, helpers);
   const timelinePath = path.join(trackOutDir, 'timeline.json');
-  fs.writeFileSync(timelinePath, JSON.stringify(timeline), 'utf8');
+  writeIfChanged(timelinePath, JSON.stringify(timeline));
   const durationSec = (timeline.totalBeats / track.defaultBpm) * 60;
   console.log(
     `Wrote ${path.relative(ROOT_DIR, timelinePath)} (${timeline.measureTimeline.length} playback measures, ${durationSec.toFixed(1)}s at ${track.defaultBpm} BPM)`
@@ -1494,8 +1506,14 @@ function buildTrack(slug) {
 
   const midiBuf = buildMidi(track, timeline);
   const midiPath = path.join(trackOutDir, `${slug}.mid`);
-  fs.writeFileSync(midiPath, midiBuf);
+  writeIfChanged(midiPath, midiBuf);
   console.log(`Wrote ${path.relative(ROOT_DIR, midiPath)} (${(midiBuf.length / 1024).toFixed(1)} KB)`);
+
+  const audioExt = fs.existsSync(path.join(trackOutDir, `${slug}.m4a`))
+    ? 'm4a'
+    : fs.existsSync(path.join(trackOutDir, `${slug}.wav`))
+      ? 'wav'
+      : 'm4a';
 
   return {
     slug: track.slug,
@@ -1523,7 +1541,9 @@ function buildTrack(slug) {
       tabXml: `/output/${slug}/${slug}-tab.musicxml`,
       tabTxt: `/output/${slug}/${slug}-tab.txt`,
       midi: `/output/${slug}/${slug}.mid`,
-      wav: `/output/${slug}/${slug}.wav`,
+      audio: `/output/${slug}/${slug}.${audioExt}`,
+      audioExt,
+      wav: `/output/${slug}/${slug}.${audioExt}`,
       timeline: `/output/${slug}/timeline.json`,
       stemsDir: `/output/${slug}/stems`,
     },
@@ -1543,6 +1563,6 @@ for (const slug of slugs) {
 // Write/update output/catalog.json with all tracks
 if (!filterSlug) {
   const catalogPath = path.join(OUT_DIR, 'catalog.json');
-  fs.writeFileSync(catalogPath, JSON.stringify({ tracks: catalogEntries }, null, 2), 'utf8');
+  writeIfChanged(catalogPath, JSON.stringify({ tracks: catalogEntries }, null, 2));
   console.log(`\nWrote ${path.relative(ROOT_DIR, catalogPath)} (${catalogEntries.length} tracks)`);
 }
