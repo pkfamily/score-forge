@@ -43,6 +43,8 @@ const state = {
   followScore: true,
   showTimeMarkers: true,
   showChordHud: true,
+  showNoteNames: false,
+  hoveredNoteHit: null,
   measureBoxes: new Map(),
   timeMarkerEntries: [],
   chordEvents: [],
@@ -106,7 +108,9 @@ const els = {
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
   btnChordHud: document.getElementById('btn-chord-hud'),
+  btnNoteNames: document.getElementById('btn-note-names'),
   btnTheme: document.getElementById('btn-theme'),
+  noteTooltip: document.getElementById('note-tooltip'),
   chordHud: document.getElementById('chord-hud'),
   chordNowSymbol: document.getElementById('chord-now-symbol'),
   chordNowNotes: document.getElementById('chord-now-notes'),
@@ -321,6 +325,312 @@ function hideTabAnchorNotes() {
 }
 
 const CHORD_TEXT_RE = /^[A-G][#♯b♭]?(?:maj9|maj7|M9|M7|m\(maj7\)|m\(add9\)|madd9|m9|m7b5|m7|m6|min7|min|m|dim7|dim|aug|7sus4|sus2|sus4|sus|add9|add2|9|7|6|5|2)?(?:\/[A-G][#♯b♭]?)?$/;
+const OSMD_NOTE_ENUM_TO_STEP = { 0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B' };
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function formatOsmdPitch(pitch) {
+  if (!pitch) return null;
+  const step = OSMD_NOTE_ENUM_TO_STEP[pitch.FundamentalNote];
+  if (!step) return null;
+
+  let halfTones = 0;
+  if (typeof pitch.AccidentalHalfTones === 'number') {
+    halfTones = pitch.AccidentalHalfTones;
+  } else if (typeof pitch.accidentalHalfTones === 'number') {
+    halfTones = pitch.accidentalHalfTones;
+  } else if (typeof pitch.Accidental === 'number') {
+    // OSMD AccidentalEnum: 0=SHARP, 1=FLAT, 2=NONE, 3=NATURAL, 4=DOUBLESHARP, 5=DOUBLEFLAT
+    if (pitch.Accidental === 0) halfTones = 1;
+    else if (pitch.Accidental === 1) halfTones = -1;
+    else if (pitch.Accidental === 4) halfTones = 2;
+    else if (pitch.Accidental === 5) halfTones = -2;
+  }
+
+  const acc =
+    halfTones === -2 ? '𝄫' :
+    halfTones === -1 ? '♭' :
+    halfTones === 1 ? '♯' :
+    halfTones === 2 ? '𝄪' : '';
+
+  const octaveOffset = typeof pitch.constructor?.octaveOffset === 'number' ? pitch.constructor.octaveOffset : 3;
+  const octave = Number.isFinite(pitch.Octave) ? pitch.Octave + octaveOffset : null;
+  const shortLabel = `${step}${acc}`;
+  return {
+    shortLabel,
+    fullLabel: octave !== null ? `${shortLabel}${octave}` : shortLabel,
+    hasAccidental: acc.length > 0,
+  };
+}
+
+function getNoteheadSvgElement(gNote) {
+  if (!gNote) return null;
+  if (typeof gNote.getNoteheadSVGGElement === 'function') {
+    const el = gNote.getNoteheadSVGGElement();
+    if (el) return el.querySelector?.('path') || el;
+  }
+
+  const noteIdx = Array.isArray(gNote.vfnote) && typeof gNote.vfnote[1] === 'number' ? gNote.vfnote[1] : 0;
+
+  if (Array.isArray(gNote.vfnote) && gNote.vfnote[0]) {
+    const vfStaveNote = gNote.vfnote[0];
+    const nh = vfStaveNote.noteHeads?.[noteIdx] || vfStaveNote.note_heads?.[noteIdx];
+    const nhEl = (nh && typeof nh.getSVGElement === 'function' ? nh.getSVGElement() : null) || nh?.attrs?.el || null;
+    if (nhEl) return nhEl.querySelector?.('path') || nhEl;
+
+    const staveNoteSvg =
+      (typeof vfStaveNote.getSVGElement === 'function' ? vfStaveNote.getSVGElement() : null) ||
+      vfStaveNote.attrs?.el ||
+      null;
+    if (staveNoteSvg) {
+      const heads = staveNoteSvg.querySelectorAll('.vf-notehead');
+      const chosen = heads[noteIdx] || heads[0];
+      if (chosen) return chosen.querySelector?.('path') || chosen;
+    }
+  }
+
+  if (typeof gNote.getSVGGElement === 'function') {
+    const el = gNote.getSVGGElement();
+    if (el) {
+      if (el.classList?.contains('vf-notehead')) return el.querySelector?.('path') || el;
+      const heads = el.querySelectorAll?.('.vf-notehead');
+      if (heads && heads.length) {
+        const chosen = heads[noteIdx] || heads[0];
+        return chosen.querySelector?.('path') || chosen;
+      }
+    }
+  }
+
+  return null;
+}
+
+function getSvgBoxInRoot(svg, el) {
+  if (!svg || !el || typeof el.getBBox !== 'function') return null;
+  const bb = el.getBBox();
+  if (!bb || bb.width <= 0 || bb.height <= 0) return null;
+  const elCtm = typeof el.getCTM === 'function' ? el.getCTM() : null;
+  const svgCtm = typeof svg.getCTM === 'function' ? svg.getCTM() : null;
+  if (elCtm && svgCtm) {
+    try {
+      const rel = svgCtm.inverse().multiply(elCtm);
+      const x1 = rel.a * bb.x + rel.c * bb.y + rel.e;
+      const y1 = rel.b * bb.x + rel.d * bb.y + rel.f;
+      const x2 = rel.a * (bb.x + bb.width) + rel.c * (bb.y + bb.height) + rel.e;
+      const y2 = rel.b * (bb.x + bb.width) + rel.d * (bb.y + bb.height) + rel.f;
+      const minX = Math.min(x1, x2);
+      const minY = Math.min(y1, y2);
+      const width = Math.abs(x2 - x1);
+      const height = Math.abs(y2 - y1);
+      if (width > 0 && height > 0) {
+        return { x: minX, y: minY, width, height };
+      }
+    } catch {
+      // fall through to raw getBBox
+    }
+  }
+  return { x: bb.x, y: bb.y, width: bb.width, height: bb.height };
+}
+
+function getPartLabelForStaffMeasure(staffMeasure) {
+  const parentInst = staffMeasure?.ParentStaff?.ParentInstrument;
+  const partId = parentInst?.IdString || parentInst?.idString;
+  const inst = INSTRUMENTS.find((i) => i.partId === partId);
+  let label = inst?.shortLabel || parentInst?.Name || '';
+  const staves = parentInst?.Staves;
+  if (Array.isArray(staves) && staves.length > 1) {
+    const staffIdx = staves.indexOf(staffMeasure.ParentStaff);
+    if (staffIdx === 0) label = label ? `${label} RH` : 'RH';
+    else if (staffIdx === 1) label = label ? `${label} LH` : 'LH';
+  }
+  return label;
+}
+
+function annotateNoteNames() {
+  if (state.scoreMode === 'tab') return;
+  if (!state.osmd?.graphic?.measureList) return;
+
+  const svgs = Array.from(els.osmdContainer.querySelectorAll('svg'));
+  if (!svgs.length) return;
+
+  const layersBySvg = new Map();
+  const getLayers = (svg) => {
+    let entry = layersBySvg.get(svg);
+    if (!entry) {
+      svg.querySelectorAll('g.sf-note-names-layer, g.sf-note-hits-layer').forEach((n) => n.remove());
+      const namesGroup = document.createElementNS(SVG_NS, 'g');
+      namesGroup.setAttribute('class', 'sf-note-names-layer');
+      namesGroup.setAttribute('aria-hidden', 'true');
+      const hitsGroup = document.createElementNS(SVG_NS, 'g');
+      hitsGroup.setAttribute('class', 'sf-note-hits-layer');
+      svg.appendChild(namesGroup);
+      svg.appendChild(hitsGroup);
+      entry = { namesGroup, hitsGroup };
+      layersBySvg.set(svg, entry);
+    }
+    return entry;
+  };
+
+  const measureList = state.osmd.graphic.measureList;
+  for (let mIdx = 0; mIdx < measureList.length; mIdx++) {
+    const staffMeasures = measureList[mIdx];
+    if (!staffMeasures || !staffMeasures.length) continue;
+
+    for (const staffMeasure of staffMeasures) {
+      if (!staffMeasure || !staffMeasure.PositionAndShape || !staffMeasure.parentStaffLine) continue;
+      if (typeof staffMeasure.isVisible === 'function' && !staffMeasure.isVisible()) continue;
+      const parentInst = staffMeasure.ParentStaff?.ParentInstrument;
+      if (parentInst && parentInst.Visible === false) continue;
+      if (parentInst?.HasPercussion) continue;
+      if (staffMeasure.isTabMeasure || staffMeasure.ParentStaff?.isTab) continue;
+
+      let pageIdx = 0;
+      const parentPage = staffMeasure.parentStaffLine?.ParentMusicSystem?.Parent;
+      if (parentPage && typeof parentPage.PageNumber === 'number') {
+        pageIdx = Math.max(0, Math.min(svgs.length - 1, parentPage.PageNumber - 1));
+      }
+      const svg = svgs[pageIdx] || svgs[0];
+      if (!svg) continue;
+
+      const { namesGroup, hitsGroup } = getLayers(svg);
+      const measureNumber = staffMeasure.measureNumber || mIdx + 1;
+      const partLabel = getPartLabelForStaffMeasure(staffMeasure);
+
+      const staffEntries = staffMeasure.staffEntries || [];
+      for (const entry of staffEntries) {
+        const gves = entry?.graphicalVoiceEntries || [];
+        for (const gve of gves) {
+          const notes = gve?.notes || [];
+          for (const gNote of notes) {
+            const sourceNote = gNote?.sourceNote;
+            if (!sourceNote || sourceNote.PrintObject === false) continue;
+            if (typeof sourceNote.isRest === 'function' && sourceNote.isRest()) continue;
+            if (!sourceNote.Pitch) continue;
+
+            const pitchInfo = formatOsmdPitch(sourceNote.Pitch);
+            if (!pitchInfo) continue;
+
+            let cx = null;
+            let cy = null;
+            let headW = 11;
+            let headH = 8.5;
+
+            const noteheadEl = getNoteheadSvgElement(gNote);
+            if (noteheadEl) {
+              try {
+                const bb = getSvgBoxInRoot(svg, noteheadEl);
+                if (bb) {
+                  cx = bb.x + bb.width / 2;
+                  cy = bb.y + bb.height / 2;
+                  headW = bb.width;
+                  headH = bb.height;
+                }
+              } catch {
+                // fallback to PositionAndShape below
+              }
+            }
+
+            if (cx === null || cy === null) {
+              const absPos = gNote.PositionAndShape?.AbsolutePosition;
+              if (!absPos) continue;
+              const zoom = state.osmd?.zoom || 1;
+              cx = (absPos.x + 0.55) * 10 * zoom;
+              cy = absPos.y * 10 * zoom;
+            }
+
+            const realVal = sourceNote.Length?.RealValue ?? 0.25;
+            const isHollow = realVal >= 0.5;
+            const fontSize = pitchInfo.hasAccidental
+              ? Math.max(4.6, headH * 0.62)
+              : Math.max(5.4, headH * 0.74);
+
+            const text = document.createElementNS(SVG_NS, 'text');
+            text.setAttribute('x', cx.toFixed(2));
+            text.setAttribute('y', (cy + headH * 0.03).toFixed(2));
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('dominant-baseline', 'central');
+            text.setAttribute('font-size', fontSize.toFixed(2));
+            if (pitchInfo.hasAccidental && headW > 0) {
+              text.setAttribute('textLength', (headW * 0.84).toFixed(2));
+              text.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+            }
+            text.setAttribute(
+              'class',
+              `sf-note-name ${isHollow ? 'sf-note-hollow' : 'sf-note-filled'}${pitchInfo.hasAccidental ? ' sf-note-acc' : ''}`
+            );
+            text.textContent = pitchInfo.shortLabel;
+            namesGroup.appendChild(text);
+
+            const hit = document.createElementNS(SVG_NS, 'circle');
+            hit.setAttribute('cx', cx.toFixed(2));
+            hit.setAttribute('cy', cy.toFixed(2));
+            hit.setAttribute('r', Math.max(5.5, Math.max(headW, headH) * 0.62).toFixed(2));
+            hit.setAttribute('class', 'sf-note-hit');
+            hit.dataset.pitch = pitchInfo.fullLabel;
+            hit.dataset.short = pitchInfo.shortLabel;
+            hit.dataset.part = partLabel;
+            hit.dataset.measure = String(measureNumber);
+            hitsGroup.appendChild(hit);
+          }
+        }
+      }
+    }
+  }
+}
+
+function setShowNoteNames(show) {
+  state.showNoteNames = Boolean(show);
+  if (els.btnNoteNames) {
+    els.btnNoteNames.classList.toggle('active', state.showNoteNames);
+  }
+  if (els.scoreStage) {
+    els.scoreStage.classList.toggle('show-note-names', state.showNoteNames);
+  }
+}
+
+function hideNoteTooltip() {
+  if (state.hoveredNoteHit) {
+    state.hoveredNoteHit.classList.remove('is-hovered');
+    state.hoveredNoteHit = null;
+  }
+  if (els.noteTooltip) {
+    els.noteTooltip.classList.add('hidden');
+    els.noteTooltip.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function handleNoteHover(e) {
+  const target = e.target;
+  if (!(target instanceof Element) || !target.classList.contains('sf-note-hit')) {
+    if (state.hoveredNoteHit) hideNoteTooltip();
+    return;
+  }
+
+  if (state.hoveredNoteHit !== target) {
+    if (state.hoveredNoteHit) state.hoveredNoteHit.classList.remove('is-hovered');
+    state.hoveredNoteHit = target;
+    target.classList.add('is-hovered');
+
+    if (els.noteTooltip) {
+      const pitch = target.dataset.pitch || '';
+      const part = target.dataset.part || '';
+      const measure = target.dataset.measure || '';
+      els.noteTooltip.innerHTML =
+        `<span class="note-tip-pitch">${pitch}</span>` +
+        (part ? `<span class="note-tip-meta">${part}</span>` : '') +
+        (measure ? `<span class="note-tip-meta">m.${measure}</span>` : '');
+      els.noteTooltip.classList.remove('hidden');
+      els.noteTooltip.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  if (els.noteTooltip && els.scoreStage) {
+    const hitRect = target.getBoundingClientRect();
+    const stageRect = els.scoreStage.getBoundingClientRect();
+    const left = hitRect.left - stageRect.left + hitRect.width / 2;
+    const top = hitRect.top - stageRect.top - 8;
+    els.noteTooltip.style.left = `${left.toFixed(1)}px`;
+    els.noteTooltip.style.top = `${top.toFixed(1)}px`;
+  }
+}
 
 function annotateRenderedSvg() {
   hideTabAnchorNotes();
@@ -353,6 +663,7 @@ function annotateRenderedSvg() {
       }
     }
   }
+  annotateNoteNames();
 }
 
 function computeMeasureBoxes() {
@@ -1526,6 +1837,7 @@ function restoreFromRenderCache(key) {
   state.renderCache.set(key, entry);
 
   state.measureBoxes = new Map(entry.measureBoxes);
+  hideNoteTooltip();
   resetUiDirtyCache();
   buildTimeMarkers();
   updateUI();
@@ -1775,6 +2087,7 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
   annotateRenderedSvg();
   computeMeasureBoxes();
   saveToRenderCache(getRenderCacheKey());
+  hideNoteTooltip();
   resetUiDirtyCache();
   buildTimeMarkers();
   updateUI();
@@ -1898,6 +2211,7 @@ function applyTrackMetadataToDOM(track, catalogTracks) {
   state.visibleParts = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true]));
   state.volumes = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol]));
   state.bpm = BASE_BPM;
+  setShowNoteNames(Boolean(track.defaultNoteNames));
 
   document.title = `${track.title} — Score Forge Studio`;
   if (els.studioTitle) els.studioTitle.textContent = track.title;
@@ -2082,6 +2396,12 @@ async function init() {
     });
   }
 
+  if (els.btnNoteNames) {
+    els.btnNoteNames.addEventListener('click', () => {
+      setShowNoteNames(!state.showNoteNames);
+    });
+  }
+
   if (els.chordHudNext) {
     els.chordHudNext.addEventListener('click', () => {
       if (state.nextChordBeat == null) return;
@@ -2148,6 +2468,11 @@ async function init() {
   });
 
   els.osmdContainer.addEventListener('click', handleScoreClick);
+  els.osmdContainer.addEventListener('pointermove', handleNoteHover);
+  els.osmdContainer.addEventListener('pointerleave', hideNoteTooltip);
+  if (els.scoreViewport) {
+    els.scoreViewport.addEventListener('scroll', hideNoteTooltip, { passive: true });
+  }
 
   els.tempoSlider.addEventListener('input', (e) => {
     state.bpm = Number(e.target.value);
@@ -2206,6 +2531,13 @@ async function init() {
   const requestedTabOct = params.get('tabOct');
   if (requestedTabOct !== null && Number.isFinite(Number(requestedTabOct))) {
     state.tabOctaveShift = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Math.round(Number(requestedTabOct))));
+  }
+
+  const requestedNotes = params.get('notes');
+  if (requestedNotes === '1' || requestedNotes === 'true') {
+    setShowNoteNames(true);
+  } else if (requestedNotes === '0' || requestedNotes === 'false') {
+    setShowNoteNames(false);
   }
 
   const initialMode = params.get('mode') === 'tab' || requestedTuning || requestedTabOct !== null ? 'tab' : 'full';

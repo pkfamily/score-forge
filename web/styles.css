@@ -984,6 +984,129 @@ body.theme-light-mode .chord-next-bar {
   fill: #151827;
 }
 
+/* Inside-notehead pitch labels (0ms pure CSS toggle, zero score crowding) */
+#osmd-container svg g.sf-note-names-layer {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.score-stage.show-note-names #osmd-container svg g.sf-note-names-layer {
+  display: block;
+}
+
+#osmd-container svg text.sf-note-name {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Midnight Dark theme: filled noteheads are light (#e6e9f4) → dark text inside; hollow are dark → bright text inside */
+.score-stage.theme-dark #osmd-container svg text.sf-note-name.sf-note-filled {
+  fill: #0f1320;
+}
+
+.score-stage.theme-dark #osmd-container svg text.sf-note-name.sf-note-hollow {
+  fill: #5eead4;
+  paint-order: stroke;
+  stroke: #151827;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+}
+
+/* Classic Paper theme: filled noteheads are black → white text inside; hollow are white → dark text inside */
+.score-stage.theme-light #osmd-container svg text.sf-note-name.sf-note-filled {
+  fill: #ffffff;
+}
+
+.score-stage.theme-light #osmd-container svg text.sf-note-name.sf-note-hollow {
+  fill: #0f172a;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+}
+
+/* Interactive notehead hit targets & hover ring */
+#osmd-container svg circle.sf-note-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.4;
+  cursor: pointer;
+  transition: stroke 0.1s ease, fill 0.1s ease;
+}
+
+#osmd-container svg circle.sf-note-hit.is-hovered {
+  fill: rgba(94, 234, 212, 0.16);
+  stroke: var(--accent-2);
+}
+
+.score-stage.theme-light #osmd-container svg circle.sf-note-hit.is-hovered {
+  fill: rgba(255, 77, 141, 0.14);
+  stroke: var(--accent);
+}
+
+/* Floating note pitch tooltip */
+.note-tooltip {
+  position: absolute;
+  z-index: 9;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(15, 18, 30, 0.94);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.note-tooltip.hidden {
+  display: none;
+}
+
+.note-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(94, 234, 212, 0.45);
+}
+
+.note-tip-pitch {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  letter-spacing: -0.01em;
+}
+
+.note-tip-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.score-stage.theme-light .note-tooltip {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: rgba(255, 77, 141, 0.55);
+}
+
+.score-stage.theme-light .note-tooltip::after {
+  border-top-color: rgba(255, 77, 141, 0.55);
+}
+
+.score-stage.theme-light .note-tip-pitch {
+  color: #5eead4;
+}
+
 /* Song time markers overlay */
 .time-markers-overlay {
   position: absolute;

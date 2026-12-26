@@ -78,6 +78,7 @@
         <button id="btn-follow" class="btn btn-toggle active" title="Auto-scroll score to follow playback">Auto-Follow</button>
         <button id="btn-time-markers" class="btn btn-toggle active" title="Show or hide song timestamps on the score">Time Markers</button>
         <button id="btn-chord-hud" class="btn btn-toggle active" title="Show or hide the Play-Along Chord HUD & piano keyboard">🎹 Chords</button>
+        <button id="btn-note-names" class="btn btn-toggle" title="Show or hide note letter names inside noteheads">♪ Notes</button>
         <button id="btn-theme" class="btn btn-toggle" title="Switch sheet music between Midnight Dark and Classic Paper">Theme: Midnight</button>
       </div>
     </div>
@@ -154,6 +155,7 @@
         <div id="score-stage" class="score-stage theme-dark">
           <div id="osmd-container"></div>
           <div id="time-markers-overlay" class="time-markers-overlay"></div>
+          <div id="note-tooltip" class="note-tooltip hidden" role="tooltip" aria-hidden="true"></div>
           <div id="playhead-overlay" class="playhead-overlay" aria-hidden="true">
             <div id="measure-highlight" class="measure-highlight">
               <span id="playhead-tag" class="playhead-tag">m. 1</span>

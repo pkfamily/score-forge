@@ -12,6 +12,7 @@
   "coverAlt": "Life is Like a Song (歲月如歌) Chinese ink-wash watercolor album artwork showing a lone traveler walking along a curved path of weathered stepping-stones and glowing floating lanterns across a misty twilight bay beneath golden-amber and indigo clouds",
   "defaultBpm": 70,
   "bpmRange": [45, 110],
+  "defaultNoteNames": true,
   "timeSig": "4/4",
   "keyLabel": "E♭ major → E major (3♭ → 4♯)",
   "keyFifths": -3,
