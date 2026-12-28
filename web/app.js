@@ -48,6 +48,8 @@ const state = {
   showChordHud: true,
   showNoteNames: false,
   hoveredNoteHit: null,
+  hoveredLyricGroup: null,
+  hoveredLyricEls: [],
   measureBoxes: new Map(),
   timeMarkerEntries: [],
   chordEvents: [],
@@ -646,23 +648,171 @@ function setShowNoteNames(show) {
   }
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function annotateLyricGlosses() {
+  const glossData = state.timeline?.lyricGlosses;
+  if (!glossData || !Array.isArray(glossData.syllables) || !glossData.syllables.length) return;
+
+  const svgs = Array.from(els.osmdContainer.querySelectorAll('svg'));
+  if (!svgs.length) return;
+
+  const syllables = glossData.syllables;
+  const usePinyin = state.lyricMode === 'pinyin';
+  let sylIdx = 0;
+
+  for (const svg of svgs) {
+    svg.querySelectorAll('g.sf-lyric-hits-layer').forEach((n) => n.remove());
+    const hitsGroup = document.createElementNS(SVG_NS, 'g');
+    hitsGroup.setAttribute('class', 'sf-lyric-hits-layer');
+    svg.appendChild(hitsGroup);
+
+    const texts = svg.querySelectorAll('text');
+    for (const t of texts) {
+      if (sylIdx >= syllables.length) break;
+      if (
+        t.classList.contains('sf-title') ||
+        t.classList.contains('sf-chord') ||
+        t.classList.contains('sf-note-name')
+      ) {
+        continue;
+      }
+      const fontSize = parseFloat(t.getAttribute('font-size') || '0');
+      if (fontSize >= 22) continue;
+
+      const content = (t.textContent || '').trim();
+      const syl = syllables[sylIdx];
+      const expected = usePinyin ? syl.py : syl.zh;
+      if (content !== expected) continue;
+
+      t.classList.add('sf-lyric-gloss');
+      t.dataset.lyricGroup = String(syl.g);
+      t.dataset.lyricIdx = String(sylIdx);
+
+      const bb = getSvgBoxInRoot(svg, t);
+      if (bb && bb.width > 0 && bb.height > 0) {
+        const hit = document.createElementNS(SVG_NS, 'rect');
+        hit.setAttribute('x', (bb.x - 4).toFixed(2));
+        hit.setAttribute('y', (bb.y - 3).toFixed(2));
+        hit.setAttribute('width', (bb.width + 8).toFixed(2));
+        hit.setAttribute('height', (bb.height + 6).toFixed(2));
+        hit.setAttribute('rx', '4');
+        hit.setAttribute('ry', '4');
+        hit.setAttribute('class', 'sf-lyric-hit');
+        hit.dataset.lyricGroup = String(syl.g);
+        hit.dataset.lyricIdx = String(sylIdx);
+        hitsGroup.appendChild(hit);
+      }
+      sylIdx++;
+    }
+  }
+}
+
+function clearHoveredLyricGroup() {
+  if (state.hoveredLyricEls.length) {
+    for (const el of state.hoveredLyricEls) {
+      el.classList.remove('is-hovered');
+    }
+    state.hoveredLyricEls = [];
+  }
+  state.hoveredLyricGroup = null;
+}
+
 function hideNoteTooltip() {
   if (state.hoveredNoteHit) {
     state.hoveredNoteHit.classList.remove('is-hovered');
     state.hoveredNoteHit = null;
   }
+  clearHoveredLyricGroup();
   if (els.noteTooltip) {
     els.noteTooltip.classList.add('hidden');
+    els.noteTooltip.classList.remove('is-lyric-gloss');
     els.noteTooltip.setAttribute('aria-hidden', 'true');
   }
 }
 
 function handleNoteHover(e) {
   const target = e.target;
-  if (!(target instanceof Element) || !target.classList.contains('sf-note-hit')) {
-    if (state.hoveredNoteHit) hideNoteTooltip();
+  if (!(target instanceof Element)) {
+    if (state.hoveredNoteHit || state.hoveredLyricGroup !== null) hideNoteTooltip();
     return;
   }
+
+  if (target.classList.contains('sf-lyric-hit')) {
+    if (state.hoveredNoteHit) {
+      state.hoveredNoteHit.classList.remove('is-hovered');
+      state.hoveredNoteHit = null;
+    }
+    const groupId = Number(target.dataset.lyricGroup);
+    const phrase = state.timeline?.lyricGlosses?.phrases?.[groupId];
+    if (!phrase) {
+      hideNoteTooltip();
+      return;
+    }
+
+    if (state.hoveredLyricGroup !== groupId) {
+      clearHoveredLyricGroup();
+      state.hoveredLyricGroup = groupId;
+      const groupEls = els.osmdContainer.querySelectorAll(
+        `.sf-lyric-hit[data-lyric-group="${groupId}"], .sf-lyric-gloss[data-lyric-group="${groupId}"]`
+      );
+      state.hoveredLyricEls = Array.from(groupEls);
+      for (const el of state.hoveredLyricEls) {
+        el.classList.add('is-hovered');
+      }
+
+      if (els.noteTooltip) {
+        els.noteTooltip.classList.add('is-lyric-gloss');
+        els.noteTooltip.innerHTML =
+          `<div class="lyric-tip-top">` +
+          `<span class="lyric-tip-zh">${escapeHtml(phrase.zh)}</span>` +
+          `<span class="lyric-tip-py">${escapeHtml(phrase.py)}</span>` +
+          `</div>` +
+          `<div class="lyric-tip-en">${escapeHtml(phrase.en)}</div>`;
+        els.noteTooltip.classList.remove('hidden');
+        els.noteTooltip.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    if (els.noteTooltip && els.scoreStage) {
+      const stageRect = els.scoreStage.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const hitRects = state.hoveredLyricEls
+        .filter((el) => el.classList.contains('sf-lyric-hit'))
+        .map((el) => el.getBoundingClientRect());
+      const sameRowRects = hitRects.filter((r) => Math.abs(r.top - targetRect.top) < 18);
+      const anchorLeft = sameRowRects.length
+        ? Math.min(...sameRowRects.map((r) => r.left))
+        : targetRect.left;
+      const anchorRight = sameRowRects.length
+        ? Math.max(...sameRowRects.map((r) => r.right))
+        : targetRect.right;
+      const anchorTop = sameRowRects.length
+        ? Math.min(...sameRowRects.map((r) => r.top))
+        : targetRect.top;
+
+      let left = (anchorLeft + anchorRight) / 2 - stageRect.left;
+      const tipHalfW = Math.max(80, els.noteTooltip.offsetWidth / 2);
+      left = Math.max(tipHalfW + 8, Math.min(stageRect.width - tipHalfW - 8, left));
+      const top = anchorTop - stageRect.top - 8;
+      els.noteTooltip.style.left = `${left.toFixed(1)}px`;
+      els.noteTooltip.style.top = `${top.toFixed(1)}px`;
+    }
+    return;
+  }
+
+  if (!target.classList.contains('sf-note-hit')) {
+    if (state.hoveredNoteHit || state.hoveredLyricGroup !== null) hideNoteTooltip();
+    return;
+  }
+
+  clearHoveredLyricGroup();
 
   if (state.hoveredNoteHit !== target) {
     if (state.hoveredNoteHit) state.hoveredNoteHit.classList.remove('is-hovered');
@@ -670,6 +820,7 @@ function handleNoteHover(e) {
     target.classList.add('is-hovered');
 
     if (els.noteTooltip) {
+      els.noteTooltip.classList.remove('is-lyric-gloss');
       const pitch = target.dataset.pitch || '';
       const part = target.dataset.part || '';
       const measure = target.dataset.measure || '';
@@ -724,6 +875,7 @@ function annotateRenderedSvg() {
     }
   }
   annotateNoteNames();
+  annotateLyricGlosses();
 }
 
 function computeMeasureBoxes() {

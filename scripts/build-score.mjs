@@ -1561,6 +1561,80 @@ function writeIfChanged(filePath, content) {
   return true;
 }
 
+function loadLyricGlosses(trackDir, track, measures) {
+  const glossPath = path.join(trackDir, 'lyrics-gloss.json');
+  if (!fs.existsSync(glossPath)) return null;
+  const raw = JSON.parse(fs.readFileSync(glossPath, 'utf8'));
+  const phrasesIn = Array.isArray(raw?.phrases) ? raw.phrases : [];
+  if (!phrasesIn.length) return null;
+
+  const expected = [];
+  for (const m of measures) {
+    for (const part of track.parts) {
+      const partData = m.parts?.[part.key];
+      if (!partData || partData === 'rest') continue;
+      const evLists = Array.isArray(partData)
+        ? [partData]
+        : [partData.v1, partData.v2, partData.rh, partData.lh].filter(Array.isArray);
+      for (const evs of evLists) {
+        for (const ev of evs) {
+          if (ev.lyric) {
+            expected.push({
+              measure: m.number,
+              zh: String(ev.lyric).trim(),
+              py: ev.lyricPinyin ? String(ev.lyricPinyin).trim() : '',
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const phrases = [];
+  const syllables = [];
+  let idx = 0;
+
+  for (let g = 0; g < phrasesIn.length; g++) {
+    const p = phrasesIn[g];
+    const chars = [...String(p.zh || '')];
+    const pys = String(p.py || '').trim().split(/\s+/).filter(Boolean);
+    if (chars.length !== pys.length) {
+      throw new Error(
+        `lyrics-gloss.json phrase #${g} ("${p.zh}") has ${chars.length} chars vs ${pys.length} jyutping syllables`
+      );
+    }
+    phrases.push({
+      zh: String(p.zh),
+      py: pys.join(' '),
+      en: String(p.en || '').trim(),
+    });
+    for (let i = 0; i < chars.length; i++) {
+      if (idx >= expected.length) {
+        throw new Error(`lyrics-gloss.json has more syllables than measures.json (at phrase "${p.zh}")`);
+      }
+      const exp = expected[idx];
+      if (exp.zh !== chars[i]) {
+        throw new Error(
+          `lyrics-gloss.json mismatch at syllable #${idx} (m.${exp.measure}): expected "${exp.zh}", got "${chars[i]}" in "${p.zh}"`
+        );
+      }
+      if (exp.py && exp.py !== pys[i]) {
+        throw new Error(
+          `lyrics-gloss.json jyutping mismatch at syllable #${idx} (m.${exp.measure}, "${exp.zh}"): expected "${exp.py}", got "${pys[i]}"`
+        );
+      }
+      syllables.push({ zh: chars[i], py: pys[i], g });
+      idx++;
+    }
+  }
+
+  if (idx !== expected.length) {
+    throw new Error(`lyrics-gloss.json covered ${idx} syllables, expected ${expected.length}`);
+  }
+
+  return { phrases, syllables };
+}
+
 function buildTrack(slug) {
   const trackDir = path.join(DATA_DIR, slug);
   const track = JSON.parse(fs.readFileSync(path.join(trackDir, 'track.json'), 'utf8'));
@@ -1630,6 +1704,13 @@ function buildTrack(slug) {
   }
 
   const timeline = buildTimeline(track, measures, helpers);
+  const lyricGlosses = loadLyricGlosses(trackDir, track, measures);
+  if (lyricGlosses) {
+    timeline.lyricGlosses = lyricGlosses;
+    console.log(
+      `Validated lyrics-gloss.json (${lyricGlosses.phrases.length} phrases, ${lyricGlosses.syllables.length} syllables)`
+    );
+  }
   const timelinePath = path.join(trackOutDir, 'timeline.json');
   writeIfChanged(timelinePath, JSON.stringify(timeline));
   const durationSec = (timeline.totalBeats / track.defaultBpm) * 60;

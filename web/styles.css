@@ -1049,6 +1049,63 @@ body.theme-light-mode .chord-next-bar {
   stroke: var(--accent);
 }
 
+/* Interactive lyric gloss hit targets & combined-phrase highlight */
+#osmd-container svg rect.sf-lyric-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.25;
+  cursor: pointer;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+#osmd-container svg rect.sf-lyric-hit.is-hovered {
+  fill: rgba(94, 234, 212, 0.18);
+  stroke: rgba(94, 234, 212, 0.72);
+}
+
+.score-stage.theme-light #osmd-container svg rect.sf-lyric-hit.is-hovered {
+  fill: rgba(255, 77, 141, 0.14);
+  stroke: rgba(255, 77, 141, 0.65);
+}
+
+/* Rich lyric gloss tooltip variant */
+.note-tooltip.is-lyric-gloss {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 7px 11px;
+  max-width: 280px;
+  white-space: normal;
+}
+
+.lyric-tip-top {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.lyric-tip-zh {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+}
+
+.lyric-tip-py {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.01em;
+}
+
+.lyric-tip-en {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
 /* Floating note pitch tooltip */
 .note-tooltip {
   position: absolute;
