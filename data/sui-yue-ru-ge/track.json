@@ -13,6 +13,10 @@
   "defaultBpm": 70,
   "bpmRange": [45, 110],
   "defaultNoteNames": true,
+  "lyricLabels": {
+    "native": "中文",
+    "roman": "Jyutping"
+  },
   "timeSig": "4/4",
   "keyLabel": "E♭ major → E major (3♭ → 4♯)",
   "keyFifths": -3,

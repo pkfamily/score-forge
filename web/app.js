@@ -2383,13 +2383,19 @@ async function switchScoreMode(mode) {
 
 function syncLyricModeUI() {
   const hasPinyin = Boolean(CURRENT_TRACK?.hasPinyinLyrics);
+  const nativeLabel = CURRENT_TRACK?.lyricLabels?.native || '中文';
+  const romanLabel = CURRENT_TRACK?.lyricLabels?.roman || 'Pinyin';
   if (els.lyricModeSwitch) {
     els.lyricModeSwitch.classList.toggle('hidden', !hasPinyin);
   }
   if (els.btnLyricsZh) {
+    els.btnLyricsZh.textContent = nativeLabel;
+    els.btnLyricsZh.title = `Show ${nativeLabel} lyrics`;
     els.btnLyricsZh.classList.toggle('active', state.lyricMode !== 'pinyin');
   }
   if (els.btnLyricsPinyin) {
+    els.btnLyricsPinyin.textContent = romanLabel;
+    els.btnLyricsPinyin.title = `Show ${romanLabel} lyrics`;
     els.btnLyricsPinyin.classList.toggle('active', state.lyricMode === 'pinyin');
   }
 }
@@ -2848,9 +2854,14 @@ async function init() {
   }
 
   const requestedLyrics = params.get('lyrics');
-  if (CURRENT_TRACK?.hasPinyinLyrics && (requestedLyrics === 'pinyin' || requestedLyrics === 'zh')) {
-    state.lyricMode = requestedLyrics;
-    syncLyricModeUI();
+  if (CURRENT_TRACK?.hasPinyinLyrics) {
+    if (requestedLyrics === 'pinyin' || requestedLyrics === 'roman') {
+      state.lyricMode = 'pinyin';
+      syncLyricModeUI();
+    } else if (requestedLyrics === 'zh' || requestedLyrics === 'native') {
+      state.lyricMode = 'zh';
+      syncLyricModeUI();
+    }
   }
 
   const initialMode = params.get('mode') === 'tab' || requestedTuning || requestedTabOct !== null ? 'tab' : 'full';

@@ -17,6 +17,7 @@
       ],
       "defaultNoteNames": false,
       "hasPinyinLyrics": false,
+      "lyricLabels": null,
       "timeSig": "4/4",
       "keyLabel": "E♭ minor / G♭ major (6♭)",
       "tabTuningLabel": "E A D G B E (Standard)",
@@ -131,6 +132,7 @@
       ],
       "defaultNoteNames": false,
       "hasPinyinLyrics": false,
+      "lyricLabels": null,
       "timeSig": "4/4",
       "keyLabel": "F♯ major / D♯ minor (6♯)",
       "tabTuningLabel": "G♯ D♯ G♯ C♯ F♯ A♯ D♯ (7-String Drop G♯)",
@@ -266,6 +268,10 @@
       ],
       "defaultNoteNames": true,
       "hasPinyinLyrics": true,
+      "lyricLabels": {
+        "native": "中文",
+        "roman": "Jyutping"
+      },
       "timeSig": "4/4",
       "keyLabel": "E♭ major → E major (3♭ → 4♯)",
       "tabTuningLabel": "E A D G B E (Standard)",

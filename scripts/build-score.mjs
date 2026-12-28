@@ -443,8 +443,9 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
               lines.push(`        <lyric number="1"><syllabic>${syllabic}</syllabic><text>${escapeXml(text)}</text></lyric>`);
             }
           }
-          if (idx === 0 && ev.lyricPinyin) {
-            const pinyinText = String(ev.lyricPinyin).trim();
+          const romanLyric = ev.lyricRoman || ev.lyricPinyin;
+          if (idx === 0 && romanLyric) {
+            const pinyinText = String(romanLyric).trim();
             if (pinyinText.length > 0) {
               lines.push(`        <lyric number="2"><syllabic>single</syllabic><text>${escapeXml(pinyinText)}</text></lyric>`);
             }
@@ -817,6 +818,7 @@ function buildTimeline(track, measures, helpers) {
                   continue;
                 }
               }
+              const romanLyric = ev.lyricRoman || ev.lyricPinyin || null;
               trackNotes[part.key].push({
                 midi,
                 startBeat: localBeat,
@@ -824,7 +826,7 @@ function buildTimeline(track, measures, helpers) {
                 velocity: ev.tech === 'P' ? Math.min(120, velocity + 16) : velocity,
                 tech: ev.tech || null,
                 lyric: ev.lyric || null,
-                ...(ev.lyricPinyin ? { lyricPinyin: ev.lyricPinyin } : {}),
+                ...(romanLyric ? { lyricPinyin: romanLyric } : {}),
                 measureNumber: m.number,
               });
             }
@@ -855,6 +857,7 @@ function buildTimeline(track, measures, helpers) {
     bpmRange: track.bpmRange || [70, 180],
     defaultNoteNames: Boolean(track.defaultNoteNames),
     hasPinyinLyrics: Object.values(trackNotes).some((notes) => notes.some((n) => Boolean(n.lyricPinyin))),
+    lyricLabels: track.lyricLabels || null,
     timeSig: track.timeSig || '4/4',
     keyLabel: track.keyLabel,
     tabTuningLabel: track.tabTuningLabel,
@@ -1211,8 +1214,9 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
             lines.push(`        <lyric number="1"><syllabic>${syllabic}</syllabic><text>${escapeXml(text)}</text></lyric>`);
           }
         }
-        if (idx === 0 && ev.lyricPinyin) {
-          const pinyinText = String(ev.lyricPinyin).trim();
+        const romanLyric = ev.lyricRoman || ev.lyricPinyin;
+        if (idx === 0 && romanLyric) {
+          const pinyinText = String(romanLyric).trim();
           if (pinyinText.length > 0) {
             lines.push(`        <lyric number="2"><syllabic>single</syllabic><text>${escapeXml(pinyinText)}</text></lyric>`);
           }
@@ -1579,10 +1583,11 @@ function loadLyricGlosses(trackDir, track, measures) {
       for (const evs of evLists) {
         for (const ev of evs) {
           if (ev.lyric) {
+            const romanVal = ev.lyricRoman || ev.lyricPinyin;
             expected.push({
               measure: m.number,
               zh: String(ev.lyric).trim(),
-              py: ev.lyricPinyin ? String(ev.lyricPinyin).trim() : '',
+              py: romanVal ? String(romanVal).trim() : '',
             });
           }
         }
@@ -1596,34 +1601,37 @@ function loadLyricGlosses(trackDir, track, measures) {
 
   for (let g = 0; g < phrasesIn.length; g++) {
     const p = phrasesIn[g];
-    const chars = [...String(p.zh || '')];
-    const pys = String(p.py || '').trim().split(/\s+/).filter(Boolean);
-    if (chars.length !== pys.length) {
+    const nativeText = String(p.native ?? p.zh ?? '');
+    const tokens = Array.isArray(p.tokens)
+      ? p.tokens.map((t) => String(t).trim()).filter(Boolean)
+      : [...nativeText];
+    const pys = String(p.roman ?? p.py ?? '').trim().split(/\s+/).filter(Boolean);
+    if (tokens.length !== pys.length) {
       throw new Error(
-        `lyrics-gloss.json phrase #${g} ("${p.zh}") has ${chars.length} chars vs ${pys.length} jyutping syllables`
+        `lyrics-gloss.json phrase #${g} ("${nativeText}") has ${tokens.length} tokens vs ${pys.length} romanized syllables`
       );
     }
     phrases.push({
-      zh: String(p.zh),
+      zh: nativeText,
       py: pys.join(' '),
       en: String(p.en || '').trim(),
     });
-    for (let i = 0; i < chars.length; i++) {
+    for (let i = 0; i < tokens.length; i++) {
       if (idx >= expected.length) {
-        throw new Error(`lyrics-gloss.json has more syllables than measures.json (at phrase "${p.zh}")`);
+        throw new Error(`lyrics-gloss.json has more syllables than measures.json (at phrase "${nativeText}")`);
       }
       const exp = expected[idx];
-      if (exp.zh !== chars[i]) {
+      if (exp.zh !== tokens[i]) {
         throw new Error(
-          `lyrics-gloss.json mismatch at syllable #${idx} (m.${exp.measure}): expected "${exp.zh}", got "${chars[i]}" in "${p.zh}"`
+          `lyrics-gloss.json mismatch at syllable #${idx} (m.${exp.measure}): expected "${exp.zh}", got "${tokens[i]}" in "${nativeText}"`
         );
       }
       if (exp.py && exp.py !== pys[i]) {
         throw new Error(
-          `lyrics-gloss.json jyutping mismatch at syllable #${idx} (m.${exp.measure}, "${exp.zh}"): expected "${exp.py}", got "${pys[i]}"`
+          `lyrics-gloss.json romanization mismatch at syllable #${idx} (m.${exp.measure}, "${exp.zh}"): expected "${exp.py}", got "${pys[i]}"`
         );
       }
-      syllables.push({ zh: chars[i], py: pys[i], g });
+      syllables.push({ zh: tokens[i], py: pys[i], g });
       idx++;
     }
   }
@@ -1743,6 +1751,7 @@ function buildTrack(slug) {
     bpmRange: track.bpmRange || [70, 180],
     defaultNoteNames: Boolean(track.defaultNoteNames),
     hasPinyinLyrics: Boolean(timeline.hasPinyinLyrics),
+    lyricLabels: track.lyricLabels || null,
     timeSig: track.timeSig || '4/4',
     keyLabel: track.keyLabel,
     tabTuningLabel: track.tabTuningLabel,
