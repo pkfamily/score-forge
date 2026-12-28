@@ -263,7 +263,8 @@ body {
 }
 
 .tab-tuning-select.hidden,
-.tab-octave-control.hidden {
+.tab-octave-control.hidden,
+.lyric-mode-switch.hidden {
   display: none;
 }
 

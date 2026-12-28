@@ -443,6 +443,12 @@ function renderVoiceEvents(events, part, voiceNum, measureChords, isFirstVoice, 
               lines.push(`        <lyric number="1"><syllabic>${syllabic}</syllabic><text>${escapeXml(text)}</text></lyric>`);
             }
           }
+          if (idx === 0 && ev.lyricPinyin) {
+            const pinyinText = String(ev.lyricPinyin).trim();
+            if (pinyinText.length > 0) {
+              lines.push(`        <lyric number="2"><syllabic>single</syllabic><text>${escapeXml(pinyinText)}</text></lyric>`);
+            }
+          }
           lines.push(`      </note>`);
         });
       }
@@ -818,6 +824,7 @@ function buildTimeline(track, measures, helpers) {
                 velocity: ev.tech === 'P' ? Math.min(120, velocity + 16) : velocity,
                 tech: ev.tech || null,
                 lyric: ev.lyric || null,
+                ...(ev.lyricPinyin ? { lyricPinyin: ev.lyricPinyin } : {}),
                 measureNumber: m.number,
               });
             }
@@ -847,6 +854,7 @@ function buildTimeline(track, measures, helpers) {
     defaultBpm: track.defaultBpm,
     bpmRange: track.bpmRange || [70, 180],
     defaultNoteNames: Boolean(track.defaultNoteNames),
+    hasPinyinLyrics: Object.values(trackNotes).some((notes) => notes.some((n) => Boolean(n.lyricPinyin))),
     timeSig: track.timeSig || '4/4',
     keyLabel: track.keyLabel,
     tabTuningLabel: track.tabTuningLabel,
@@ -1201,6 +1209,12 @@ function renderTabVoiceEvents(mappedEvents, part, voiceNum, measureChords, isFir
             else if (startsDash || lyricState === 'begin' || lyricState === 'middle') syllabic = 'end';
             lyricState = syllabic;
             lines.push(`        <lyric number="1"><syllabic>${syllabic}</syllabic><text>${escapeXml(text)}</text></lyric>`);
+          }
+        }
+        if (idx === 0 && ev.lyricPinyin) {
+          const pinyinText = String(ev.lyricPinyin).trim();
+          if (pinyinText.length > 0) {
+            lines.push(`        <lyric number="2"><syllabic>single</syllabic><text>${escapeXml(pinyinText)}</text></lyric>`);
           }
         }
         lines.push(`      </note>`);
@@ -1647,6 +1661,7 @@ function buildTrack(slug) {
     defaultBpm: track.defaultBpm,
     bpmRange: track.bpmRange || [70, 180],
     defaultNoteNames: Boolean(track.defaultNoteNames),
+    hasPinyinLyrics: Boolean(timeline.hasPinyinLyrics),
     timeSig: track.timeSig || '4/4',
     keyLabel: track.keyLabel,
     tabTuningLabel: track.tabTuningLabel,

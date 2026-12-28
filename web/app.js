@@ -35,6 +35,7 @@ const state = {
   rafId: null,
   theme: 'dark',
   scoreMode: 'full',
+  lyricMode: 'zh',
   tabTuningId: 'default',
   tabOctaveShift: 0,
   osmdLoadedMode: 'full',
@@ -107,6 +108,9 @@ const els = {
   btnTabOctDown: document.getElementById('btn-tab-oct-down'),
   btnTabOctReset: document.getElementById('btn-tab-oct-reset'),
   btnTabOctUp: document.getElementById('btn-tab-oct-up'),
+  lyricModeSwitch: document.getElementById('lyric-mode-switch'),
+  btnLyricsZh: document.getElementById('btn-lyrics-zh'),
+  btnLyricsPinyin: document.getElementById('btn-lyrics-pinyin'),
   btnFollow: document.getElementById('btn-follow'),
   btnTimeMarkers: document.getElementById('btn-time-markers'),
   btnChordHud: document.getElementById('btn-chord-hud'),
@@ -1492,10 +1496,24 @@ function getRawTabCacheKey(tuningId = state.tabTuningId) {
   return `rawTab:${tuningId || 'default'}`;
 }
 
-function getScoreKey(mode = state.scoreMode, tuningId = state.tabTuningId, tabOct = state.tabOctaveShift) {
-  if (mode !== 'tab') return 'full';
+function applyLyricModeToXml(xml, lyricMode = state.lyricMode) {
+  if (!xml || !xml.includes('<lyric number="2">')) return xml;
+  if (lyricMode === 'pinyin') {
+    return xml.replace(/<lyric number="1">[\s\S]*?<\/lyric>\s*<lyric number="2">/g, '<lyric number="1">');
+  }
+  return xml.replace(/\s*<lyric number="2">[\s\S]*?<\/lyric>/g, '');
+}
+
+function getScoreKey(
+  mode = state.scoreMode,
+  tuningId = state.tabTuningId,
+  tabOct = state.tabOctaveShift,
+  lyricMode = state.lyricMode
+) {
+  const lyrSuffix = CURRENT_TRACK?.hasPinyinLyrics ? `:lyr-${lyricMode || 'zh'}` : '';
+  if (mode !== 'tab') return `full${lyrSuffix}`;
   const oct = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Number(tabOct) || 0));
-  return `tab:${tuningId || 'default'}:oct${oct}`;
+  return `tab:${tuningId || 'default'}:oct${oct}${lyrSuffix}`;
 }
 
 function solveTabChordFingering(midiNotes, anchorFret, homeFret, tuning) {
@@ -1727,14 +1745,22 @@ function setTabOctaveShift(nextOct) {
   }
 }
 
-async function getXmlForScoreMode(mode, tuningId = state.tabTuningId, tabOct = state.tabOctaveShift) {
-  const targetKey = getScoreKey(mode, tuningId, tabOct);
+async function getXmlForScoreMode(
+  mode,
+  tuningId = state.tabTuningId,
+  tabOct = state.tabOctaveShift,
+  lyricMode = state.lyricMode
+) {
+  const targetKey = getScoreKey(mode, tuningId, tabOct, lyricMode);
   if (state.xmlCache[targetKey]) return state.xmlCache[targetKey];
 
   if (mode !== 'tab') {
-    const res = await fetch(SCORE_URLS.full);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
+    if (!state.xmlCache['raw:full']) {
+      const res = await fetch(SCORE_URLS.full);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.xmlCache['raw:full'] = await res.text();
+    }
+    const text = applyLyricModeToXml(state.xmlCache['raw:full'], lyricMode);
     state.xmlCache[targetKey] = text;
     return text;
   }
@@ -1747,7 +1773,8 @@ async function getXmlForScoreMode(mode, tuningId = state.tabTuningId, tabOct = s
   }
 
   const oct = Math.max(TAB_OCTAVE_MIN, Math.min(TAB_OCTAVE_MAX, Number(tabOct) || 0));
-  const xml = oct === 0 ? state.xmlCache[rawKey] : transposeTabMusicXml(state.xmlCache[rawKey], oct);
+  const transposed = oct === 0 ? state.xmlCache[rawKey] : transposeTabMusicXml(state.xmlCache[rawKey], oct);
+  const xml = applyLyricModeToXml(transposed, lyricMode);
   state.xmlCache[targetKey] = xml;
   return xml;
 }
@@ -2202,6 +2229,58 @@ async function switchScoreMode(mode) {
   }
 }
 
+function syncLyricModeUI() {
+  const hasPinyin = Boolean(CURRENT_TRACK?.hasPinyinLyrics);
+  if (els.lyricModeSwitch) {
+    els.lyricModeSwitch.classList.toggle('hidden', !hasPinyin);
+  }
+  if (els.btnLyricsZh) {
+    els.btnLyricsZh.classList.toggle('active', state.lyricMode !== 'pinyin');
+  }
+  if (els.btnLyricsPinyin) {
+    els.btnLyricsPinyin.classList.toggle('active', state.lyricMode === 'pinyin');
+  }
+}
+
+async function switchLyricMode(nextMode) {
+  if (nextMode !== 'zh' && nextMode !== 'pinyin') return;
+  if (!CURRENT_TRACK?.hasPinyinLyrics) return;
+  if (state.lyricMode === nextMode) return;
+  const seq = ++modeSwitchSeq;
+  state.lyricMode = nextMode;
+  syncLyricModeUI();
+  if (!state.osmd) return;
+
+  const cacheKey = getRenderCacheKey();
+  if (state.renderCache.has(cacheKey)) {
+    state.lastScrolledSystemY = null;
+    state.lastHighlightedMeasure = null;
+    restoreFromRenderCache(cacheKey);
+    return;
+  }
+
+  try {
+    const targetScoreKey = getScoreKey(state.scoreMode, state.tabTuningId, state.tabOctaveShift, nextMode);
+    els.scoreStatus.textContent =
+      nextMode === 'pinyin' ? 'Switching to Pinyin lyrics...' : 'Switching to Chinese lyrics...';
+    els.scoreStatus.style.display = 'block';
+    const xmlText = await getXmlForScoreMode(state.scoreMode, state.tabTuningId, state.tabOctaveShift, nextMode);
+    if (seq !== modeSwitchSeq) return;
+    state.lastScrolledSystemY = null;
+    state.lastHighlightedMeasure = null;
+    state.activeCacheKey = null;
+    createOSMDInstance();
+    await state.osmd.load(xmlText);
+    if (seq !== modeSwitchSeq) return;
+    state.osmdLoadedMode = targetScoreKey;
+    els.scoreStatus.style.display = 'none';
+    await renderScore({ skipCache: true });
+  } catch (err) {
+    els.scoreStatus.textContent = `Error switching lyrics: ${err.message}`;
+    console.error(err);
+  }
+}
+
 function handleScoreClick(e) {
   if (!state.timeline || !state.measureBoxes.size) return;
   const stageRect = els.scoreStage.getBoundingClientRect();
@@ -2264,6 +2343,8 @@ function applyTrackMetadataToDOM(track, catalogTracks) {
   state.visibleParts = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, true]));
   state.volumes = Object.fromEntries(INSTRUMENTS.map((i) => [i.key, i.vol]));
   state.bpm = BASE_BPM;
+  state.lyricMode = 'zh';
+  syncLyricModeUI();
   setShowNoteNames(Boolean(track.defaultNoteNames));
 
   document.title = `${track.title} — Score Forge Studio`;
@@ -2455,6 +2536,17 @@ async function init() {
     });
   }
 
+  if (els.btnLyricsZh) {
+    els.btnLyricsZh.addEventListener('click', () => {
+      switchLyricMode('zh');
+    });
+  }
+  if (els.btnLyricsPinyin) {
+    els.btnLyricsPinyin.addEventListener('click', () => {
+      switchLyricMode('pinyin');
+    });
+  }
+
   if (els.chordHudNext) {
     els.chordHudNext.addEventListener('click', () => {
       if (state.nextChordBeat == null) return;
@@ -2603,6 +2695,12 @@ async function init() {
     setShowNoteNames(false);
   }
 
+  const requestedLyrics = params.get('lyrics');
+  if (CURRENT_TRACK?.hasPinyinLyrics && (requestedLyrics === 'pinyin' || requestedLyrics === 'zh')) {
+    state.lyricMode = requestedLyrics;
+    syncLyricModeUI();
+  }
+
   const initialMode = params.get('mode') === 'tab' || requestedTuning || requestedTabOct !== null ? 'tab' : 'full';
   const isolateKey = params.get('isolate');
   const initialBeatParam = params.get('beat');
@@ -2647,7 +2745,10 @@ async function init() {
       if (state.tabOctaveShift !== 0) {
         xmlText = transposeTabMusicXml(rawXmlText, state.tabOctaveShift);
       }
+    } else {
+      state.xmlCache['raw:full'] = rawXmlText;
     }
+    xmlText = applyLyricModeToXml(xmlText, state.lyricMode);
     state.xmlCache[initialScoreKey] = xmlText;
     if (window.opensheetmusicdisplay) {
       state.zoom = getDefaultZoomForViewport();

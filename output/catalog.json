@@ -16,6 +16,7 @@
         180
       ],
       "defaultNoteNames": false,
+      "hasPinyinLyrics": false,
       "timeSig": "4/4",
       "keyLabel": "E♭ minor / G♭ major (6♭)",
       "tabTuningLabel": "E A D G B E (Standard)",
@@ -129,6 +130,7 @@
         210
       ],
       "defaultNoteNames": false,
+      "hasPinyinLyrics": false,
       "timeSig": "4/4",
       "keyLabel": "F♯ major / D♯ minor (6♯)",
       "tabTuningLabel": "G♯ D♯ G♯ C♯ F♯ A♯ D♯ (7-String Drop G♯)",
@@ -263,6 +265,7 @@
         110
       ],
       "defaultNoteNames": true,
+      "hasPinyinLyrics": true,
       "timeSig": "4/4",
       "keyLabel": "E♭ major → E major (3♭ → 4♯)",
       "tabTuningLabel": "E A D G B E (Standard)",

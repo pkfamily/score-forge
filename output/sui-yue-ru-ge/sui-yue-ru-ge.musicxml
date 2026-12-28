@@ -99,6 +99,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>爱</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>oi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -110,6 +111,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>上</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>soeng5</text></lyric>
       </note>
     </measure>
     <measure number="5">
@@ -131,6 +133,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>了</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>liu5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -142,6 +145,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>看</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hon3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -153,6 +157,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>见</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gin3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -164,6 +169,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -175,6 +181,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -186,6 +193,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>何</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -204,6 +212,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -215,6 +224,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>懂</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dung2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -226,6 +236,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>谦</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>him1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -238,6 +249,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>卑</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bei1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -248,6 +260,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>去</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>heoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -259,6 +272,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>讲</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gong2</text></lyric>
       </note>
     </measure>
     <measure number="6">
@@ -278,6 +292,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>心</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sam1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -288,6 +303,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>中</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -299,6 +315,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>理</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -309,6 +326,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>想</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>soeng2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -337,6 +355,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <harmony>
         <root>
@@ -356,6 +375,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>会</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wui5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -366,6 +386,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>俗</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zuk6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -379,6 +400,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>气</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei3</text></lyric>
       </note>
     </measure>
     <measure number="7">
@@ -411,6 +433,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>犹</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -422,6 +445,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -438,6 +462,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>看</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hon3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -449,6 +474,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>得</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dak1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -460,6 +486,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>见</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gin3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -471,6 +498,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>晨</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>san4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -483,6 +511,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>曦</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei1</text></lyric>
       </note>
     </measure>
     <measure number="8">
@@ -514,6 +543,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>才</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>coi4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -525,6 +555,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>能</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nang4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -543,6 +574,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>欢</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fun1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -554,6 +586,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>天</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tin1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -565,6 +598,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>喜</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -576,6 +610,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>地</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dei6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -587,6 +622,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>抱</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>pou5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -598,6 +634,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>着</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoek6</text></lyric>
       </note>
     </measure>
     <measure number="9">
@@ -618,6 +655,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -629,6 +667,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -640,6 +679,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>每</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mui5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -651,6 +691,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>次</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ci3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -662,6 +703,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>回</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wui4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -673,6 +715,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>来</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>loi4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -691,6 +734,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>多</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>do1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -702,6 +746,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>少</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>siu2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -713,6 +758,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>惊</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ging1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -725,6 +771,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>喜</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -735,6 +782,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>也</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jaa5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -746,6 +794,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>许</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>heoi2</text></lyric>
       </note>
     </measure>
     <measure number="10">
@@ -765,6 +814,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>一</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -775,6 +825,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>生</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sang1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -786,6 +837,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>太</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>taai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -796,6 +848,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>短</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dyun2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -824,6 +877,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>陪</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>pui4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -843,6 +897,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>着</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoek6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -856,6 +911,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="11">
@@ -888,6 +944,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>情</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>cing4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -904,6 +961,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>感</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gam2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -914,6 +972,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -924,6 +983,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>若</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>joek6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -935,6 +995,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>行</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hang4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -948,6 +1009,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>李</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei5</text></lyric>
       </note>
     </measure>
     <measure number="12">
@@ -979,6 +1041,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>仍</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jing4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -990,6 +1053,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>然</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jin4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1008,6 +1072,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>沉</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>cam4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1018,6 +1083,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>重</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1028,6 +1094,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>待</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>doi6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1039,6 +1106,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1049,6 +1117,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>整</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zing2</text></lyric>
       </note>
     </measure>
     <measure number="13">
@@ -1070,6 +1139,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>理</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1081,6 +1151,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>天</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tin1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1092,6 +1163,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>气</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei3</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1109,6 +1181,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1120,6 +1193,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>似</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ci5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1130,6 +1204,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>预</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1142,6 +1217,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>期</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>kei4</text></lyric>
       </note>
     </measure>
     <measure number="14">
@@ -1172,6 +1248,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>但</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daan6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1183,6 +1260,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1202,6 +1280,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>走</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1212,6 +1291,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>总</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1230,6 +1310,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1242,6 +1323,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>飞</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fei1</text></lyric>
       </note>
     </measure>
     <measure number="15">
@@ -1271,6 +1353,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>道</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dou6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1281,6 +1364,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>别</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bit6</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1299,6 +1383,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1309,6 +1394,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1319,6 +1405,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1329,6 +1416,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>等</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dang2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1342,6 +1430,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="16">
@@ -1374,6 +1463,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1394,6 +1484,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>管</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gun2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1405,6 +1496,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1415,6 +1507,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>没</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1426,6 +1519,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1440,6 +1534,7 @@
         <dot/>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>机</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei1</text></lyric>
       </note>
     </measure>
     <measure number="17">
@@ -1472,6 +1567,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>给</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>kap1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1483,6 +1579,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1500,6 +1597,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>体</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tai2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1511,6 +1609,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>贴</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tip3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1521,6 +1620,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>入</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jap6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1533,6 +1633,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>微</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mei4</text></lyric>
       </note>
     </measure>
     <measure number="18">
@@ -1563,6 +1664,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>但</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daan6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1574,6 +1676,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1593,6 +1696,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>手</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1604,6 +1708,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1622,6 +1727,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>明</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ming4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1633,6 +1739,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>日</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jat6</text></lyric>
       </note>
     </measure>
     <measure number="19">
@@ -1651,6 +1758,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>便</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bin6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1662,6 +1770,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1674,6 +1783,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>远</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1684,6 +1794,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>离</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1700,6 +1811,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>愿</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1711,6 +1823,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1721,6 +1834,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1732,6 +1846,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>以</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ji5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1743,6 +1858,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>留</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lau4</text></lyric>
       </note>
     </measure>
     <measure number="20">
@@ -1761,6 +1877,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>下</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>haa6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1771,6 +1888,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>共</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gung6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1782,6 +1900,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1792,6 +1911,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>曾</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>cang4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -1810,6 +1930,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>愉</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1821,6 +1942,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>快</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>faai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1831,6 +1953,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>的</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dik1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1841,6 +1964,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>忆</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jik1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1854,6 +1978,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>记</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei3</text></lyric>
       </note>
     </measure>
     <measure number="21">
@@ -1919,6 +2044,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>当</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dong1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1930,6 +2056,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>世</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1940,6 +2067,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>事</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>si6</text></lyric>
       </note>
     </measure>
     <measure number="22">
@@ -1959,6 +2087,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1969,6 +2098,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>没</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1980,6 +2110,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>完</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -1991,6 +2122,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>美</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2002,6 +2134,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2013,6 +2146,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>远</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2023,6 +2157,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>在</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi6</text></lyric>
       </note>
     </measure>
     <measure number="23">
@@ -2043,6 +2178,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>岁</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>seoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2053,6 +2189,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>月</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2064,6 +2201,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2074,6 +2212,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>歌</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>go1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2085,6 +2224,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>中</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2095,6 +2235,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>找</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zaau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2117,6 +2258,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="24">
@@ -2256,6 +2398,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2267,6 +2410,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>见</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gin3</text></lyric>
       </note>
     </measure>
     <measure number="28">
@@ -2288,6 +2432,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>了</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>liu5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2299,6 +2444,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>背</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bui3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2310,6 +2456,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>向</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hoeng3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2321,6 +2468,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2332,6 +2480,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>回</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wui4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2343,6 +2492,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>头</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tau4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2361,6 +2511,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>多</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>do1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2372,6 +2523,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>少</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>siu2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2383,6 +2535,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>伤</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>soeng1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2395,6 +2548,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>悲</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bei1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2405,6 +2559,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>也</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jaa5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2416,6 +2571,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>许</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>heoi2</text></lyric>
       </note>
     </measure>
     <measure number="29">
@@ -2435,6 +2591,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2445,6 +2602,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>必</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bit1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2456,6 +2614,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2466,6 +2625,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>讲</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gong2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2494,6 +2654,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>所</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>so2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2513,6 +2674,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2523,6 +2685,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>道</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dou6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2536,6 +2699,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>理</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei5</text></lyric>
       </note>
     </measure>
     <measure number="30">
@@ -2568,6 +2732,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>何</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2579,6 +2744,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>时</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>si4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2595,6 +2761,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>放</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fong3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2606,6 +2773,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>松</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sung1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2617,6 +2785,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2628,6 +2797,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>自</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zi6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2640,6 +2810,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>己</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei2</text></lyric>
       </note>
     </measure>
     <measure number="31">
@@ -2671,6 +2842,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>才</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>coi4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2682,6 +2854,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>能</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nang4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2700,6 +2873,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>花</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>faa1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2711,6 +2885,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>天</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tin1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2722,6 +2897,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>酒</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2733,6 +2909,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>地</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dei6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2744,6 +2921,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>抱</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>pou5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2755,6 +2933,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>着</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoek6</text></lyric>
       </note>
     </measure>
     <measure number="32">
@@ -2775,6 +2954,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2786,6 +2966,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2797,6 +2978,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>说</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>syut3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2808,6 +2990,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>过</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gwo3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2819,6 +3002,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2830,6 +3014,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>何</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2848,6 +3033,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>一</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2859,6 +3045,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>起</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2870,6 +3057,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>高</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gou1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2882,6 +3070,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>飞</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fei1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2892,6 +3081,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>这</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ze5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2903,6 +3093,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>天</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tin1</text></lyric>
       </note>
     </measure>
     <measure number="33">
@@ -2922,6 +3113,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>只</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zi2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2932,6 +3124,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>想</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>soeng2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2943,6 +3136,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>带</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -2953,6 +3147,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>走</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zau2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -2981,6 +3176,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>还</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>waan4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3000,6 +3196,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>是</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>si6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3013,6 +3210,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="34">
@@ -3045,6 +3243,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3056,6 +3255,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>重</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>cung4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3072,6 +3272,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>温</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wan1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3082,6 +3283,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>往</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wong5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3092,6 +3294,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>日</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jat6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3103,6 +3306,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>邮</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3116,6 +3320,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>寄</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei3</text></lyric>
       </note>
     </measure>
     <measure number="35">
@@ -3147,6 +3352,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>但</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daan6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3158,6 +3364,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>会</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>wui5</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3176,6 +3383,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>否</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3186,6 +3394,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>疲</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>pei4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3196,6 +3405,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>倦</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gyun6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3207,6 +3417,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>了</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>liu5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3217,6 +3428,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>嬉</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei1</text></lyric>
       </note>
     </measure>
     <measure number="36">
@@ -3241,6 +3453,7 @@
         <dot/>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>戏</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3379,6 +3592,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>天</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tin1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3389,6 +3603,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>气</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>hei3</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3406,6 +3621,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3416,6 +3632,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>似</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ci5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3427,6 +3644,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>预</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3440,6 +3658,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>期</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>kei4</text></lyric>
       </note>
     </measure>
     <measure number="44">
@@ -3471,6 +3690,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>但</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daan6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3481,6 +3701,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3498,6 +3719,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>走</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3509,6 +3731,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>总</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung2</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3527,6 +3750,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3540,6 +3764,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>飞</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>fei1</text></lyric>
       </note>
     </measure>
     <measure number="45">
@@ -3572,6 +3797,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>道</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dou6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3583,6 +3809,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>别</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bit6</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3603,6 +3830,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3614,6 +3842,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3625,6 +3854,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3636,6 +3866,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>等</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dang2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3648,6 +3879,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="46">
@@ -3679,6 +3911,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>不</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bat1</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3697,6 +3930,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>管</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gun2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3707,6 +3941,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3718,6 +3953,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>没</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3728,6 +3964,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>有</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jau5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3741,6 +3978,7 @@
         <dot/>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>机</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei1</text></lyric>
       </note>
     </measure>
     <measure number="47">
@@ -3770,6 +4008,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>给</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>kap1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3780,6 +4019,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3797,6 +4037,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>体</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tai2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3807,6 +4048,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>贴</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>tip3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3818,6 +4060,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>入</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jap6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3831,6 +4074,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>微</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mei4</text></lyric>
       </note>
     </measure>
     <measure number="48">
@@ -3862,6 +4106,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>但</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>daan6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3872,6 +4117,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3889,6 +4135,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>手</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3899,6 +4146,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3917,6 +4165,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>明</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ming4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3927,6 +4176,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>日</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jat6</text></lyric>
       </note>
     </measure>
     <measure number="49">
@@ -3947,6 +4197,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>便</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>bin6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3957,6 +4208,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>要</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jiu3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3968,6 +4220,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>远</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -3979,6 +4232,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>离</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lei4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -3997,6 +4251,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>愿</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4007,6 +4262,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4018,6 +4274,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4028,6 +4285,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>以</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ji5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4038,6 +4296,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>留</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>lau4</text></lyric>
       </note>
     </measure>
     <measure number="50">
@@ -4058,6 +4317,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>下</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>haa6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4069,6 +4329,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>共</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gung6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4079,6 +4340,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>我</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ngo5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4090,6 +4352,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>曾</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>cang4</text></lyric>
       </note>
       <harmony>
         <root>
@@ -4110,6 +4373,7 @@
         <type>eighth</type>
         <dot/>
         <lyric number="1"><syllabic>single</syllabic><text>愉</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4120,6 +4384,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>快</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>faai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4131,6 +4396,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>的</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dik1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4142,6 +4408,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>忆</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jik1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4154,6 +4421,7 @@
         <type>16th</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>记</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>gei3</text></lyric>
       </note>
     </measure>
     <measure number="51">
@@ -4219,6 +4487,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>当</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>dong1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4229,6 +4498,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>世</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>sai3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4240,6 +4510,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>事</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>si6</text></lyric>
       </note>
     </measure>
     <measure number="52">
@@ -4259,6 +4530,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>再</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4270,6 +4542,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>没</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4280,6 +4553,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>完</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4290,6 +4564,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>美</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>mei5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4300,6 +4575,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>可</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>ho2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4310,6 +4586,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>远</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyun5</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4321,6 +4598,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>在</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zoi6</text></lyric>
       </note>
     </measure>
     <measure number="53">
@@ -4339,6 +4617,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>岁</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>seoi3</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4350,6 +4629,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>月</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyut6</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4360,6 +4640,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>如</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>jyu4</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4371,6 +4652,7 @@
         <voice>1</voice>
         <type>quarter</type>
         <lyric number="1"><syllabic>single</syllabic><text>歌</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>go1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4381,6 +4663,7 @@
         <voice>1</voice>
         <type>eighth</type>
         <lyric number="1"><syllabic>single</syllabic><text>中</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zung1</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4392,6 +4675,7 @@
         <voice>1</voice>
         <type>16th</type>
         <lyric number="1"><syllabic>single</syllabic><text>找</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>zaau2</text></lyric>
       </note>
       <note>
         <pitch>
@@ -4414,6 +4698,7 @@
         <type>eighth</type>
         <notations><tied type="start"/></notations>
         <lyric number="1"><syllabic>single</syllabic><text>你</text></lyric>
+        <lyric number="2"><syllabic>single</syllabic><text>nei5</text></lyric>
       </note>
     </measure>
     <measure number="54">

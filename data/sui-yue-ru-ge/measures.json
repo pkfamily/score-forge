@@ -323,12 +323,14 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "爱"
+            "lyric": "爱",
+            "lyricPinyin": "oi3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "上"
+            "lyric": "上",
+            "lyricPinyin": "soeng5"
           }
         ],
         "piano": {
@@ -372,62 +374,74 @@
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "了"
+            "lyric": "了",
+            "lyricPinyin": "liu5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "看"
+            "lyric": "看",
+            "lyricPinyin": "hon3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "见"
+            "lyric": "见",
+            "lyricPinyin": "gin3"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "何"
+            "lyric": "何",
+            "lyricPinyin": "ho4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "懂"
+            "lyric": "懂",
+            "lyricPinyin": "dung2"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "谦"
+            "lyric": "谦",
+            "lyricPinyin": "him1"
           },
           {
             "p": "Bb4",
             "d": 0.75,
-            "lyric": "卑"
+            "lyric": "卑",
+            "lyricPinyin": "bei1"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "去"
+            "lyric": "去",
+            "lyricPinyin": "heoi3"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "讲"
+            "lyric": "讲",
+            "lyricPinyin": "gong2"
           }
         ],
         "piano": {
@@ -501,22 +515,26 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "心"
+            "lyric": "心",
+            "lyricPinyin": "sam1"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "中"
+            "lyric": "中",
+            "lyricPinyin": "zung1"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "理"
+            "lyric": "理",
+            "lyricPinyin": "lei5"
           },
           {
             "p": "F4",
             "d": 0.25,
-            "lyric": "想"
+            "lyric": "想",
+            "lyricPinyin": "soeng2"
           },
           {
             "p": "G4",
@@ -525,23 +543,27 @@
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "会"
+            "lyric": "会",
+            "lyricPinyin": "wui5"
           },
           {
             "p": "D4",
             "d": 0.25,
-            "lyric": "俗"
+            "lyric": "俗",
+            "lyricPinyin": "zuk6"
           },
           {
             "p": "Eb4",
             "d": 0.25,
             "lyric": "气",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "hei3"
           }
         ],
         "piano": {
@@ -631,38 +653,45 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "犹"
+            "lyric": "犹",
+            "lyricPinyin": "jau4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "看"
+            "lyric": "看",
+            "lyricPinyin": "hon3"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "得"
+            "lyric": "得",
+            "lyricPinyin": "dak1"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "见"
+            "lyric": "见",
+            "lyricPinyin": "gin3"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "晨"
+            "lyric": "晨",
+            "lyricPinyin": "san4"
           },
           {
             "p": "C5",
             "d": 0.25,
             "lyric": "曦",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "hei1"
           }
         ],
         "piano": {
@@ -738,42 +767,50 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "才"
+            "lyric": "才",
+            "lyricPinyin": "coi4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "能"
+            "lyric": "能",
+            "lyricPinyin": "nang4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "欢"
+            "lyric": "欢",
+            "lyricPinyin": "fun1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "天"
+            "lyric": "天",
+            "lyricPinyin": "tin1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "喜"
+            "lyric": "喜",
+            "lyricPinyin": "hei2"
           },
           {
             "p": "G4",
             "d": 0.75,
-            "lyric": "地"
+            "lyric": "地",
+            "lyricPinyin": "dei6"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "抱"
+            "lyric": "抱",
+            "lyricPinyin": "pou5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "着"
+            "lyric": "着",
+            "lyricPinyin": "zoek6"
           }
         ],
         "piano": {
@@ -847,62 +884,74 @@
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "每"
+            "lyric": "每",
+            "lyricPinyin": "mui5"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "次"
+            "lyric": "次",
+            "lyricPinyin": "ci3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "回"
+            "lyric": "回",
+            "lyricPinyin": "wui4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "来"
+            "lyric": "来",
+            "lyricPinyin": "loi4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "多"
+            "lyric": "多",
+            "lyricPinyin": "do1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "少"
+            "lyric": "少",
+            "lyricPinyin": "siu2"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "惊"
+            "lyric": "惊",
+            "lyricPinyin": "ging1"
           },
           {
             "p": "Bb4",
             "d": 0.75,
-            "lyric": "喜"
+            "lyric": "喜",
+            "lyricPinyin": "hei1"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "也"
+            "lyric": "也",
+            "lyricPinyin": "jaa5"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "许"
+            "lyric": "许",
+            "lyricPinyin": "heoi2"
           }
         ],
         "piano": {
@@ -976,22 +1025,26 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "一"
+            "lyric": "一",
+            "lyricPinyin": "jat1"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "生"
+            "lyric": "生",
+            "lyricPinyin": "sang1"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "太"
+            "lyric": "太",
+            "lyricPinyin": "taai3"
           },
           {
             "p": "F4",
             "d": 0.25,
-            "lyric": "短"
+            "lyric": "短",
+            "lyricPinyin": "dyun2"
           },
           {
             "p": "G4",
@@ -1000,18 +1053,21 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "陪"
+            "lyric": "陪",
+            "lyricPinyin": "pui4"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "着"
+            "lyric": "着",
+            "lyricPinyin": "zoek6"
           },
           {
             "p": "Eb5",
             "d": 0.5,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
@@ -1101,33 +1157,39 @@
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "情"
+            "lyric": "情",
+            "lyricPinyin": "cing4"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "感"
+            "lyric": "感",
+            "lyricPinyin": "gam2"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "若"
+            "lyric": "若",
+            "lyricPinyin": "joek6"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "行"
+            "lyric": "行",
+            "lyricPinyin": "hang4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
             "lyric": "李",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "lei5"
           }
         ],
         "piano": {
@@ -1203,37 +1265,44 @@
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "仍"
+            "lyric": "仍",
+            "lyricPinyin": "jing4"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "然"
+            "lyric": "然",
+            "lyricPinyin": "jin4"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "沉"
+            "lyric": "沉",
+            "lyricPinyin": "cam4"
           },
           {
             "p": "C5",
             "d": 0.25,
-            "lyric": "重"
+            "lyric": "重",
+            "lyricPinyin": "zung6"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "待"
+            "lyric": "待",
+            "lyricPinyin": "doi6"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "F5",
             "d": 0.5,
-            "lyric": "整"
+            "lyric": "整",
+            "lyricPinyin": "zing2"
           }
         ],
         "piano": {
@@ -1312,38 +1381,45 @@
           {
             "p": "Eb5",
             "d": 1,
-            "lyric": "理"
+            "lyric": "理",
+            "lyricPinyin": "lei5"
           },
           {
             "p": "Eb5",
             "d": 0.5,
-            "lyric": "天"
+            "lyric": "天",
+            "lyricPinyin": "tin1"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "气"
+            "lyric": "气",
+            "lyricPinyin": "hei3"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "似"
+            "lyric": "似",
+            "lyricPinyin": "ci5"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "预"
+            "lyric": "预",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "F4",
             "d": 0.5,
             "lyric": "期",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "kei4"
           }
         ],
         "piano": {
@@ -1436,33 +1512,39 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "但"
+            "lyric": "但",
+            "lyricPinyin": "daan6"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "Bb4",
             "d": 1,
-            "lyric": "走"
+            "lyric": "走",
+            "lyricPinyin": "zau2"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "总"
+            "lyric": "总",
+            "lyricPinyin": "zung2"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "G4",
             "d": 0.5,
             "lyric": "飞",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "fei1"
           }
         ],
         "piano": {
@@ -1557,38 +1639,45 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "道"
+            "lyric": "道",
+            "lyricPinyin": "dou6"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "别"
+            "lyric": "别",
+            "lyricPinyin": "bit6"
           },
           {
             "p": "C5",
             "d": 0.75,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "等"
+            "lyric": "等",
+            "lyricPinyin": "dang2"
           },
           {
             "p": "Eb4",
             "d": 0.25,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
@@ -1681,33 +1770,39 @@
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "Bb4",
             "d": 0.75,
-            "lyric": "管"
+            "lyric": "管",
+            "lyricPinyin": "gun2"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "没"
+            "lyric": "没",
+            "lyricPinyin": "mut6"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "Bb4",
             "d": 0.75,
             "lyric": "机",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei1"
           }
         ],
         "piano": {
@@ -1808,33 +1903,39 @@
           {
             "p": "Eb5",
             "d": 0.5,
-            "lyric": "给"
+            "lyric": "给",
+            "lyricPinyin": "kap1"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "体"
+            "lyric": "体",
+            "lyricPinyin": "tai2"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "贴"
+            "lyric": "贴",
+            "lyricPinyin": "tip3"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "入"
+            "lyric": "入",
+            "lyricPinyin": "jap6"
           },
           {
             "p": "F4",
             "d": 0.5,
             "lyric": "微",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "mei4"
           }
         ],
         "piano": {
@@ -1927,32 +2028,38 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "但"
+            "lyric": "但",
+            "lyricPinyin": "daan6"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "Bb4",
             "d": 1,
-            "lyric": "手"
+            "lyric": "手",
+            "lyricPinyin": "sau2"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "明"
+            "lyric": "明",
+            "lyricPinyin": "ming4"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "日"
+            "lyric": "日",
+            "lyricPinyin": "jat6"
           }
         ],
         "piano": {
@@ -2042,47 +2149,56 @@
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "便"
+            "lyric": "便",
+            "lyricPinyin": "bin6"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "Eb5",
             "d": 0.75,
-            "lyric": "远"
+            "lyric": "远",
+            "lyricPinyin": "jyun5"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "离"
+            "lyric": "离",
+            "lyricPinyin": "lei4"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "愿"
+            "lyric": "愿",
+            "lyricPinyin": "jyun6"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "以"
+            "lyric": "以",
+            "lyricPinyin": "ji5"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "留"
+            "lyric": "留",
+            "lyricPinyin": "lau4"
           }
         ],
         "piano": {
@@ -2170,48 +2286,57 @@
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "下"
+            "lyric": "下",
+            "lyricPinyin": "haa6"
           },
           {
             "p": "D5",
             "d": 0.25,
-            "lyric": "共"
+            "lyric": "共",
+            "lyricPinyin": "gung6"
           },
           {
             "p": "Eb5",
             "d": 0.5,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "曾"
+            "lyric": "曾",
+            "lyricPinyin": "cang4"
           },
           {
             "p": "D5",
             "d": 0.75,
-            "lyric": "愉"
+            "lyric": "愉",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "快"
+            "lyric": "快",
+            "lyricPinyin": "faai3"
           },
           {
             "p": "F5",
             "d": 0.5,
-            "lyric": "的"
+            "lyric": "的",
+            "lyricPinyin": "dik1"
           },
           {
             "p": "G5",
             "d": 0.5,
-            "lyric": "忆"
+            "lyric": "忆",
+            "lyricPinyin": "jik1"
           },
           {
             "p": "Eb5",
             "d": 0.25,
             "lyric": "记",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei3"
           }
         ],
         "piano": {
@@ -2319,17 +2444,20 @@
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "当"
+            "lyric": "当",
+            "lyricPinyin": "dong1"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "世"
+            "lyric": "世",
+            "lyricPinyin": "sai3"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "事"
+            "lyric": "事",
+            "lyricPinyin": "si6"
           }
         ],
         "piano": {
@@ -2425,37 +2553,44 @@
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "没"
+            "lyric": "没",
+            "lyricPinyin": "mut6"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "完"
+            "lyric": "完",
+            "lyricPinyin": "jyun4"
           },
           {
             "p": "Eb5",
             "d": 1,
-            "lyric": "美"
+            "lyric": "美",
+            "lyricPinyin": "mei5"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "远"
+            "lyric": "远",
+            "lyricPinyin": "jyun5"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "在"
+            "lyric": "在",
+            "lyricPinyin": "zoi6"
           }
         ],
         "piano": {
@@ -2543,32 +2678,38 @@
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "岁"
+            "lyric": "岁",
+            "lyricPinyin": "seoi3"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "月"
+            "lyric": "月",
+            "lyricPinyin": "jyut6"
           },
           {
             "p": "Ab4",
             "d": 0.5,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "G5",
             "d": 1,
-            "lyric": "歌"
+            "lyric": "歌",
+            "lyricPinyin": "go1"
           },
           {
             "p": "Ab5",
             "d": 0.5,
-            "lyric": "中"
+            "lyric": "中",
+            "lyricPinyin": "zung1"
           },
           {
             "p": "G5",
             "d": 0.25,
-            "lyric": "找"
+            "lyric": "找",
+            "lyricPinyin": "zaau2"
           },
           {
             "p": "F5",
@@ -2578,7 +2719,8 @@
             "p": "Eb5",
             "d": 0.5,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
@@ -2974,12 +3116,14 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "见"
+            "lyric": "见",
+            "lyricPinyin": "gin3"
           }
         ],
         "piano": {
@@ -3082,62 +3226,74 @@
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "了"
+            "lyric": "了",
+            "lyricPinyin": "liu5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "背"
+            "lyric": "背",
+            "lyricPinyin": "bui3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "向"
+            "lyric": "向",
+            "lyricPinyin": "hoeng3"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "回"
+            "lyric": "回",
+            "lyricPinyin": "wui4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "头"
+            "lyric": "头",
+            "lyricPinyin": "tau4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "多"
+            "lyric": "多",
+            "lyricPinyin": "do1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "少"
+            "lyric": "少",
+            "lyricPinyin": "siu2"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "伤"
+            "lyric": "伤",
+            "lyricPinyin": "soeng1"
           },
           {
             "p": "Bb4",
             "d": 0.75,
-            "lyric": "悲"
+            "lyric": "悲",
+            "lyricPinyin": "bei1"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "也"
+            "lyric": "也",
+            "lyricPinyin": "jaa5"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "许"
+            "lyric": "许",
+            "lyricPinyin": "heoi2"
           }
         ],
         "piano": {
@@ -3211,22 +3367,26 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "必"
+            "lyric": "必",
+            "lyricPinyin": "bit1"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "F4",
             "d": 0.25,
-            "lyric": "讲"
+            "lyric": "讲",
+            "lyricPinyin": "gong2"
           },
           {
             "p": "G4",
@@ -3235,23 +3395,27 @@
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "所"
+            "lyric": "所",
+            "lyricPinyin": "so2"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "D4",
             "d": 0.25,
-            "lyric": "道"
+            "lyric": "道",
+            "lyricPinyin": "dou6"
           },
           {
             "p": "Eb4",
             "d": 0.25,
             "lyric": "理",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "lei5"
           }
         ],
         "piano": {
@@ -3341,38 +3505,45 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "何"
+            "lyric": "何",
+            "lyricPinyin": "ho4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "时"
+            "lyric": "时",
+            "lyricPinyin": "si4"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "放"
+            "lyric": "放",
+            "lyricPinyin": "fong3"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "松"
+            "lyric": "松",
+            "lyricPinyin": "sung1"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "自"
+            "lyric": "自",
+            "lyricPinyin": "zi6"
           },
           {
             "p": "C5",
             "d": 0.25,
             "lyric": "己",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei2"
           }
         ],
         "piano": {
@@ -3448,42 +3619,50 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "才"
+            "lyric": "才",
+            "lyricPinyin": "coi4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "能"
+            "lyric": "能",
+            "lyricPinyin": "nang4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "花"
+            "lyric": "花",
+            "lyricPinyin": "faa1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "天"
+            "lyric": "天",
+            "lyricPinyin": "tin1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "酒"
+            "lyric": "酒",
+            "lyricPinyin": "zau2"
           },
           {
             "p": "G4",
             "d": 0.75,
-            "lyric": "地"
+            "lyric": "地",
+            "lyricPinyin": "dei6"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "抱"
+            "lyric": "抱",
+            "lyricPinyin": "pou5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "着"
+            "lyric": "着",
+            "lyricPinyin": "zoek6"
           }
         ],
         "piano": {
@@ -3557,62 +3736,74 @@
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "说"
+            "lyric": "说",
+            "lyricPinyin": "syut3"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "过"
+            "lyric": "过",
+            "lyricPinyin": "gwo3"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "何"
+            "lyric": "何",
+            "lyricPinyin": "ho4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "一"
+            "lyric": "一",
+            "lyricPinyin": "jat1"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "起"
+            "lyric": "起",
+            "lyricPinyin": "hei2"
           },
           {
             "p": "Bb4",
             "d": 0.25,
-            "lyric": "高"
+            "lyric": "高",
+            "lyricPinyin": "gou1"
           },
           {
             "p": "Bb4",
             "d": 0.75,
-            "lyric": "飞"
+            "lyric": "飞",
+            "lyricPinyin": "fei1"
           },
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "这"
+            "lyric": "这",
+            "lyricPinyin": "ze5"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "天"
+            "lyric": "天",
+            "lyricPinyin": "tin1"
           }
         ],
         "piano": {
@@ -3686,22 +3877,26 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "只"
+            "lyric": "只",
+            "lyricPinyin": "zi2"
           },
           {
             "p": "F4",
             "d": 0.5,
-            "lyric": "想"
+            "lyric": "想",
+            "lyricPinyin": "soeng2"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "带"
+            "lyric": "带",
+            "lyricPinyin": "daai3"
           },
           {
             "p": "F4",
             "d": 0.25,
-            "lyric": "走"
+            "lyric": "走",
+            "lyricPinyin": "zau2"
           },
           {
             "p": "G4",
@@ -3710,18 +3905,21 @@
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "还"
+            "lyric": "还",
+            "lyricPinyin": "waan4"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "是"
+            "lyric": "是",
+            "lyricPinyin": "si6"
           },
           {
             "p": "Eb5",
             "d": 0.5,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
@@ -3811,38 +4009,45 @@
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "Eb4",
             "d": 0.25,
-            "lyric": "重"
+            "lyric": "重",
+            "lyricPinyin": "cung4"
           },
           {
             "p": "C5",
             "d": 0.5,
-            "lyric": "温"
+            "lyric": "温",
+            "lyricPinyin": "wan1"
           },
           {
             "p": "G4",
             "d": 0.5,
-            "lyric": "往"
+            "lyric": "往",
+            "lyricPinyin": "wong5"
           },
           {
             "p": "F4",
             "d": 0.25,
-            "lyric": "日"
+            "lyric": "日",
+            "lyricPinyin": "jat6"
           },
           {
             "p": "Eb4",
             "d": 0.5,
-            "lyric": "邮"
+            "lyric": "邮",
+            "lyricPinyin": "jau4"
           },
           {
             "p": "Bb4",
             "d": 0.25,
             "lyric": "寄",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei3"
           }
         ],
         "piano": {
@@ -3918,37 +4123,44 @@
           {
             "p": "G4",
             "d": 0.25,
-            "lyric": "但"
+            "lyric": "但",
+            "lyricPinyin": "daan6"
           },
           {
             "p": "Ab4",
             "d": 0.25,
-            "lyric": "会"
+            "lyric": "会",
+            "lyricPinyin": "wui5"
           },
           {
             "p": "Bb4",
             "d": 0.5,
-            "lyric": "否"
+            "lyric": "否",
+            "lyricPinyin": "fau2"
           },
           {
             "p": "C5",
             "d": 0.25,
-            "lyric": "疲"
+            "lyric": "疲",
+            "lyricPinyin": "pei4"
           },
           {
             "p": "D5",
             "d": 0.5,
-            "lyric": "倦"
+            "lyric": "倦",
+            "lyricPinyin": "gyun6"
           },
           {
             "p": "Eb5",
             "d": 0.25,
-            "lyric": "了"
+            "lyric": "了",
+            "lyricPinyin": "liu5"
           },
           {
             "p": "F5",
             "d": 0.5,
-            "lyric": "嬉"
+            "lyric": "嬉",
+            "lyricPinyin": "hei1"
           }
         ],
         "piano": {
@@ -4028,7 +4240,8 @@
             "p": "Eb5",
             "d": 3,
             "lyric": "戏",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "hei3"
           },
           {
             "p": "Eb5",
@@ -4687,33 +4900,39 @@
           {
             "p": "E5",
             "d": 0.5,
-            "lyric": "天"
+            "lyric": "天",
+            "lyricPinyin": "tin1"
           },
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "气"
+            "lyric": "气",
+            "lyricPinyin": "hei3"
           },
           {
             "p": "C#5",
             "d": 0.5,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "似"
+            "lyric": "似",
+            "lyricPinyin": "ci5"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "预"
+            "lyric": "预",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "F#4",
             "d": 0.5,
             "lyric": "期",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "kei4"
           }
         ],
         "piano": {
@@ -4806,33 +5025,39 @@
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "但"
+            "lyric": "但",
+            "lyricPinyin": "daan6"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "B4",
             "d": 1,
-            "lyric": "走"
+            "lyric": "走",
+            "lyricPinyin": "zau2"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "总"
+            "lyric": "总",
+            "lyricPinyin": "zung2"
           },
           {
             "p": "F#4",
             "d": 0.5,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "G#4",
             "d": 0.5,
             "lyric": "飞",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "fei1"
           }
         ],
         "piano": {
@@ -4927,38 +5152,45 @@
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "道"
+            "lyric": "道",
+            "lyricPinyin": "dou6"
           },
           {
             "p": "G#4",
             "d": 0.25,
-            "lyric": "别"
+            "lyric": "别",
+            "lyricPinyin": "bit6"
           },
           {
             "p": "C#5",
             "d": 0.75,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "G#4",
             "d": 0.25,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "F#4",
             "d": 0.5,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "等"
+            "lyric": "等",
+            "lyricPinyin": "dang2"
           },
           {
             "p": "E4",
             "d": 0.25,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
@@ -5051,33 +5283,39 @@
           {
             "p": "B4",
             "d": 0.25,
-            "lyric": "不"
+            "lyric": "不",
+            "lyricPinyin": "bat1"
           },
           {
             "p": "B4",
             "d": 0.75,
-            "lyric": "管"
+            "lyric": "管",
+            "lyricPinyin": "gun2"
           },
           {
             "p": "A4",
             "d": 0.25,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "G#4",
             "d": 0.25,
-            "lyric": "没"
+            "lyric": "没",
+            "lyricPinyin": "mut6"
           },
           {
             "p": "A4",
             "d": 0.25,
-            "lyric": "有"
+            "lyric": "有",
+            "lyricPinyin": "jau5"
           },
           {
             "p": "B4",
             "d": 0.75,
             "lyric": "机",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei1"
           }
         ],
         "piano": {
@@ -5178,33 +5416,39 @@
           {
             "p": "E5",
             "d": 0.5,
-            "lyric": "给"
+            "lyric": "给",
+            "lyricPinyin": "kap1"
           },
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "C#5",
             "d": 0.5,
-            "lyric": "体"
+            "lyric": "体",
+            "lyricPinyin": "tai2"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "贴"
+            "lyric": "贴",
+            "lyricPinyin": "tip3"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "入"
+            "lyric": "入",
+            "lyricPinyin": "jap6"
           },
           {
             "p": "F#4",
             "d": 0.5,
             "lyric": "微",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "mei4"
           }
         ],
         "piano": {
@@ -5297,32 +5541,38 @@
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "但"
+            "lyric": "但",
+            "lyricPinyin": "daan6"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "B4",
             "d": 1,
-            "lyric": "手"
+            "lyric": "手",
+            "lyricPinyin": "sau2"
           },
           {
             "p": "E4",
             "d": 0.5,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "明"
+            "lyric": "明",
+            "lyricPinyin": "ming4"
           },
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "日"
+            "lyric": "日",
+            "lyricPinyin": "jat6"
           }
         ],
         "piano": {
@@ -5412,47 +5662,56 @@
           {
             "p": "D#5",
             "d": 0.5,
-            "lyric": "便"
+            "lyric": "便",
+            "lyricPinyin": "bin6"
           },
           {
             "p": "E5",
             "d": 0.25,
-            "lyric": "要"
+            "lyric": "要",
+            "lyricPinyin": "jiu3"
           },
           {
             "p": "E5",
             "d": 0.75,
-            "lyric": "远"
+            "lyric": "远",
+            "lyricPinyin": "jyun5"
           },
           {
             "p": "C#5",
             "d": 0.5,
-            "lyric": "离"
+            "lyric": "离",
+            "lyricPinyin": "lei4"
           },
           {
             "p": "D#5",
             "d": 0.5,
-            "lyric": "愿"
+            "lyric": "愿",
+            "lyricPinyin": "jyun6"
           },
           {
             "p": "E5",
             "d": 0.25,
-            "lyric": "你"
+            "lyric": "你",
+            "lyricPinyin": "nei5"
           },
           {
             "p": "D#5",
             "d": 0.5,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "以"
+            "lyric": "以",
+            "lyricPinyin": "ji5"
           },
           {
             "p": "B4",
             "d": 0.25,
-            "lyric": "留"
+            "lyric": "留",
+            "lyricPinyin": "lau4"
           }
         ],
         "piano": {
@@ -5540,48 +5799,57 @@
           {
             "p": "C#5",
             "d": 0.5,
-            "lyric": "下"
+            "lyric": "下",
+            "lyricPinyin": "haa6"
           },
           {
             "p": "D#5",
             "d": 0.25,
-            "lyric": "共"
+            "lyric": "共",
+            "lyricPinyin": "gung6"
           },
           {
             "p": "E5",
             "d": 0.5,
-            "lyric": "我"
+            "lyric": "我",
+            "lyricPinyin": "ngo5"
           },
           {
             "p": "C#5",
             "d": 0.5,
-            "lyric": "曾"
+            "lyric": "曾",
+            "lyricPinyin": "cang4"
           },
           {
             "p": "D#5",
             "d": 0.75,
-            "lyric": "愉"
+            "lyric": "愉",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "E5",
             "d": 0.25,
-            "lyric": "快"
+            "lyric": "快",
+            "lyricPinyin": "faai3"
           },
           {
             "p": "F#5",
             "d": 0.5,
-            "lyric": "的"
+            "lyric": "的",
+            "lyricPinyin": "dik1"
           },
           {
             "p": "G#5",
             "d": 0.5,
-            "lyric": "忆"
+            "lyric": "忆",
+            "lyricPinyin": "jik1"
           },
           {
             "p": "E5",
             "d": 0.25,
             "lyric": "记",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "gei3"
           }
         ],
         "piano": {
@@ -5689,17 +5957,20 @@
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "当"
+            "lyric": "当",
+            "lyricPinyin": "dong1"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "世"
+            "lyric": "世",
+            "lyricPinyin": "sai3"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "事"
+            "lyric": "事",
+            "lyricPinyin": "si6"
           }
         ],
         "piano": {
@@ -5795,37 +6066,44 @@
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "再"
+            "lyric": "再",
+            "lyricPinyin": "zoi3"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "没"
+            "lyric": "没",
+            "lyricPinyin": "mut6"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "完"
+            "lyric": "完",
+            "lyricPinyin": "jyun4"
           },
           {
             "p": "E5",
             "d": 1,
-            "lyric": "美"
+            "lyric": "美",
+            "lyricPinyin": "mei5"
           },
           {
             "p": "B4",
             "d": 0.5,
-            "lyric": "可"
+            "lyric": "可",
+            "lyricPinyin": "ho2"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "远"
+            "lyric": "远",
+            "lyricPinyin": "jyun5"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "在"
+            "lyric": "在",
+            "lyricPinyin": "zoi6"
           }
         ],
         "piano": {
@@ -5913,32 +6191,38 @@
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "岁"
+            "lyric": "岁",
+            "lyricPinyin": "seoi3"
           },
           {
             "p": "G#4",
             "d": 0.5,
-            "lyric": "月"
+            "lyric": "月",
+            "lyricPinyin": "jyut6"
           },
           {
             "p": "A4",
             "d": 0.5,
-            "lyric": "如"
+            "lyric": "如",
+            "lyricPinyin": "jyu4"
           },
           {
             "p": "G#5",
             "d": 1,
-            "lyric": "歌"
+            "lyric": "歌",
+            "lyricPinyin": "go1"
           },
           {
             "p": "A5",
             "d": 0.5,
-            "lyric": "中"
+            "lyric": "中",
+            "lyricPinyin": "zung1"
           },
           {
             "p": "G#5",
             "d": 0.25,
-            "lyric": "找"
+            "lyric": "找",
+            "lyricPinyin": "zaau2"
           },
           {
             "p": "F#5",
@@ -5948,7 +6232,8 @@
             "p": "E5",
             "d": 0.5,
             "lyric": "你",
-            "tie": "start"
+            "tie": "start",
+            "lyricPinyin": "nei5"
           }
         ],
         "piano": {
