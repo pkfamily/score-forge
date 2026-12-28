@@ -371,6 +371,7 @@ const ACCOMP_MEASURES = new Set([
 ]);
 
 // Play-Along Chord HUD & notation chord symbols per measure (1-indexed beat)
+// Aligned to Eason Chan's original studio recording (Eb major -> E major)
 const CHORDS_BY_MEASURE = {
   // Intro (Eb major)
   1:  [{ beat: 1, symbol: 'Abmaj7' }],
@@ -379,25 +380,25 @@ const CHORDS_BY_MEASURE = {
   4:  [{ beat: 1, symbol: 'Bb' }],
   // Verse 1
   5:  [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  6:  [{ beat: 1, symbol: 'Eb/Bb' }, { beat: 3, symbol: 'Eb' }],
-  7:  [{ beat: 1, symbol: 'Cm7' }, { beat: 3, symbol: 'Eb/G' }],
+  6:  [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  7:  [{ beat: 1, symbol: 'Cm7' }, { beat: 3, symbol: 'Gm' }],
   8:  [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb' }],
   9:  [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  10: [{ beat: 1, symbol: 'Eb/Bb' }, { beat: 3, symbol: 'Eb' }],
-  11: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Gm' }],
+  10: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  11: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Gm' }],
   12: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb' }],
   // Chorus 1
   13: [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  14: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }],
-  15: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Eb' }],
+  14: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  15: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Gm' }],
   16: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb7' }],
   17: [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  18: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }],
-  19: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Eb' }],
-  20: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb7' }],
-  21: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Eb' }],
-  22: [{ beat: 1, symbol: 'Ab' }, { beat: 3, symbol: 'Bb7' }],
-  23: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb7' }],
+  18: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  19: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Gm' }],
+  20: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'G7' }],
+  21: [{ beat: 1, symbol: 'Cm' }, { beat: 2, symbol: 'Cm7/Bb' }, { beat: 3, symbol: 'F7/A' }],
+  22: [{ beat: 1, symbol: 'Fm7' }],
+  23: [{ beat: 1, symbol: 'Bb7' }],
   // Interlude
   24: [{ beat: 1, symbol: 'Abadd9' }, { beat: 3, symbol: 'Eb/G' }],
   25: [{ beat: 1, symbol: 'Abadd9' }, { beat: 3, symbol: 'Eb/G' }],
@@ -405,12 +406,12 @@ const CHORDS_BY_MEASURE = {
   27: [{ beat: 1, symbol: 'Bb7sus4' }, { beat: 3, symbol: 'Bb' }],
   // Verse 2
   28: [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  29: [{ beat: 1, symbol: 'Eb/Bb' }, { beat: 3, symbol: 'Eb' }],
-  30: [{ beat: 1, symbol: 'Cm7' }, { beat: 3, symbol: 'Eb/G' }],
+  29: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  30: [{ beat: 1, symbol: 'Cm7' }, { beat: 3, symbol: 'Gm' }],
   31: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb' }],
   32: [{ beat: 1, symbol: 'Eb' }, { beat: 3, symbol: 'Ab' }],
-  33: [{ beat: 1, symbol: 'Eb/Bb' }, { beat: 3, symbol: 'Eb' }],
-  34: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Gm' }],
+  33: [{ beat: 1, symbol: 'Bb' }, { beat: 3, symbol: 'Eb' }, { beat: 4, symbol: 'Bb/D' }],
+  34: [{ beat: 1, symbol: 'Cm' }, { beat: 3, symbol: 'Gm' }],
   35: [{ beat: 1, symbol: 'Fm' }, { beat: 3, symbol: 'Bb' }],
   // Bridge & Modulation (Eb -> E)
   36: [{ beat: 1, symbol: 'Dbadd9' }],
@@ -422,23 +423,315 @@ const CHORDS_BY_MEASURE = {
   42: [{ beat: 1, symbol: 'B' }],
   // Final Chorus (E major)
   43: [{ beat: 1, symbol: 'E' }, { beat: 3, symbol: 'A' }],
-  44: [{ beat: 1, symbol: 'B' }, { beat: 3, symbol: 'E' }],
-  45: [{ beat: 1, symbol: 'C#m' }, { beat: 3, symbol: 'E' }],
+  44: [{ beat: 1, symbol: 'B' }, { beat: 3, symbol: 'E' }, { beat: 4, symbol: 'B/D#' }],
+  45: [{ beat: 1, symbol: 'C#m' }, { beat: 3, symbol: 'G#m' }],
   46: [{ beat: 1, symbol: 'F#m' }, { beat: 3, symbol: 'B7' }],
   47: [{ beat: 1, symbol: 'E' }, { beat: 3, symbol: 'A' }],
-  48: [{ beat: 1, symbol: 'B' }, { beat: 3, symbol: 'E' }],
-  49: [{ beat: 1, symbol: 'C#m' }, { beat: 3, symbol: 'E' }],
-  50: [{ beat: 1, symbol: 'F#m' }, { beat: 3, symbol: 'B7' }],
-  51: [{ beat: 1, symbol: 'C#m' }, { beat: 3, symbol: 'E' }],
-  52: [{ beat: 1, symbol: 'A' }, { beat: 3, symbol: 'B7' }],
-  53: [{ beat: 1, symbol: 'F#m' }, { beat: 3, symbol: 'B7' }],
+  48: [{ beat: 1, symbol: 'B' }, { beat: 3, symbol: 'E' }, { beat: 4, symbol: 'B/D#' }],
+  49: [{ beat: 1, symbol: 'C#m' }, { beat: 3, symbol: 'G#m' }],
+  50: [{ beat: 1, symbol: 'F#m' }, { beat: 3, symbol: 'G#7' }],
+  51: [{ beat: 1, symbol: 'C#m' }, { beat: 2, symbol: 'C#m7/B' }, { beat: 3, symbol: 'F#7/A#' }],
+  52: [{ beat: 1, symbol: 'F#m7' }],
+  53: [{ beat: 1, symbol: 'B7' }],
   // Outro (E major)
   54: [{ beat: 1, symbol: 'Amaj7' }],
   55: [{ beat: 1, symbol: 'Emaj7' }, { beat: 3, symbol: 'E/G#' }],
   56: [{ beat: 1, symbol: 'Amaj7' }],
   57: [{ beat: 1, symbol: 'Emaj7' }, { beat: 3, symbol: 'E/G#' }],
   58: [{ beat: 1, symbol: 'Amaj7' }],
-  59: [{ beat: 1, symbol: 'B5/F#' }],
+  59: [{ beat: 1, symbol: 'E' }],
+};
+
+// Authentic studio-recording piano accompaniment overrides for measures where
+// ChongChong v3 simplified the original harmony (Eb -> Bb/D -> Cm -> Gm,
+// Fm -> G7 -> Cm -> Cm7/Bb -> F7/A -> Fm7 -> Bb7, plus E major final chorus & tonic E outro).
+const VERSE_BB_EB_BBD = {
+  rh: [
+    { p: ['Bb3', 'D4', 'F4'], d: 1 },
+    { p: ['Bb3', 'D4', 'F4'], d: 1 },
+    { p: ['Bb3', 'Eb4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'F4'], d: 1 },
+  ],
+  lh: [
+    { p: ['Bb2', 'Bb3'], d: 2 },
+    { p: ['Eb2', 'Eb3'], d: 1 },
+    { p: ['D2', 'D3'], d: 1 },
+  ],
+};
+
+const VERSE_CM7_GM = {
+  rh: [
+    { p: ['Bb3', 'C4', 'Eb4'], d: 1 },
+    { p: ['Bb3', 'C4', 'Eb4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+  ],
+  lh: [
+    { p: 'C3', d: 2 },
+    { p: ['G2', 'G3'], d: 2 },
+  ],
+};
+
+const VERSE_CM_GM = {
+  rh: [
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+  ],
+  lh: [
+    { p: 'C3', d: 2 },
+    { p: ['G2', 'G3'], d: 2 },
+  ],
+};
+
+const CHORUS_BB_EB_BBD = {
+  rh: [
+    { p: ['D4', 'F4', 'Bb4'], d: 1 },
+    { p: ['D4', 'F4', 'Ab4'], d: 1 },
+    { p: ['Eb4', 'G4', 'Bb4'], d: 1 },
+    { p: ['D4', 'F4', 'Bb4'], d: 1 },
+  ],
+  lh: [
+    { p: 'Bb2', d: 0.5 },
+    { p: 'F3', d: 0.5 },
+    { p: 'Bb3', d: 1 },
+    { p: ['Eb3', 'Bb3'], d: 1 },
+    { p: ['D3', 'Bb3'], d: 1 },
+  ],
+};
+
+const CHORUS_CM_GM = {
+  rh: [
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+    { p: ['Bb3', 'D4', 'G4'], d: 1 },
+  ],
+  lh: [
+    { p: 'C3', d: 0.5 },
+    { p: 'G3', d: 0.5 },
+    { p: 'C4', d: 0.5 },
+    { p: 'G3', d: 0.5 },
+    { p: 'G2', d: 0.5 },
+    { p: 'D3', d: 0.5 },
+    { p: 'G3', d: 1 },
+  ],
+};
+
+const CHORUS_FM_G7 = {
+  rh: [
+    { p: ['C4', 'F4', 'Ab4'], d: 1 },
+    { p: ['C4', 'F4', 'Ab4'], d: 1 },
+    { p: ['B3', 'D4', 'F4', 'G4'], d: 1 },
+    { p: ['B3', 'D4', 'F4', 'G4'], d: 1 },
+  ],
+  lh: [
+    { p: 'F2', d: 0.5 },
+    { p: 'C3', d: 0.5 },
+    { p: 'F3', d: 0.5 },
+    { p: 'Ab3', d: 0.5 },
+    { p: 'G2', d: 0.5 },
+    { p: 'D3', d: 0.5 },
+    { p: 'G3', d: 0.5 },
+    { p: 'B3', d: 0.5 },
+  ],
+};
+
+const CHORUS_CM_WALKDOWN = {
+  rh: [
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['C4', 'Eb4', 'G4'], d: 1 },
+    { p: ['C4', 'Eb4', 'F4'], d: 2 },
+  ],
+  lh: [
+    { p: 'C3', d: 0.25 },
+    { p: 'G3', d: 0.25 },
+    { p: 'C4', d: 0.25 },
+    { p: 'Eb4', d: 0.25 },
+    { p: 'Bb2', d: 0.25 },
+    { p: 'G3', d: 0.25 },
+    { p: 'C4', d: 0.25 },
+    { p: 'Eb4', d: 0.25 },
+    { p: ['A2', 'F3', 'A3'], d: 2 },
+  ],
+};
+
+const CHORUS_FM7 = {
+  rh: [
+    { p: ['C4', 'Eb4', 'F4', 'Ab4'], d: 1 },
+    { p: ['C4', 'Eb4', 'F4', 'Ab4'], d: 1 },
+    { p: ['C4', 'Eb4', 'F4', 'Ab4'], d: 1 },
+    { p: ['C4', 'Eb4', 'F4', 'Ab4'], d: 1 },
+  ],
+  lh: [
+    { p: 'F2', d: 0.5 },
+    { p: 'C3', d: 0.5 },
+    { p: 'F3', d: 0.5 },
+    { p: 'Ab3', d: 0.5 },
+    { p: 'F2', d: 0.5 },
+    { p: 'C3', d: 0.5 },
+    { p: 'F3', d: 1 },
+  ],
+};
+
+const CHORUS_BB7 = {
+  rh: [
+    { p: ['D4', 'F4', 'Ab4', 'Bb4'], d: 1 },
+    { p: ['D4', 'F4', 'Ab4', 'Bb4'], d: 1 },
+    { p: ['D4', 'F4', 'Ab4', 'Bb4'], d: 1 },
+    { p: ['D4', 'F4', 'Ab4', 'Bb4'], d: 1 },
+  ],
+  lh: [
+    { p: 'Bb2', d: 0.5 },
+    { p: 'F3', d: 0.5 },
+    { p: 'Bb3', d: 0.5 },
+    { p: 'D4', d: 0.5 },
+    { p: 'Bb2', d: 0.5 },
+    { p: 'F3', d: 0.5 },
+    { p: 'Bb3', d: 1 },
+  ],
+};
+
+const FINAL_B_E_BDS = {
+  rh: [
+    { p: ['D#4', 'F#4', 'B4'], d: 1 },
+    { p: ['D#4', 'F#4', 'A4'], d: 1 },
+    { p: ['E4', 'G#4', 'B4'], d: 1 },
+    { p: ['D#4', 'F#4', 'B4'], d: 1 },
+  ],
+  lh: [
+    { p: 'B2', d: 0.5 },
+    { p: 'F#3', d: 0.5 },
+    { p: 'B3', d: 1 },
+    { p: ['E3', 'B3'], d: 1 },
+    { p: ['D#3', 'B3'], d: 1 },
+  ],
+};
+
+const FINAL_CSM_GSM = {
+  rh: [
+    { p: ['C#4', 'E4', 'G#4'], d: 1 },
+    { p: ['C#4', 'E4', 'G#4'], d: 1 },
+    { p: ['B3', 'D#4', 'G#4'], d: 1 },
+    { p: ['B3', 'D#4', 'G#4'], d: 1 },
+  ],
+  lh: [
+    { p: 'C#3', d: 0.5 },
+    { p: 'G#3', d: 0.5 },
+    { p: 'C#4', d: 0.5 },
+    { p: 'G#3', d: 0.5 },
+    { p: 'G#2', d: 0.5 },
+    { p: 'D#3', d: 0.5 },
+    { p: 'G#3', d: 1 },
+  ],
+};
+
+const FINAL_FSM_GS7 = {
+  rh: [
+    { p: ['C#4', 'F#4', 'A4'], d: 1 },
+    { p: ['C#4', 'F#4', 'A4'], d: 1 },
+    { p: ['B#3', 'D#4', 'F#4', 'G#4'], d: 1 },
+    { p: ['B#3', 'D#4', 'F#4', 'G#4'], d: 1 },
+  ],
+  lh: [
+    { p: 'F#2', d: 0.5 },
+    { p: 'C#3', d: 0.5 },
+    { p: 'F#3', d: 0.5 },
+    { p: 'A3', d: 0.5 },
+    { p: 'G#2', d: 0.5 },
+    { p: 'D#3', d: 0.5 },
+    { p: 'G#3', d: 0.5 },
+    { p: 'B#3', d: 0.5 },
+  ],
+};
+
+const FINAL_CSM_WALKDOWN = {
+  rh: [
+    { p: ['C#4', 'E4', 'G#4'], d: 1 },
+    { p: ['C#4', 'E4', 'G#4'], d: 1 },
+    { p: ['C#4', 'E4', 'F#4'], d: 2 },
+  ],
+  lh: [
+    { p: 'C#3', d: 0.25 },
+    { p: 'G#3', d: 0.25 },
+    { p: 'C#4', d: 0.25 },
+    { p: 'E4', d: 0.25 },
+    { p: 'B2', d: 0.25 },
+    { p: 'G#3', d: 0.25 },
+    { p: 'C#4', d: 0.25 },
+    { p: 'E4', d: 0.25 },
+    { p: ['A#2', 'F#3', 'A#3'], d: 2 },
+  ],
+};
+
+const FINAL_FSM7 = {
+  rh: [
+    { p: ['C#4', 'E4', 'F#4', 'A4'], d: 1 },
+    { p: ['C#4', 'E4', 'F#4', 'A4'], d: 1 },
+    { p: ['C#4', 'E4', 'F#4', 'A4'], d: 1 },
+    { p: ['C#4', 'E4', 'F#4', 'A4'], d: 1 },
+  ],
+  lh: [
+    { p: 'F#2', d: 0.5 },
+    { p: 'C#3', d: 0.5 },
+    { p: 'F#3', d: 0.5 },
+    { p: 'A3', d: 0.5 },
+    { p: 'F#2', d: 0.5 },
+    { p: 'C#3', d: 0.5 },
+    { p: 'F#3', d: 1 },
+  ],
+};
+
+const FINAL_B7 = {
+  rh: [
+    { p: ['D#4', 'F#4', 'A4', 'B4'], d: 1 },
+    { p: ['D#4', 'F#4', 'A4', 'B4'], d: 1 },
+    { p: ['D#4', 'F#4', 'A4', 'B4'], d: 1 },
+    { p: ['D#4', 'F#4', 'A4', 'B4'], d: 1 },
+  ],
+  lh: [
+    { p: 'B2', d: 0.5 },
+    { p: 'F#3', d: 0.5 },
+    { p: 'B3', d: 0.5 },
+    { p: 'D#4', d: 0.5 },
+    { p: 'B2', d: 0.5 },
+    { p: 'F#3', d: 0.5 },
+    { p: 'B3', d: 1 },
+  ],
+};
+
+const OUTRO_E_RESOLVE = {
+  rh: [{ p: ['G#3', 'B3', 'E4'], d: 4 }],
+  lh: [{ p: ['E2', 'B2', 'E3'], d: 4 }],
+};
+
+const ORIGINAL_PIANO_OVERRIDES = {
+  6: VERSE_BB_EB_BBD,
+  7: VERSE_CM7_GM,
+  10: VERSE_BB_EB_BBD,
+  11: VERSE_CM_GM,
+  14: CHORUS_BB_EB_BBD,
+  15: CHORUS_CM_GM,
+  18: CHORUS_BB_EB_BBD,
+  19: CHORUS_CM_GM,
+  20: CHORUS_FM_G7,
+  21: CHORUS_CM_WALKDOWN,
+  22: CHORUS_FM7,
+  23: CHORUS_BB7,
+  29: VERSE_BB_EB_BBD,
+  30: VERSE_CM7_GM,
+  33: VERSE_BB_EB_BBD,
+  34: VERSE_CM_GM,
+  44: FINAL_B_E_BDS,
+  45: FINAL_CSM_GSM,
+  48: FINAL_B_E_BDS,
+  49: FINAL_CSM_GSM,
+  50: FINAL_FSM_GS7,
+  51: FINAL_CSM_WALKDOWN,
+  52: FINAL_FSM7,
+  53: FINAL_B7,
+  59: OUTRO_E_RESOLVE,
 };
 
 function main() {
@@ -454,7 +747,9 @@ function main() {
     const vocal = voiceByMeasure[idx];
     let piano = clone.parts.piano;
 
-    if (ACCOMP_MEASURES.has(mNum)) {
+    if (ORIGINAL_PIANO_OVERRIDES[mNum]) {
+      piano = structuredClone(ORIGINAL_PIANO_OVERRIDES[mNum]);
+    } else if (ACCOMP_MEASURES.has(mNum)) {
       piano = {
         rh: buildPianoHandMeasure(v3.tracks[1], mNum),
         lh: buildPianoHandMeasure(v3.tracks[2], mNum),
