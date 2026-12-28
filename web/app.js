@@ -29,7 +29,7 @@ const state = {
   visibleParts: {},
   volumes: {},
   bpm: BASE_BPM,
-  zoom: 0.85,
+  zoom: 1.0,
   userSetZoom: false,
   isPlaying: false,
   rafId: null,
@@ -296,8 +296,8 @@ function isMobileViewport() {
 
 function getDefaultZoomForViewport() {
   if (window.innerWidth <= 640) return 0.55;
-  if (window.innerWidth <= 900) return 0.72;
-  return 0.85;
+  if (window.innerWidth <= 900) return 0.85;
+  return 1.0;
 }
 
 function getOsmdOptions() {
