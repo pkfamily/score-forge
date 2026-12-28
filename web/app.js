@@ -883,6 +883,176 @@ function annotateRenderedSvg() {
   annotateLyricGlosses();
 }
 
+function getStaffEntryCenterX(entry, stageRect, offsetX, unitPx, minX, maxX) {
+  const noteXs = [];
+  let hasVisibleNote = false;
+  let hasVisibleRest = false;
+
+  const gves = entry?.graphicalVoiceEntries || [];
+  for (const gve of gves) {
+    const notes = gve?.notes || [];
+    for (const gNote of notes) {
+      const sourceNote = gNote?.sourceNote;
+      if (!sourceNote || sourceNote.PrintObject === false) continue;
+      if (sourceNote.IsGraceNote) continue;
+      const isRest = typeof sourceNote.isRest === 'function' && sourceNote.isRest();
+      if (isRest) {
+        hasVisibleRest = true;
+        continue;
+      }
+
+      const vfNote = Array.isArray(gNote.vfnote) ? gNote.vfnote[0] : null;
+      const tabEl =
+        (vfNote && typeof vfNote.getSVGElement === 'function' ? vfNote.getSVGElement() : null) ||
+        vfNote?.attrs?.el ||
+        null;
+      if (tabEl && tabEl.style?.display === 'none') continue;
+
+      hasVisibleNote = true;
+      const nhEl = getNoteheadSvgElement(gNote);
+      if (nhEl && typeof nhEl.getBoundingClientRect === 'function') {
+        const r = nhEl.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) {
+          const cx = r.left + r.width / 2 - stageRect.left;
+          if (cx >= minX - 4 && cx <= maxX + 4) {
+            noteXs.push(cx);
+            continue;
+          }
+        }
+      }
+
+      if (tabEl && typeof tabEl.getBoundingClientRect === 'function') {
+        const r = tabEl.getBoundingClientRect();
+        if (r && r.width > 0 && r.height > 0) {
+          const cx = r.left + r.width / 2 - stageRect.left;
+          if (cx >= minX - 4 && cx <= maxX + 4) {
+            noteXs.push(cx);
+            continue;
+          }
+        }
+      }
+
+      const gAbs = gNote.PositionAndShape?.AbsolutePosition;
+      if (gAbs && Number.isFinite(gAbs.x)) {
+        const cx = offsetX + (gAbs.x + 0.55) * unitPx;
+        if (cx >= minX - 4 && cx <= maxX + 4) noteXs.push(cx);
+      }
+    }
+  }
+
+  if (noteXs.length) {
+    // Use the leftmost simultaneous notehead so displaced chord seconds don't skew right
+    return { x: Math.min(...noteXs), isNote: true };
+  }
+
+  if (hasVisibleNote || hasVisibleRest) {
+    const absPos = entry?.PositionAndShape?.AbsolutePosition;
+    if (absPos && Number.isFinite(absPos.x)) {
+      const cx = offsetX + (absPos.x + 0.55) * unitPx;
+      if (cx >= minX - 4 && cx <= maxX + 4) {
+        return { x: cx, isNote: hasVisibleNote };
+      }
+    }
+  }
+
+  return null;
+}
+
+function buildMeasureBeatAnchors(validMeasures, stageRect, offsetX, unitPx, boxLeft, boxRight, noteStartX, noteEndX, measureBeats) {
+  const byBeat = new Map();
+
+  for (const staffMeasure of validMeasures) {
+    const staffEntries = staffMeasure.staffEntries || [];
+    for (const entry of staffEntries) {
+      const ts = entry?.relInMeasureTimestamp || entry?.sourceStaffEntry?.Timestamp;
+      const realVal = ts?.RealValue;
+      if (!Number.isFinite(realVal) || realVal < 0) continue;
+      const beat = Math.round(realVal * 4000) / 1000;
+      if (beat >= measureBeats - 0.001) continue;
+
+      const info = getStaffEntryCenterX(entry, stageRect, offsetX, unitPx, boxLeft, boxRight);
+      if (!info) continue;
+
+      // Skip centered whole-measure rests so empty measures sweep smoothly from noteStartX to noteEndX
+      if (!info.isNote && staffEntries.length === 1 && beat < 0.001) continue;
+
+      let bucket = byBeat.get(beat);
+      if (!bucket) {
+        bucket = { noteXs: [], restXs: [] };
+        byBeat.set(beat, bucket);
+      }
+      if (info.isNote) bucket.noteXs.push(info.x);
+      else bucket.restXs.push(info.x);
+    }
+  }
+
+  if (!byBeat.size) {
+    return [
+      { beat: 0, x: noteStartX },
+      { beat: measureBeats, x: Math.max(noteStartX, noteEndX) },
+    ];
+  }
+
+  const raw = [];
+  for (const [beat, bucket] of byBeat.entries()) {
+    const xs = bucket.noteXs.length ? bucket.noteXs : bucket.restXs;
+    if (!xs.length) continue;
+    const avgX = xs.reduce((a, b) => a + b, 0) / xs.length;
+    raw.push({
+      beat,
+      x: Math.max(boxLeft, Math.min(boxRight, avgX)),
+    });
+  }
+
+  raw.sort((a, b) => a.beat - b.beat);
+  if (!raw.length) {
+    return [
+      { beat: 0, x: noteStartX },
+      { beat: measureBeats, x: Math.max(noteStartX, noteEndX) },
+    ];
+  }
+
+  const anchors = [];
+  if (raw[0].beat > 0.001) {
+    anchors.push({ beat: 0, x: Math.min(noteStartX, raw[0].x) });
+  }
+  for (const pt of raw) {
+    const prev = anchors[anchors.length - 1];
+    const monoX = prev ? Math.max(prev.x, pt.x) : pt.x;
+    anchors.push({ beat: pt.beat, x: monoX });
+  }
+  const last = anchors[anchors.length - 1];
+  if (last.beat < measureBeats - 0.001) {
+    anchors.push({ beat: measureBeats, x: Math.max(last.x, noteEndX) });
+  }
+
+  return anchors;
+}
+
+function getPlayheadXForBeat(box, beatInMeasure, totalBeats) {
+  const anchors = box.beatAnchors;
+  if (!anchors || anchors.length < 2) {
+    const frac = Math.max(0, Math.min(1, beatInMeasure / (totalBeats || 4)));
+    return box.noteStartX + (box.noteEndX - box.noteStartX) * frac;
+  }
+
+  const maxBeat = anchors[anchors.length - 1].beat;
+  const b = Math.max(0, Math.min(maxBeat, beatInMeasure));
+  let lo = 0;
+  let hi = anchors.length - 2;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (anchors[mid].beat <= b) lo = mid;
+    else hi = mid - 1;
+  }
+  const a = anchors[lo];
+  const c = anchors[lo + 1];
+  const span = c.beat - a.beat;
+  if (span <= 0.0001) return a.x;
+  const t = Math.max(0, Math.min(1, (b - a.beat) / span));
+  return a.x + (c.x - a.x) * t;
+}
+
 function computeMeasureBoxes() {
   state.measureBoxes.clear();
   if (!state.osmd || !state.osmd.graphic || !state.osmd.graphic.measureList) return;
@@ -961,6 +1131,19 @@ function computeMeasureBoxes() {
 
     const noteStartX = x + width * noteStartRatio;
     const noteEndX = x + width * noteEndRatio;
+    const sourceDur = topMeasure.parentSourceMeasure?.Duration?.RealValue;
+    const measureBeats = Number.isFinite(sourceDur) && sourceDur > 0 ? sourceDur * 4 : 4;
+    const beatAnchors = buildMeasureBeatAnchors(
+      valid,
+      stageRect,
+      offsetX,
+      unitPx,
+      x,
+      x + width,
+      noteStartX,
+      noteEndX,
+      measureBeats
+    );
 
     state.measureBoxes.set(measureNumber, {
       measureNumber,
@@ -972,6 +1155,7 @@ function computeMeasureBoxes() {
       height,
       noteStartX,
       noteEndX,
+      beatAnchors,
     });
   }
 
@@ -1154,8 +1338,7 @@ function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentT
   const box = state.measureBoxes.get(currentM.measureNumber);
   if (!box) return;
 
-  const frac = Math.max(0, Math.min(1, beatInMeasure / (currentM.beats || 4)));
-  const playheadX = box.noteStartX + (box.noteEndX - box.noteStartX) * frac;
+  const playheadX = getPlayheadXForBeat(box, beatInMeasure, currentM.beats || 4);
 
   const padY = 6;
   const top = Math.max(24, box.y - padY);
