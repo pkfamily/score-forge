@@ -29,6 +29,8 @@ const state = {
   visibleParts: {},
   volumes: {},
   bpm: BASE_BPM,
+  zoom: 0.85,
+  userSetZoom: false,
   isPlaying: false,
   rafId: null,
   theme: 'dark',
@@ -288,18 +290,72 @@ function getCurrentSeconds() {
   return master ? master.currentTime : 0;
 }
 
+function isMobileViewport() {
+  return window.innerWidth <= 640;
+}
+
+function getDefaultZoomForViewport() {
+  if (window.innerWidth <= 640) return 0.55;
+  if (window.innerWidth <= 900) return 0.72;
+  return 0.85;
+}
+
+function getOsmdOptions() {
+  const isMobile = isMobileViewport();
+  return {
+    autoResize: false,
+    autoGenerateMultipleRestMeasuresFromRestMeasures: false,
+    drawTitle: !isMobile,
+    drawSubtitle: !isMobile,
+    drawComposer: !isMobile,
+    drawCredits: !isMobile,
+    drawPartNames: !isMobile,
+    drawMeasureNumbers: true,
+    ...OSMD_BASE_COLORS,
+  };
+}
+
+function syncZoomControlsUI(zoomVal = state.zoom) {
+  const pct = Math.round(zoomVal * 100);
+  if (els.zoomSlider) els.zoomSlider.value = String(pct);
+  if (els.zoomVal) els.zoomVal.textContent = `${pct}%`;
+}
+
 function applyBaseRulesToOSMD() {
   if (!state.osmd) return;
-  state.osmd.setOptions(OSMD_BASE_COLORS);
+  const isMobile = isMobileViewport();
+  state.osmd.setOptions(getOsmdOptions());
   if (state.osmd.EngravingRules) {
-    state.osmd.EngravingRules.DefaultColorMusic = OSMD_BASE_COLORS.defaultColorMusic;
-    state.osmd.EngravingRules.DefaultColorTitle = OSMD_BASE_COLORS.defaultColorTitle;
-    state.osmd.EngravingRules.DefaultColorLabel = OSMD_BASE_COLORS.defaultColorLabel;
-    state.osmd.EngravingRules.DefaultColorRest = OSMD_BASE_COLORS.defaultColorRest;
-    state.osmd.EngravingRules.DefaultColorStem = OSMD_BASE_COLORS.defaultColorStem;
-    state.osmd.EngravingRules.DefaultColorNotehead = OSMD_BASE_COLORS.defaultColorNotehead;
-    state.osmd.EngravingRules.PageBackgroundColor = OSMD_BASE_COLORS.pageBackgroundColor;
-    state.osmd.EngravingRules.RenderMultipleRestMeasures = false;
+    const r = state.osmd.EngravingRules;
+    r.DefaultColorMusic = OSMD_BASE_COLORS.defaultColorMusic;
+    r.DefaultColorTitle = OSMD_BASE_COLORS.defaultColorTitle;
+    r.DefaultColorLabel = OSMD_BASE_COLORS.defaultColorLabel;
+    r.DefaultColorRest = OSMD_BASE_COLORS.defaultColorRest;
+    r.DefaultColorStem = OSMD_BASE_COLORS.defaultColorStem;
+    r.DefaultColorNotehead = OSMD_BASE_COLORS.defaultColorNotehead;
+    r.PageBackgroundColor = OSMD_BASE_COLORS.pageBackgroundColor;
+    r.RenderMultipleRestMeasures = false;
+    if (isMobile) {
+      r.PageLeftMargin = 0.8;
+      r.PageRightMargin = 0.8;
+      r.PageTopMargin = 2.2;
+      r.SystemLeftMargin = 0.0;
+      r.SystemRightMargin = 0.0;
+      r.MinimumDistanceBetweenSystems = 7.5;
+      r.MinNoteDistance = 2.4;
+      r.VoiceSpacingMultiplierVexflow = 0.9;
+      r.VoiceSpacingAddendVexflow = 3.2;
+    } else {
+      r.PageLeftMargin = 5.0;
+      r.PageRightMargin = 5.0;
+      r.PageTopMargin = 5.0;
+      r.SystemLeftMargin = 0.0;
+      r.SystemRightMargin = 0.0;
+      r.MinimumDistanceBetweenSystems = 7.0;
+      r.MinNoteDistance = 2.0;
+      r.VoiceSpacingMultiplierVexflow = 0.85;
+      r.VoiceSpacingAddendVexflow = 3.0;
+    }
   }
 }
 
@@ -798,8 +854,10 @@ function buildTimeMarkers() {
     marker.className = 'time-marker';
     if (hasRehearsal) marker.classList.add('rehearsal');
 
-    const top = Math.max(4, box.y - 24);
-    marker.style.left = `${Math.max(4, box.x)}px`;
+    const isMobile = isMobileViewport();
+    const top = Math.max(2, box.y - (isMobile ? 20 : 24));
+    const leftOffset = isMobile && box.isFirstInSystem ? 22 : 0;
+    marker.style.left = `${Math.max(4, box.x + leftOffset)}px`;
     marker.style.top = `${top}px`;
 
     const buttons = [];
@@ -1798,9 +1856,10 @@ function getVisibilityMask() {
 }
 
 function getRenderCacheKey() {
-  const zoomPct = Math.round((state.osmd?.zoom || 0.85) * 100);
+  const zoomPct = Math.round((state.zoom || 0.85) * 100);
   const width = Math.round(els.osmdContainer?.clientWidth || 0);
-  return `${getScoreKey()}|${zoomPct}|${width}|${getVisibilityMask()}`;
+  const mobileFlag = isMobileViewport() ? 'm' : 'd';
+  return `${getScoreKey()}|${mobileFlag}|${zoomPct}|${width}|${getVisibilityMask()}`;
 }
 
 function saveToRenderCache(key) {
@@ -2025,20 +2084,12 @@ function buildSectionPills() {
 }
 
 function createOSMDInstance() {
-  const currentZoom = state.osmd?.zoom || (Number(els.zoomSlider?.value) || 85) / 100;
   els.osmdContainer.replaceChildren();
-  state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
-    autoResize: false,
-    autoGenerateMultipleRestMeasuresFromRestMeasures: false,
-    drawTitle: true,
-    drawSubtitle: true,
-    drawComposer: true,
-    drawCredits: true,
-    drawPartNames: true,
-    drawMeasureNumbers: true,
-    ...OSMD_BASE_COLORS,
-  });
-  state.osmd.zoom = currentZoom;
+  state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(
+    els.osmdContainer,
+    getOsmdOptions()
+  );
+  state.osmd.zoom = state.zoom;
   state.osmdLoadedMode = null;
   return state.osmd;
 }
@@ -2079,6 +2130,8 @@ async function renderScore({ updateGraphic = false, skipCache = false } = {}) {
   }
 
   applyBaseRulesToOSMD();
+  // Always apply zoom after load(), since osmd.load() resets osmd.zoom to 1.0
+  state.osmd.zoom = state.zoom;
   const visibilityChanged = applyVisiblePartsToOSMD();
   if ((updateGraphic || visibilityChanged) && typeof state.osmd.updateGraphic === 'function') {
     state.osmd.updateGraphic();
@@ -2492,10 +2545,12 @@ async function init() {
   els.zoomSlider.addEventListener('input', (e) => {
     const pct = Number(e.target.value);
     els.zoomVal.textContent = `${pct}%`;
+    state.zoom = pct / 100;
+    state.userSetZoom = true;
     if (state.osmd) {
       clearTimeout(zoomTimer);
       zoomTimer = setTimeout(() => {
-        state.osmd.zoom = pct / 100;
+        state.osmd.zoom = state.zoom;
         renderScore();
       }, 60);
     }
@@ -2503,6 +2558,7 @@ async function init() {
 
   let resizeTimer = null;
   let lastContainerWidth = Math.round(els.osmdContainer?.clientWidth || 0);
+  let lastIsMobile = isMobileViewport();
   window.addEventListener('resize', () => {
     if (window.innerWidth > 1024) {
       setMobileMixerOpen(false);
@@ -2514,11 +2570,18 @@ async function init() {
     resizeTimer = setTimeout(() => {
       if (!state.osmd) return;
       const nextWidth = Math.round(els.osmdContainer?.clientWidth || 0);
-      if (nextWidth > 0 && Math.abs(nextWidth - lastContainerWidth) > 8) {
+      const nextIsMobile = isMobileViewport();
+      const crossedBreakpoint = nextIsMobile !== lastIsMobile;
+      if (crossedBreakpoint || (nextWidth > 0 && Math.abs(nextWidth - lastContainerWidth) > 8)) {
         lastContainerWidth = nextWidth;
+        lastIsMobile = nextIsMobile;
+        if (!state.userSetZoom) {
+          state.zoom = getDefaultZoomForViewport();
+          syncZoomControlsUI(state.zoom);
+        }
         state.renderCache.clear();
         state.activeCacheKey = null;
-        renderScore({ skipCache: true });
+        renderScore({ updateGraphic: crossedBreakpoint, skipCache: true });
       }
     }, 250);
   });
@@ -2587,28 +2650,9 @@ async function init() {
     }
     state.xmlCache[initialScoreKey] = xmlText;
     if (window.opensheetmusicdisplay) {
-      const isMobile = window.innerWidth <= 640;
-      state.osmd = new window.opensheetmusicdisplay.OpenSheetMusicDisplay(els.osmdContainer, {
-        autoResize: false,
-        autoGenerateMultipleRestMeasuresFromRestMeasures: false,
-        drawTitle: !isMobile,
-        drawSubtitle: !isMobile,
-        drawComposer: !isMobile,
-        drawCredits: !isMobile,
-        drawPartNames: !isMobile,
-        drawMeasureNumbers: true,
-        ...OSMD_BASE_COLORS,
-      });
-      if (isMobile && state.osmd.EngravingRules) {
-        state.osmd.EngravingRules.PageLeftMargin = 1.0;
-        state.osmd.EngravingRules.PageRightMargin = 1.0;
-        state.osmd.EngravingRules.PageTopMargin = 1.5;
-      }
-      const initialZoom = isMobile ? 0.5 : window.innerWidth <= 900 ? 0.72 : 0.85;
-      state.osmd.zoom = initialZoom;
-      const initialZoomPct = Math.round(initialZoom * 100);
-      if (els.zoomSlider) els.zoomSlider.value = String(initialZoomPct);
-      if (els.zoomVal) els.zoomVal.textContent = `${initialZoomPct}%`;
+      state.zoom = getDefaultZoomForViewport();
+      syncZoomControlsUI(state.zoom);
+      createOSMDInstance();
       await state.osmd.load(xmlText);
       state.osmdLoadedMode = initialScoreKey;
       els.scoreStatus.style.display = 'none';

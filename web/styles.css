@@ -1705,14 +1705,30 @@ body.theme-light-mode .chord-next-bar {
   }
 
   .score-viewport {
-    padding: 8px;
-    overflow-y: scroll;
+    padding: 4px;
+    overflow-y: auto;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #353c59 transparent;
+  }
+
+  .score-viewport::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .score-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .score-viewport::-webkit-scrollbar-thumb {
+    background: rgba(111, 124, 166, 0.45);
+    border-radius: 999px;
   }
 
   .score-stage {
-    padding: 8px 4px;
+    padding: 6px 2px;
     border-radius: 8px;
     min-height: 240px;
   }
