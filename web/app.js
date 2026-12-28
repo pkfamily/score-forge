@@ -341,16 +341,19 @@ function applyBaseRulesToOSMD() {
     r.DefaultColorNotehead = OSMD_BASE_COLORS.defaultColorNotehead;
     r.PageBackgroundColor = OSMD_BASE_COLORS.pageBackgroundColor;
     r.RenderMultipleRestMeasures = false;
+    const isRomanLyrics = state.lyricMode === 'pinyin' && Boolean(CURRENT_TRACK?.hasPinyinLyrics);
     if (isMobile) {
-      r.PageLeftMargin = 0.8;
-      r.PageRightMargin = 0.8;
+      r.PageLeftMargin = isRomanLyrics ? 1.2 : 0.8;
+      r.PageRightMargin = isRomanLyrics ? 1.6 : 0.8;
       r.PageTopMargin = 2.2;
       r.SystemLeftMargin = 0.0;
       r.SystemRightMargin = 0.0;
       r.MinimumDistanceBetweenSystems = 7.5;
-      r.MinNoteDistance = 2.4;
-      r.VoiceSpacingMultiplierVexflow = 0.9;
-      r.VoiceSpacingAddendVexflow = 3.2;
+      r.MinNoteDistance = isRomanLyrics ? 2.6 : 2.4;
+      r.VoiceSpacingMultiplierVexflow = isRomanLyrics ? 1.0 : 0.9;
+      r.VoiceSpacingAddendVexflow = isRomanLyrics ? 3.8 : 3.2;
+      r.LyricsHeight = isRomanLyrics ? 1.38 : 2.0;
+      r.HorizontalBetweenLyricsDistance = isRomanLyrics ? 0.7 : 0.25;
     } else {
       r.PageLeftMargin = 5.0;
       r.PageRightMargin = 5.0;
@@ -361,6 +364,8 @@ function applyBaseRulesToOSMD() {
       r.MinNoteDistance = 2.0;
       r.VoiceSpacingMultiplierVexflow = 0.85;
       r.VoiceSpacingAddendVexflow = 3.0;
+      r.LyricsHeight = isRomanLyrics ? 1.75 : 2.0;
+      r.HorizontalBetweenLyricsDistance = isRomanLyrics ? 0.5 : 0.25;
     }
   }
 }
@@ -2268,6 +2273,7 @@ function createOSMDInstance() {
     els.osmdContainer,
     getOsmdOptions()
   );
+  applyBaseRulesToOSMD();
   state.osmd.zoom = state.zoom;
   state.osmdLoadedMode = null;
   return state.osmd;
@@ -2397,6 +2403,9 @@ function syncLyricModeUI() {
     els.btnLyricsPinyin.textContent = romanLabel;
     els.btnLyricsPinyin.title = `Show ${romanLabel} lyrics`;
     els.btnLyricsPinyin.classList.toggle('active', state.lyricMode === 'pinyin');
+  }
+  if (els.scoreStage) {
+    els.scoreStage.classList.toggle('lyric-mode-roman', hasPinyin && state.lyricMode === 'pinyin');
   }
 }
 

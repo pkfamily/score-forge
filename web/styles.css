@@ -1050,6 +1050,11 @@ body.theme-light-mode .chord-next-bar {
 }
 
 /* Interactive lyric gloss hit targets & combined-phrase highlight */
+.score-stage.lyric-mode-roman #osmd-container svg text.sf-lyric-gloss {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
 #osmd-container svg rect.sf-lyric-hit {
   fill: transparent;
   stroke: transparent;
