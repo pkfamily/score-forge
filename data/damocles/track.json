@@ -12,6 +12,7 @@
   "coverAlt": "Damocles (一髮懸劍) Chinese ink-wash watercolor artwork showing a weary hooded figure on a weathered gilded throne inside a stone pavilion above a sea of clouds beneath a sword suspended by a single silver thread",
   "defaultBpm": 156,
   "bpmRange": [80, 210],
+  "defaultNoteNames": true,
   "timeSig": "4/4",
   "keyLabel": "F♯ major / D♯ minor (6♯)",
   "keyFifths": 6,

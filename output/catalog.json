@@ -130,7 +130,7 @@
         80,
         210
       ],
-      "defaultNoteNames": false,
+      "defaultNoteNames": true,
       "hasPinyinLyrics": false,
       "lyricLabels": null,
       "timeSig": "4/4",
