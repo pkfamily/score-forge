@@ -252,6 +252,85 @@
       }
     },
     {
+      "slug": "shuo-hao-bu-ku",
+      "title": "Won't Cry",
+      "titleCn": "说好不哭",
+      "subtitle": "Vocal & Piano Accompaniment",
+      "artist": "周杰伦 / 阿信 (Jay Chou & Ashin)",
+      "creditLine": "Vocal & Piano Accompaniment · 周杰伦 / 阿信 (Jay Chou & Ashin) · 2019",
+      "description": "Jay Chou and Mayday's Ashin collaborate on this poignant B♭ major piano ballad — arranged for lead vocal (with Mandarin lyrics, Pinyin toggle & hover translations) and expressive grand-staff piano accompaniment from the signature intro through the emotional ritardando outro.",
+      "cover": "/assets/shuo-hao-bu-ku-cover.jpg",
+      "coverAlt": "Won't Cry (说好不哭) painterly cinematic anime album artwork showing a vintage medium-format film camera and steaming cup on a wooden café table beside a rain-streaked window overlooking a wet Tokyo twilight street with Tokyo Tower glowing in the distance",
+      "defaultBpm": 80,
+      "bpmRange": [
+        50,
+        120
+      ],
+      "defaultNoteNames": true,
+      "hasPinyinLyrics": true,
+      "lyricLabels": {
+        "native": "中文",
+        "roman": "Pinyin"
+      },
+      "timeSig": "4/4",
+      "keyLabel": "B♭ major (2♭)",
+      "tabTuningLabel": "E A D G B E (Standard)",
+      "tabTunings": [
+        {
+          "id": "default",
+          "shortLabel": "6-Str Original",
+          "label": "E A D G B E (Standard)",
+          "strings": 6,
+          "tabXml": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku-tab.musicxml",
+          "tabTxt": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku-tab.txt"
+        }
+      ],
+      "totalMeasures": 68,
+      "playbackMeasures": 68,
+      "totalBeats": 270,
+      "durationSec": 203,
+      "partCount": 2,
+      "parts": [
+        {
+          "id": "P1",
+          "key": "vocal",
+          "name": "Lead Vocal",
+          "label": "Lead Vocal (Lyrics)",
+          "shortLabel": "Vocal",
+          "role": "Lead Vocal Melody & Lyrics",
+          "desc": "Lead vocal melody with Mandarin lyrics and Pinyin toggle — mute in the mixer to sing along with pure piano accompaniment.",
+          "synth": "voice",
+          "defaultVol": 0.88,
+          "homeFret": 8,
+          "isPercussion": false
+        },
+        {
+          "id": "P2",
+          "key": "piano",
+          "name": "Acoustic Grand Piano",
+          "label": "Grand Piano (Accompaniment)",
+          "shortLabel": "Piano",
+          "role": "Grand Staff Piano Accompaniment",
+          "desc": "Full grand-staff piano arrangement with the signature intro, interlude, bridge, and ritardando outro.",
+          "synth": "piano",
+          "defaultVol": 0.95,
+          "homeFret": 7,
+          "isPercussion": false
+        }
+      ],
+      "files": {
+        "musicxml": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku.musicxml",
+        "tabXml": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku-tab.musicxml",
+        "tabTxt": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku-tab.txt",
+        "midi": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku.mid",
+        "audio": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku.m4a",
+        "audioExt": "m4a",
+        "wav": "/output/shuo-hao-bu-ku/shuo-hao-bu-ku.m4a",
+        "timeline": "/output/shuo-hao-bu-ku/timeline.json",
+        "stemsDir": "/output/shuo-hao-bu-ku/stems"
+      }
+    },
+    {
       "slug": "sui-yue-ru-ge",
       "title": "Life is Like a Song",
       "titleCn": "歲月如歌",

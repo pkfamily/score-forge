@@ -1,0 +1,80 @@
+{
+  "phrases": [
+    { "native": "没有了联络", "roman": "méi yǒu le lián luò", "en": "We haven't been in touch" },
+    { "native": "后来的生活", "roman": "hòu lái de shēng huó", "en": "how you've been since then" },
+    { "native": "我都是", "roman": "wǒ dōu shì", "en": "I've only" },
+    { "native": "听别人说", "roman": "tīng bié ren shuō", "en": "heard from others" },
+
+    { "native": "说你怎么了", "roman": "shuō nǐ zěn me le", "en": "talked about how you've been" },
+    { "native": "说你怎么过", "roman": "shuō nǐ zěn me guò", "en": "and what you've been up to" },
+    { "native": "放不下的人", "roman": "fàng bu xià de rén", "en": "the one who can't let go" },
+    { "native": "是我", "roman": "shì wǒ", "en": "is me" },
+
+    { "native": "人多的时候", "roman": "rén duō de shí hou", "en": "When there's a lot of people" },
+    { "native": "就待在角落", "roman": "jiù dài zài jiǎo luò", "en": "I stay in the corner" },
+    { "native": "就怕别人", "roman": "jiù pà bié ren", "en": "I'm afraid others" },
+    { "native": "问起我", "roman": "wèn qǐ wǒ", "en": "will ask me" },
+
+    { "native": "你们怎么了", "roman": "nǐ men zěn me le", "en": "\"What happened between you two?\"" },
+    { "native": "你低着头", "roman": "nǐ dī zhe tóu", "en": "You lower your head" },
+    { "native": "护着我", "roman": "hù zhe wǒ", "en": "You protect me" },
+    { "native": "连抱怨都没有", "roman": "lián bào yuàn dōu méi yǒu", "en": "and don't even complain" },
+
+    { "native": "电话开始躲", "roman": "diàn huà kāi shǐ duǒ", "en": "You started avoiding my calls" },
+    { "native": "从不对我说", "roman": "cóng bù duì wǒ shuō", "en": "You would never tell me" },
+    { "native": "不习惯", "roman": "bù xí guàn", "en": "how you weren't used to" },
+    { "native": "一个人生活", "roman": "yī gè rén shēng huó", "en": "living alone" },
+
+    { "native": "离开我以后", "roman": "lí kāi wǒ yǐ hòu", "en": "After leaving me" },
+    { "native": "要我好好过", "roman": "yào wǒ hǎo hǎo guò", "en": "you wanted me to live well" },
+    { "native": "怕打扰", "roman": "pà dǎ rǎo", "en": "You were afraid to trouble" },
+    { "native": "想自由的我", "roman": "xiǎng zì yóu de wǒ", "en": "me, who wanted freedom" },
+
+    { "native": "都这个时候", "roman": "dōu zhè ge shí hou", "en": "Even at this time" },
+    { "native": "你还在意着", "roman": "nǐ hái zài yì zhe", "en": "you're still caring about" },
+    { "native": "别人是怎么", "roman": "bié ren shì zěn me", "en": "how others" },
+    { "native": "怎么看我的", "roman": "zěn me kàn wǒ de", "en": "see me" },
+    { "native": "拼命解释着", "roman": "pīn mìng jiě shì zhe", "en": "You give it your all to explain" },
+    { "native": "不是我的错", "roman": "bù shì wǒ de cuò", "en": "that it's not my fault" },
+
+    { "native": "是你要走", "roman": "shì nǐ yào zǒu", "en": "and that you were the one who wanted to leave" },
+    { "native": "眼看着你难过", "roman": "yǎn kàn zhe nǐ nán guò", "en": "I watched as you were sad" },
+    { "native": "挽留的话", "roman": "wǎn liú de huà", "en": "anything to urge you to stay" },
+    { "native": "却没有说", "roman": "què méi yǒu shuō", "en": "yet I didn't say" },
+    { "native": "你会微笑放手", "roman": "nǐ huì wēi xiào fàng shǒu", "en": "You would smile and let go" },
+    { "native": "说好不哭", "roman": "shuō hǎo bù kū", "en": "You had said not to cry" },
+    { "native": "让我走", "roman": "ràng wǒ zǒu", "en": "as you let me go" },
+
+    { "native": "电话开始躲", "roman": "diàn huà kāi shǐ duǒ", "en": "You started avoiding my calls" },
+    { "native": "从不对我说", "roman": "cóng bù duì wǒ shuō", "en": "You would never tell me" },
+    { "native": "不习惯", "roman": "bù xí guàn", "en": "how you weren't used to" },
+    { "native": "一个人生活", "roman": "yī gè rén shēng huó", "en": "living alone" },
+
+    { "native": "离开我以后", "roman": "lí kāi wǒ yǐ hòu", "en": "After leaving me" },
+    { "native": "要我好好过", "roman": "yào wǒ hǎo hǎo guò", "en": "you wanted me to live well" },
+    { "native": "怕打扰", "roman": "pà dǎ rǎo", "en": "You were afraid to trouble" },
+    { "native": "想自由的我", "roman": "xiǎng zì yóu de wǒ", "en": "me, who wanted freedom" },
+
+    { "native": "都这个时候", "roman": "dōu zhè ge shí hou", "en": "Even at this time" },
+    { "native": "你还在意着", "roman": "nǐ hái zài yì zhe", "en": "you're still caring about" },
+    { "native": "别人是怎么", "roman": "bié ren shì zěn me", "en": "how others" },
+    { "native": "怎么看我的", "roman": "zěn me kàn wǒ de", "en": "see me" },
+    { "native": "拼命解释着", "roman": "pīn mìng jiě shì zhe", "en": "You give it your all to explain" },
+    { "native": "不是我的错", "roman": "bù shì wǒ de cuò", "en": "that it's not my fault" },
+
+    { "native": "是你要走", "roman": "shì nǐ yào zǒu", "en": "and that you were the one who wanted to leave" },
+    { "native": "眼看着你难过", "roman": "yǎn kàn zhe nǐ nán guò", "en": "I watched as you were sad" },
+    { "native": "挽留的话", "roman": "wǎn liú de huà", "en": "anything to urge you to stay" },
+    { "native": "却没有说", "roman": "què méi yǒu shuō", "en": "yet I didn't say" },
+    { "native": "你会微笑放手", "roman": "nǐ huì wēi xiào fàng shǒu", "en": "You would smile and let go" },
+    { "native": "说好不哭", "roman": "shuō hǎo bù kū", "en": "You had said not to cry" },
+    { "native": "让我走", "roman": "ràng wǒ zǒu", "en": "as you let me go" },
+
+    { "native": "你什么都没有", "roman": "nǐ shén me dōu méi yǒu", "en": "You had nothing" },
+    { "native": "却还为我的梦", "roman": "què hái wéi wǒ de mèng", "en": "yet you still for my dreams" },
+    { "native": "加油", "roman": "jiā yóu", "en": "supported / cheered me on" },
+    { "native": "心疼过了多久", "roman": "xīn téng guò le duō jiǔ", "en": "After your heart has ached for such a long time" },
+    { "native": "还在找理由", "roman": "hái zài zhǎo lǐ yóu", "en": "you're still looking for a reason" },
+    { "native": "等我", "roman": "děng wǒ", "en": "to wait for me" }
+  ]
+}

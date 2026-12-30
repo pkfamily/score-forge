@@ -258,6 +258,7 @@ function applyTempo() {
     const audio = state.stems[inst.key];
     if (audio) audio.playbackRate = rate;
   }
+  smoothClock.lastRate = rate;
 }
 
 async function seekToSeconds(sec, forceScroll = true) {
@@ -275,6 +276,7 @@ async function seekToSeconds(sec, forceScroll = true) {
     const audio = state.stems[inst.key];
     if (audio) audio.currentTime = clamped;
   }
+  resetSmoothClock(clamped);
   if (forceScroll) {
     state.lastScrolledSystemY = null;
   }
@@ -285,15 +287,87 @@ async function seekToSeconds(sec, forceScroll = true) {
     if (seq !== seekSeq || !state.isPlaying) return;
     try {
       await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
+      resetSmoothClock(clamped);
     } catch (err) {
       console.error('Resume after seek failed:', err);
     }
   }
 }
 
-function getCurrentSeconds() {
+// High-resolution playback clock interpolator:
+// HTML5 <audio>.currentTime updates in coarse steps (~50-250ms on Chromium/Windows).
+// Between audio clock ticks we advance smoothly using performance.now() * playbackRate,
+// and gently phase-lock whenever master.currentTime advances (or snap on seeks/jumps).
+const smoothClock = {
+  lastMediaTime: -1,
+  lastPerfMs: 0,
+  lastRate: 1,
+  masterRef: null,
+  smoothedTime: 0,
+};
+
+function resetSmoothClock(mediaTime = null) {
   const master = getMasterStem();
-  return master ? master.currentTime : 0;
+  const t = mediaTime !== null ? mediaTime : (master ? master.currentTime : 0);
+  smoothClock.lastMediaTime = t;
+  smoothClock.lastPerfMs = performance.now();
+  smoothClock.lastRate = state.bpm / BASE_BPM;
+  smoothClock.masterRef = master;
+  smoothClock.smoothedTime = t;
+}
+
+function getCurrentSeconds(nowMs) {
+  const master = getMasterStem();
+  if (!master) return 0;
+  const raw = master.currentTime;
+
+  if (!state.isPlaying || master.paused || master.seeking || master.ended || master.readyState < 3) {
+    smoothClock.lastMediaTime = raw;
+    smoothClock.lastPerfMs = nowMs ?? performance.now();
+    smoothClock.lastRate = state.bpm / BASE_BPM;
+    smoothClock.masterRef = master;
+    smoothClock.smoothedTime = raw;
+    return raw;
+  }
+
+  const now = nowMs ?? performance.now();
+  const rate = master.playbackRate || (state.bpm / BASE_BPM);
+
+  if (
+    smoothClock.masterRef !== master ||
+    smoothClock.lastMediaTime < 0 ||
+    Math.abs(raw - smoothClock.smoothedTime) > 0.25
+  ) {
+    smoothClock.masterRef = master;
+    smoothClock.lastMediaTime = raw;
+    smoothClock.lastPerfMs = now;
+    smoothClock.lastRate = rate;
+    smoothClock.smoothedTime = raw;
+    return raw;
+  }
+
+  const dtSec = Math.max(0, Math.min(0.1, (now - smoothClock.lastPerfMs) / 1000));
+  let predicted = smoothClock.smoothedTime + dtSec * rate;
+
+  if (raw !== smoothClock.lastMediaTime) {
+    // Audio clock just ticked: softly phase-lock without visible micro-stutter
+    const err = raw - predicted;
+    predicted += err * 0.35;
+    smoothClock.lastMediaTime = raw;
+  } else {
+    // Cap extrapolation if audio stalls while buffering (allow up to 350ms for coarse WASAPI ticks)
+    const maxAhead = smoothClock.lastMediaTime + 0.35 * rate;
+    if (predicted > maxAhead) predicted = maxAhead;
+  }
+
+  if (predicted < smoothClock.smoothedTime) {
+    predicted = smoothClock.smoothedTime;
+  }
+
+  smoothClock.lastPerfMs = now;
+  smoothClock.lastRate = rate;
+  smoothClock.smoothedTime = predicted;
+  return predicted;
 }
 
 function isMobileViewport() {
@@ -361,9 +435,9 @@ function applyBaseRulesToOSMD() {
       r.SystemLeftMargin = 0.0;
       r.SystemRightMargin = 0.0;
       r.MinimumDistanceBetweenSystems = 7.0;
-      r.MinNoteDistance = 2.0;
-      r.VoiceSpacingMultiplierVexflow = 0.85;
-      r.VoiceSpacingAddendVexflow = 3.0;
+      r.MinNoteDistance = 2.4;
+      r.VoiceSpacingMultiplierVexflow = 1.0;
+      r.VoiceSpacingAddendVexflow = 3.8;
       r.LyricsHeight = isRomanLyrics ? 1.75 : 2.0;
       r.HorizontalBetweenLyricsDistance = isRomanLyrics ? 0.5 : 0.25;
     }
@@ -1026,6 +1100,29 @@ function buildMeasureBeatAnchors(validMeasures, stageRect, offsetX, unitPx, boxL
     anchors.push({ beat: measureBeats, x: Math.max(last.x, noteEndX) });
   }
 
+  // Precompute PCHIP (monotone cubic Hermite) tangents so velocity eases smoothly
+  // across uneven rhythm spacing while hitting every notehead at its exact beat.
+  const n = anchors.length;
+  if (n >= 2) {
+    const h = new Array(n - 1);
+    const d = new Array(n - 1);
+    for (let i = 0; i < n - 1; i++) {
+      h[i] = Math.max(1e-6, anchors[i + 1].beat - anchors[i].beat);
+      d[i] = Math.max(0, (anchors[i + 1].x - anchors[i].x) / h[i]);
+    }
+    anchors[0].m = d[0];
+    anchors[n - 1].m = d[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] <= 0 || d[i] <= 0) {
+        anchors[i].m = 0;
+      } else {
+        const w1 = 2 * h[i] + h[i - 1];
+        const w2 = h[i] + 2 * h[i - 1];
+        anchors[i].m = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+      }
+    }
+  }
+
   return anchors;
 }
 
@@ -1050,7 +1147,17 @@ function getPlayheadXForBeat(box, beatInMeasure, totalBeats) {
   const span = c.beat - a.beat;
   if (span <= 0.0001) return a.x;
   const t = Math.max(0, Math.min(1, (b - a.beat) / span));
-  return a.x + (c.x - a.x) * t;
+  if (a.m === undefined || c.m === undefined) {
+    return a.x + (c.x - a.x) * t;
+  }
+  const t2 = t * t;
+  const t3 = t2 * t;
+  const h00 = 2 * t3 - 3 * t2 + 1;
+  const h10 = t3 - 2 * t2 + t;
+  const h01 = -2 * t3 + 3 * t2;
+  const h11 = t3 - t2;
+  const x = h00 * a.x + h10 * span * a.m + h01 * c.x + h11 * span * c.m;
+  return Math.max(a.x, Math.min(c.x, x));
 }
 
 function computeMeasureBoxes() {
@@ -1346,8 +1453,7 @@ function updatePlayhead(currentM, beatInMeasure, { forceScroll = false, currentT
 
   const measureChanged = state.lastHighlightedMeasure !== currentM.measureNumber;
   if (measureChanged || forceScroll) {
-    els.measureHighlight.style.left = `${box.x}px`;
-    els.measureHighlight.style.top = `${top}px`;
+    els.measureHighlight.style.transform = `translate3d(${box.x}px, ${top}px, 0)`;
     els.measureHighlight.style.width = `${box.width}px`;
     els.measureHighlight.style.height = `${height}px`;
     els.measureHighlight.classList.add('visible');
@@ -1637,7 +1743,8 @@ function updateChordHud(currentBeat) {
     const beatsLeft = Math.max(0, next.startBeat - currentBeat);
     const spanStart = cur ? cur.startBeat : 0;
     const spanBeats = Math.max(0.25, next.startBeat - spanStart);
-    const pct = Math.max(0, Math.min(100, Math.round(((currentBeat - spanStart) / spanBeats) * 100)));
+    const frac = Math.max(0, Math.min(1, (currentBeat - spanStart) / spanBeats));
+    const pctKey = Math.round(frac * 200);
     const roundedBeats = Math.ceil(beatsLeft);
     const countdownText =
       beatsLeft <= 0.6
@@ -1650,18 +1757,18 @@ function updateChordHud(currentBeat) {
       state.uiCache.nextCountdown = countdownText;
       els.chordNextCountdown.textContent = countdownText;
     }
-    if (state.uiCache.nextProgressPct !== pct) {
-      state.uiCache.nextProgressPct = pct;
-      els.chordNextFill.style.width = `${pct}%`;
+    if (state.uiCache.nextProgressPct !== pctKey) {
+      state.uiCache.nextProgressPct = pctKey;
+      els.chordNextFill.style.transform = `scaleX(${frac.toFixed(4)})`;
     }
   } else {
     if (state.uiCache.nextCountdown !== '—') {
       state.uiCache.nextCountdown = '—';
       els.chordNextCountdown.textContent = '—';
     }
-    if (state.uiCache.nextProgressPct !== 100) {
-      state.uiCache.nextProgressPct = 100;
-      els.chordNextFill.style.width = '100%';
+    if (state.uiCache.nextProgressPct !== 200) {
+      state.uiCache.nextProgressPct = 200;
+      els.chordNextFill.style.transform = 'scaleX(1)';
     }
   }
 }
@@ -1687,7 +1794,7 @@ function updateUI(options = {}) {
   if (!state.timeline) return;
   const baseSecPerBeat = 60 / BASE_BPM;
   const totalBaseSec = state.timeline.totalBeats * baseSecPerBeat;
-  const curBaseSec = getCurrentSeconds();
+  const curBaseSec = getCurrentSeconds(options.nowMs);
   const currentBeat = curBaseSec / baseSecPerBeat;
 
   const rate = state.bpm / BASE_BPM;
@@ -1703,7 +1810,7 @@ function updateUI(options = {}) {
     els.timeTotal.textContent = totalTimeText;
   }
 
-  const progressVal = Math.min(1000, Math.round((curBaseSec / totalBaseSec) * 1000));
+  const progressVal = Math.min(10000, Math.round((curBaseSec / totalBaseSec) * 10000));
   if (state.uiCache.progressVal !== progressVal) {
     state.uiCache.progressVal = progressVal;
     els.progressSlider.value = progressVal;
@@ -1743,8 +1850,9 @@ function syncStemDrift(nowMs) {
 
 function uiLoop(nowMs) {
   if (!state.isPlaying) return;
-  syncStemDrift(nowMs || performance.now());
-  updateUI();
+  const now = nowMs || performance.now();
+  syncStemDrift(now);
+  updateUI({ nowMs: now });
   state.rafId = requestAnimationFrame(uiLoop);
 }
 
@@ -1760,6 +1868,7 @@ async function startPlayback() {
   try {
     await Promise.all(INSTRUMENTS.map((inst) => state.stems[inst.key].play()));
     state.isPlaying = true;
+    resetSmoothClock(t);
     lastDriftCheckMs = performance.now();
     document.body.classList.add('is-playing');
     els.btnPlay.disabled = true;
@@ -1780,6 +1889,7 @@ function pausePlayback() {
   for (const inst of INSTRUMENTS) {
     if (state.stems[inst.key]) state.stems[inst.key].pause();
   }
+  resetSmoothClock();
   els.btnPlay.disabled = false;
   els.btnPause.disabled = true;
   updateAudioBadge('Audio: paused');
@@ -2980,7 +3090,7 @@ async function init() {
   els.progressSlider.addEventListener('input', (e) => {
     if (!state.timeline) return;
     const totalBaseSec = state.timeline.totalBeats * (60 / BASE_BPM);
-    seekToSeconds((Number(e.target.value) / 1000) * totalBaseSec, true);
+    seekToSeconds((Number(e.target.value) / 10000) * totalBaseSec, true);
   });
 
   let zoomTimer = null;
