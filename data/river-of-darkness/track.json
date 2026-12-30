@@ -12,6 +12,7 @@
   "coverAlt": "River of Darkness (黑暗之河) watercolor album artwork showing a lone boat with a glowing coral lantern drifting toward distant city lights in the rain",
   "defaultBpm": 135,
   "bpmRange": [70, 180],
+  "defaultNoteNames": true,
   "timeSig": "4/4",
   "keyLabel": "E♭ minor / G♭ major (6♭)",
   "keyFifths": -6,
