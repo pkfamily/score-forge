@@ -57,7 +57,7 @@ Each track folder has `track.json` (metadata, parts, clef/transposition/synth co
   - Keep `autoResize: false` in `OpenSheetMusicDisplay` options (window resize is handled via a single debounced listener in `web/app.js`); leaving `autoResize: true` leaks resize listeners across mode switches and lets OSMD clear cached `<svg>` nodes.
   - OSMD always renders with neutral `OSMD_BASE_COLORS`; **Midnight Dark** vs **Classic Paper** theme switching is pure CSS (0ms, no OSMD re-render) via `.sf-*` classes stamped in `annotateRenderedSvg()`.
   - `saveToRenderCache()` clones rendered DOM once on save so OSMD's internal backend references cannot wipe cached nodes; `restoreFromRenderCache()` swaps those detached clones directly with zero cloning on cache hits.
-  - `.playhead-line` moves via GPU-composited `transform: translate3d(...)`, and `updateUI()` uses binary search + dirty-checking at 60fps.
+  - `.playhead-line` moves via GPU-composited `transform: translate3d(...)`, and `updateUI()` uses binary search + dirty-checking at 60fps. `computeMeasureBoxes()` builds per-measure `beatAnchors` from rendered notehead positions (`getStaffEntryCenterX()` / `buildMeasureBeatAnchors()`), and `updatePlayhead()` interpolates piecewise-linearly via `getPlayheadXForBeat()` — do not revert to linear measure-width interpolation (non-uniform rhythm/lyric spacing causes visible playhead drift).
 - **Local Server (`server.mjs`)**:
   - Implements `206 Partial Content` (`Accept-Ranges: bytes`) for audio seeking, `ETag` / `304 Not Modified` caching, and `node:zlib` Brotli/Gzip compression for text/JSON/MusicXML/JS/CSS/HTML assets. Keep Range support intact when modifying `server.mjs`.
 
